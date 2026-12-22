@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "e00f0ebf20dc40dfa9b36b0f4d408ab48eedae9cdf4508302ba234f09d5dd8f1",
-  "size": 32203
+  "sha": "4a68e2ee4b0c8a166f5e42fd501a74db253d28ba64929916faecec1196de5b24",
+  "size": 32874
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -74,6 +74,10 @@
  "engine/ai/platform_nav.js": {
   "sha": "e15aa5de177cb444783654795a82b7d5c823d19181e905ad7554618a73d47067",
   "size": 7194
+ },
+ "engine/ai/slam.js": {
+  "sha": "f419d785cefec946befcd0e16807c3ba6058c52b9f6b43c605caaa4cde9f5ac3",
+  "size": 8649
  },
  "engine/ai/steer.js": {
   "sha": "2047a8050dd655a180e3cd91ec509eae67769a2708129bc72d08bf63d52690dd",
@@ -219,6 +223,10 @@
   "sha": "6f27b44a42a2fe70e8cf6ca8e40ce46bdfb66a7bd4a91be436b83ab7a0461249",
   "size": 2528
  },
+ "knowledge/ekf-slam.md": {
+  "sha": "b35778c296bbcd54e5b568e16ff9ca99056a7a1d4729ce8c3b3e9d3241239f72",
+  "size": 2564
+ },
  "knowledge/github-synthesis.md": {
   "sha": "ff6487ab6fafaacd4e19b8f12c84e155e259096f1f4d3bf7e68f86e88bc6fa15",
   "size": 5506
@@ -232,7 +240,7 @@
   "size": 3297
  },
  "package.json": {
-  "sha": "0af47c5a297f53bd5c25adc22c4cc766bff0df5c1f8f60163dd0b28dd7b8abd8",
+  "sha": "e33cd29bd5c36717e1f7709e5b6c21d51dfa56bdc77858b27c5a8fbd1e02197e",
   "size": 1924
  },
  "schemas/game-project.schema.json": {
@@ -296,8 +304,8 @@
   "size": 1581
  },
  "tests/test_intelligence_map.py": {
-  "sha": "49e34ae2c7f5d5e2ced5a4fd3bdf82cdb921621833f7d75c238f638b58eb8e88",
-  "size": 2949
+  "sha": "7039dd97e6a92623ad216cddae35ddfb5e133d09cf99d02e43ab5919fd100e46",
+  "size": 3103
  },
  "tests/test_kalman_viseme.js": {
   "sha": "d75664f5650cc59a09b5ff52fcf7f08d9aa7f0d6020bb190cad54242c7e505bd",
@@ -347,6 +355,10 @@
   "sha": "113cff9b81bba9989aa4834f0e81dc3c572e993e8e3ca93b4d0506cdab73b1d6",
   "size": 4044
  },
+ "tests/test_slam.js": {
+  "sha": "7f33164cb22e397831503038249b1f68d6b4dcf50c7757d258c68d970664b149",
+  "size": 4078
+ },
  "tests/test_sprite.js": {
   "sha": "49f6bfd9221bdde59f3001759432ceb108d8928d012e79e734da480b570962ac",
   "size": 3807
@@ -372,8 +384,8 @@
   "size": 3875
  },
  "tools/audit.py": {
-  "sha": "e57efa5b5df11f0939a02275afc2ceae5ecdc8671819b10e3da5d38c36339492",
-  "size": 7620
+  "sha": "f7ef9b3cd942cb807be90d895d773319d16192e501d1a80c2063a35324a0c846",
+  "size": 7640
  },
  "tools/ghcollect.py": {
   "sha": "57016f36be751c247826f7e722d2f05351db97da91bfc6abdeb50f68f7c109aa",
@@ -384,8 +396,8 @@
   "size": 2786
  },
  "tools/intelligence_map.py": {
-  "sha": "c767718887a58280ac8d112bbfd2cd349d0049d7c5c8da6e18b85f04ccc859c3",
-  "size": 8870
+  "sha": "1a938ccc5b02bb1e0c2469ac7d8b3b6b2edf75928ddbd109fca45eedc3cf4842",
+  "size": 8984
  },
  "tools/knowledge_graph.py": {
   "sha": "7b7ec71c5127376d2d941f26e4bf1eb60490c9af88ef263ad39064b35464775c",

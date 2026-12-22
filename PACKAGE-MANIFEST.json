@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
-  "version": "0.26.0",
-  "file_count": 117,
+  "version": "0.27.0",
+  "file_count": 120,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -29,6 +29,7 @@
     "engine/ai/pathfind.js",
     "engine/ai/planner.js",
     "engine/ai/platform_nav.js",
+    "engine/ai/slam.js",
     "engine/ai/steer.js",
     "engine/ai/tracking.js",
     "engine/ai/utility.js",
@@ -67,6 +68,7 @@
     "games/demo/index.html",
     "knowledge/apni-intelligence.md",
     "knowledge/apni-suraksha.md",
+    "knowledge/ekf-slam.md",
     "knowledge/github-collected/INDEX.md",
     "knowledge/github-collected/github-2026-12-22.json",
     "knowledge/github-synthesis.md",
@@ -104,6 +106,7 @@
     "tests/test_regressions.js",
     "tests/test_robot.py",
     "tests/test_selfguard.py",
+    "tests/test_slam.js",
     "tests/test_sprite.js",
     "tests/test_tickrate.js",
     "tests/test_tracking.js",

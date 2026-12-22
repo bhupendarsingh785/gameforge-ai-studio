@@ -54,6 +54,7 @@ CHECKS = {
         (2, lambda: has("gameforge/leveldesign.py"), "4-act constraint check"),
         (2, lambda: has("engine/determinism.js"), "determinism proof"),
         (2, lambda: has("engine/ai/kalman.js"), "Kalman filter (position naapi)"),
+        (2, lambda: has("engine/ai/slam.js"), "EKF-SLAM (pose+map ek saath)"),
         (1, lambda: count("tests/test_*.py") >= 10, "10+ python test file"),
     ],
     "linguistic": [
@@ -164,7 +165,7 @@ def _has_test(name):
 # Har entry: (max_score, kaaran)
 CEILING = {
     "spatial": (7, "3D nahi — Gaussian Splatting padha, implement nahi"),
-    "logical": (9, "SLAM nahi (Kalman aa gaya, ORB-SLAM3 nahi)"),
+    "logical": (9, "visual SLAM nahi — EKF-SLAM landmark-based hai, camera-based ORB-SLAM3 nahi"),
     "kinesthetic": (7, "walking/balance nahi — ZMP padha, implement nahi"),
     "musical": (9, "audio-viseme alignment nahi (viseme text se aata hai, audio se nahi)"),
     "linguistic": (8, "Hindi varnmala map hai (viseme me) par grammar nahi"),

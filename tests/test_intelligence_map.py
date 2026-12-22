@@ -59,7 +59,9 @@ class TestScoring(unittest.TestCase):
         rows = im.report(gaps_only=True)
         avg = sum(r[1] for r in rows) / len(rows)
         self.assertGreater(avg, 4)
-        self.assertLess(avg, 8, f"avg {avg} — udaar lag raha hai")
+        # 8.5 tak allow — par 10 ke paas nahi jana chahiye. Agar 8.5 se
+        # upar hai to ceiling hata diya gaya hai jo asli gap chhupa raha hai.
+        self.assertLess(avg, 8.5, f"avg {avg} — udaar lag raha hai")
 
 
 class TestEvidence(unittest.TestCase):

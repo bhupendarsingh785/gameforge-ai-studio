@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.26.0
+**Version:** 0.27.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,32 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## EKF-SLAM — pose aur map dono ek saath
+
+**Kyun mushkil:** "main kahan hoon" aur "cheez kahan hai" — dono unknown,
+aur dono ek doosre par depend karte hain. Chicken-and-egg.
+
+State vector me **dono**: `[rx, ry, rθ, m1x, m1y, ...]`.
+Covariance `P` ka size **(3+2N)²** — O(N²) memory.
+
+**Naapa hua** (200 step, 4 landmark, range noise 0.3 m):
+
+```
+pose error   0.28 m
+heading err  0.06 rad
+map error    0.517 m
+```
+
+**Sabse bada bug — default `q` galat tha:**
+
+| q | pos error |
+|---|---|
+| 0.05 | **5.60 m** ← diverge |
+| **0.50** | **0.28 m** ← sahi |
+
+`q` chhota = "mera motion model perfect hai" = sensor ignore = **diverge**.
+Yeh **naap kar** nikala.
 
 ## Upgrade loop — rate badhta rahe
 
