@@ -164,6 +164,31 @@ Bina iske character target ke **aage nikal** jaata hai.
 **Smoothing** (Robin Green, Sony) — heading ko velocity se alag rakho aur
 kuch ticks ka average lo. Warna seek aur avoid aapas me ladte hain → "judder".
 
+## Scope — hamara engine
+
+**Godot** hi hamara engine hai. **Unity aur Unreal hamare target nahi** —
+unse sirf seekh sakte hain, unka adapter banana hamara kaam nahi.
+
+Isliye audit me woh "NOT TESTED" bhi nahi — **scope se hi bahar**.
+
+## Godot generator — game feel ke saath
+
+Generated `Main.gd` me sirf basic movement nahi, **game feel** bhi hai:
+
+```gdscript
+const COYOTE_TIME := 0.10      # zameen chhodne ke baad bhi jump
+const JUMP_BUFFER := 0.12      # pehle daba jump yaad
+const JUMP_CUT := 0.45         # button chhodo -> chhota jump
+const APEX_HANG := 0.5         # top par gravity aadhi
+const APEX_THRESHOLD := 0.40
+```
+
+Aur asli logic: `coyote_timer`, `buffer_timer`, `jump_held`,
+asymmetric gravity (`GRAVITY * 1.7` jab gir raha), variable height cut.
+
+12 test se verify hota hai — par **Godot install nahi hai**, isliye
+"import/build chal gaya" nahi keh sakti. Sirf structure verified.
+
 ## Audit — 4 status, 2 nahi
 
 ```bash
@@ -177,8 +202,7 @@ python3 tools/audit.py
 ✅ demo ke script paths  PASS  (11 script)
 ✅ manifest + SHA256     PASS
 ⬜ Godot install         NOT TESTED  (install nahi)
-⬜ Unity install         NOT TESTED
-⬜ Unreal install        NOT TESTED
+   scope: Godot + apna browser engine · (Unity, Unreal scope me nahi)
 ```
 
 **Kyun "NOT TESTED" alag hai:** jo maine kabhi chalaya hi nahi, woh "fail"

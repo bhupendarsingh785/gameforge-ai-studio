@@ -53,7 +53,8 @@ def js_tests():
 
 def py_tests():
     rc, o = run([sys.executable, "-m", "unittest",
-                 "tests.test_project_pipeline", "tests.test_extended_pipeline"], 180)
+                 "tests.test_project_pipeline", "tests.test_extended_pipeline",
+                 "tests.test_godot_gen"], 180)
     if rc == -1:
         return [("python pipeline", BLOCKED, "timeout")]
     if rc == 0:
@@ -106,17 +107,23 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     return out
 
 
+# SCOPE — hamara engine sirf Godot hai.
+# Unity aur Unreal hamare target nahi — unse sirf seekh sakte hain, unka
+# adapter banana hamara kaam nahi. Isliye audit me "NOT TESTED" nahi,
+# scope se hi bahar. (Arjun: "Unity se hamen koi lena dena nahi")
+OUT_OF_SCOPE = ["Unity", "Unreal"]
+
+
 def engine_present():
-    """Godot/Unity/Unreal install hain?"""
+    """Godot install hai? (Unity/Unreal scope me nahi)"""
     out = []
-    for name, cmd in (("Godot", "godot"), ("Unity", "unity"), ("Unreal", "UnrealEditor")):
-        found = False
-        for p in os.environ.get("PATH", "").split(os.pathsep):
-            if p and (Path(p) / cmd).exists():
-                found = True
-                break
-        out.append((f"{name} install", PASS if found else NOT_TESTED,
-                    "mila" if found else "install nahi — test nahi kar sakte"))
+    found = False
+    for p in os.environ.get("PATH", "").split(os.pathsep):
+        if p and (Path(p) / "godot").exists():
+            found = True
+            break
+    out.append(("Godot install", PASS if found else NOT_TESTED,
+                "mila" if found else "install nahi — import/build test nahi ho sakta"))
     return out
 
 
@@ -131,6 +138,8 @@ def main():
     rows += py_tests()
     rows += structure()
     rows += engine_present()
+    # scope note — ginti me nahi
+    scope_note = OUT_OF_SCOPE
 
     tally = {PASS: 0, FAIL: 0, BLOCKED: 0, NOT_TESTED: 0}
     for _, st, _ in rows:
@@ -154,6 +163,8 @@ def main():
         if tally[k]:
             bits.append(f"{tally[k]} {k}")
     print("  " + " · ".join(bits))
+    print(f"  scope: Godot + apna browser engine · "
+          f"({', '.join(OUT_OF_SCOPE)} scope me nahi)")
     if tally[FAIL]:
         print("  ❌ kuch toota hai — pehle theek karo")
         return 1

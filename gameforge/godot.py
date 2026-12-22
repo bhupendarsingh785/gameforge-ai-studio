@@ -38,6 +38,21 @@ const PLAYER_SPEED := {speed}
 const JUMP_VELOCITY := {jump}
 const GRAVITY := 1400.0
 
+# ── GAME FEEL ───────────────────────────────────────────────────────
+# Research: Celeste Player.cs (JumpGraceTime 0.1, VarJumpTime 0.2).
+# Coyote time = zameen chhodne ke baad bhi jump chalta hai.
+# Jump buffer = zameen par pahunchne se pehle daba jump yaad rehta hai.
+# Variable height = button chhodo to jump chhota.
+const COYOTE_TIME := 0.10
+const JUMP_BUFFER := 0.12
+const JUMP_CUT := 0.45
+const APEX_HANG := 0.5
+const APEX_THRESHOLD := 0.40
+
+var coyote_timer := 0.0
+var buffer_timer := 0.0
+var jump_held := false
+
 var player_position := Vector2(120, 520)
 var player_velocity := Vector2.ZERO
 var ground_y := 610.0
@@ -76,11 +91,37 @@ func _physics_process(delta: float) -> void:
     if is_zero_approx(direction):
         direction = _touch_axis()
     player_velocity.x = direction * PLAYER_SPEED
-    if not is_on_ground():
-        player_velocity.y += GRAVITY * delta
-    elif Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up") or touch_jump_queued:
-        player_velocity.y = -JUMP_VELOCITY
+
+    # ── coyote + buffer (tick me nahi, timer se — Godot delta-based hai) ──
+    var grounded := is_on_ground()
+    if grounded:
+        coyote_timer = COYOTE_TIME
+    else:
+        coyote_timer = maxf(0.0, coyote_timer - delta)
+
+    var want_jump := Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up") or touch_jump_queued
+    jump_held = Input.is_action_pressed("ui_accept") or Input.is_action_pressed("ui_up")
     touch_jump_queued = false
+    if want_jump:
+        buffer_timer = JUMP_BUFFER
+    else:
+        buffer_timer = maxf(0.0, buffer_timer - delta)
+
+    if buffer_timer > 0.0 and coyote_timer > 0.0:
+        player_velocity.y = -JUMP_VELOCITY
+        buffer_timer = 0.0
+        coyote_timer = 0.0
+
+    # ── gravity: asymmetric + apex hang ──
+    var g := GRAVITY * (1.7 if player_velocity.y > 0.0 else 1.0)
+    if absf(player_velocity.y) < JUMP_VELOCITY * APEX_THRESHOLD:
+        g *= APEX_HANG
+    player_velocity.y += g * delta
+
+    # ── variable height: button chhoda jab upar ja rahe the ──
+    if not jump_held and player_velocity.y < 0.0:
+        player_velocity.y *= JUMP_CUT
+
     player_position += player_velocity * delta
     player_position.x = clampf(player_position.x, 24.0, 1256.0)
     if player_position.y >= ground_y:
