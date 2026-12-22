@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
-  "version": "0.17.0",
-  "file_count": 86,
+  "version": "0.19.0",
+  "file_count": 88,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -25,6 +25,7 @@
     "docs/UPSTREAM_INTEGRATION_POLICY.md",
     "engine/ai/brain.js",
     "engine/ai/pathfind.js",
+    "engine/ai/planner.js",
     "engine/ai/platform_nav.js",
     "engine/ai/steer.js",
     "engine/ai/utility.js",
@@ -77,6 +78,7 @@
     "tests/test_input.js",
     "tests/test_leveldesign.py",
     "tests/test_loop.js",
+    "tests/test_planner.js",
     "tests/test_platform_nav.js",
     "tests/test_playtest.py",
     "tests/test_project_pipeline.py",

@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.18.0
+**Version:** 0.19.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,40 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## GOAP + learning — utility AI se bhi aage
+
+**Utility AI ki seema** (MDPI "A Survey of Planning and Learning in Games",
+2020):
+
+> "FSMs and BTs give full authoring control... but the agents **cannot plan
+>  further ahead in time** (i.e., long-term plans). Planners were therefore
+>  introduced in video games in order to address some of these shortcomings."
+
+F.E.A.R. (2005) pehla commercial game tha jisne planner (GOAP) use kiya.
+
+**Mera `utility.js` ek waqt ka faisla leta hai** — "abhi kya karun". Woh
+**plan nahi** kar sakta: *"pehle bandook lo, phir dushman maro"* — kyunki
+usey pata nahi ki ek action doosre ko **enable** karta hai.
+
+`engine/ai/planner.js` — teen cheezein jodta hai:
+
+| # | kya | kaise |
+|---|---|---|
+| 1 | **GOAP planning** | preconditions + effects par A*, state space me |
+| 2 | **Learned value** | Monte Carlo: `Q(a) = Q(a) + α(return - Q(a))` |
+| 3 | **Cost = 1/value** | sasta = jo **asli me kaam karta hai** |
+
+```
+shuru:              pickup_gun -> shoot   (cost 2)
+shoot 8 baar fail:  punch                 (cost 3, par ab sasta)
+```
+
+**Yeh static utility AI kabhi nahi kar sakta** — woh seekh nahi sakta.
+
+**Ek asli bug mila:** A* goal milte hi return kar deta tha (push par),
+isliye **pehla mila plan jeet jaata tha** — optimal nahi. Fix: goal check
+**pop par**.
 
 ## Utility AI — FSM se alag
 
