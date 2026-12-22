@@ -35,6 +35,14 @@ console.log('\n=== default ===');
 ok('default width 32', none.width === 32, none.width);
 ok('default platform 4', none.counts.platforms === 4, none.counts.platforms);
 
+// honesty — output me status + limits hone chahiye
+console.log('\n=== honesty ===');
+const h = S.forgeSpec('4 platform, 6 coin');
+ok('status hai', typeof h.status === 'string' && h.status.length > 0, h.status);
+ok('limits array hai', Array.isArray(h.limits) && h.limits.length > 0,
+   h.limits ? h.limits.length + ' limits' : 'nahi');
+ok('limits me 3D ka zikr', h.limits.some(l => /3D/i.test(l)));
+
 console.log('\n' + '='.repeat(40));
 console.log(`${pass}/${pass + fail} pass`);
 process.exit(fail ? 1 : 0);

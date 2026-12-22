@@ -122,7 +122,16 @@
       width: width, height: height,
       map: grid.map(function (r) { return r.join(''); }),
       counts: { platforms: placed, coins: coinN, enemies: enemyN },
-      seed: seed !== undefined ? seed : hash(text)
+      seed: seed !== undefined ? seed : hash(text),
+      // HONESTY — output me hi status, sirf docs me nahi.
+      // Idea ek starter se liya (integration_status: "starter_plan_only").
+      status: 'playable_2d_platformer',
+      limits: [
+        '2D only — koi 3D nahi',
+        'Dushman ka pathfinding nahi, seedha chalta hai',
+        'Koi AI asset generation nahi — sab code se',
+        'Level hand-tuned nahi, procedural hai'
+      ]
     };
   }
 

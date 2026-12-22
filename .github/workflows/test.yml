@@ -17,3 +17,5 @@ jobs:
         run: |
           node tests/test_game.js
           node tests/test_forge.js
+      - name: Integrity
+        run: python3 tools/manifest.py --check

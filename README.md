@@ -62,13 +62,33 @@ Sab kuch free aur open:
 - GitHub Pages — free hosting
 - Koi dependency nahi — `npm install` nahi chahiye
 
-## Seema — saach
+## Not yet implemented — saaf saaf
 
-- **2D platformer hi hai** — 3D nahi
-- **Sprite simple hai** — asli animation nahi, code se drawing
-- **Dushman ka AI basic** — seedha chalta hai, deewar se palat jaata hai
-- **Mobile touch** — 3 zone (left/jump/right), joystick nahi
-- **Audio** — procedural beep, music nahi
+Yeh **claim nahi** ki yeh poora game studio hai. Jo nahi hai:
+
+- **3D nahi** — sirf 2D platformer
+- **AI asset generation nahi** — sab sprite code se, koi model nahi
+- **Dushman ka pathfinding nahi** — seedha chalta hai, deewar se palat jaata hai
+- **Sprite animation frames nahi** — code se drawing, sprite sheet nahi
+- **Level editor nahi** — text se procedural
+- **Music nahi** — sirf SFX (procedural beep)
+- **Save/multi-level nahi**
+- **Godot/Unity/Unreal adapter nahi** — browser-only
+
+Har `forgeSpec()` ka output khud batata hai:
+```js
+{ status: "playable_2d_platformer",
+  limits: ["2D only", "pathfinding nahi", "AI asset nahi", "procedural"] }
+```
+
+## Integrity
+
+```bash
+python3 tools/manifest.py --check   # 16 file, SHA256 match, junk 0
+```
+
+`PACKAGE-MANIFEST.json` aur `SHA256SUMS.txt` `.gitignore` ke hisaab se bante
+hain — **junk entry nahi** (`__pycache__`, `node_modules` kabhi nahi).
 
 ## Aage
 
