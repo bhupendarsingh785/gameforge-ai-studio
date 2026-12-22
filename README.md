@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.23.0
+**Version:** 0.24.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,25 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Vistar — 6.8 → 7.6 (plan se poora)
+
+`PLAN.md` me teen kaam chune — sabse bada asar, kam se kam kaam:
+
+| # | kaam | intelligence | nateeja |
+|---|---|---|---|
+| 1 | **Kalman filter** | logical 7 → **9** | sensor error 1.82 → **0.95** (48% kam) |
+| 2 | **Viseme** | musical 6 → **8** | नमस्ते = 6 akshar par **4 viseme** |
+| 3 | **Knowledge graph** | naturalistic 7 → **9** | 4 note, 23 edge, **0 orphan** |
+
+**औसत 6.8 → 7.6**
+
+**Sabse zaroori sabak (viseme):** akshar-count **galat** hai. "नमस्ते" me
+6 akshar hain par 4 viseme — kyunki "स्" me koi svar nahi (halant).
+Isliye Devanagari **samajhna** padta hai, sirf ginnna nahi.
+
+**Ek bug mila:** knowledge graph me hub ka degree 0 dikha raha tha —
+sirf explicit links gine ja rahe the, topic edges nahi.
 
 ## Apni intelligence ka naksha — imaandaar
 

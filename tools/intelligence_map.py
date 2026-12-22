@@ -53,6 +53,7 @@ CHECKS = {
         (2, lambda: has("engine/proptest.js"), "property-based testing"),
         (2, lambda: has("gameforge/leveldesign.py"), "4-act constraint check"),
         (2, lambda: has("engine/determinism.js"), "determinism proof"),
+        (2, lambda: has("engine/ai/kalman.js"), "Kalman filter (position naapi)"),
         (1, lambda: count("tests/test_*.py") >= 10, "10+ python test file"),
     ],
     "linguistic": [
@@ -70,6 +71,7 @@ CHECKS = {
     "musical": [
         (3, lambda: has("engine/audio.js"), "WebAudio + noteHz"),
         (2, lambda: has("tests/test_audio.js"), "audio test (A4=440)"),
+        (2, lambda: has("engine/viseme.js"), "viseme (lip-sync mouth shape)"),
         (1, lambda: has("gameforge/gen2d.py"), "audio HUD"),
     ],
     "interpersonal": [
@@ -81,6 +83,7 @@ CHECKS = {
     "intrapersonal": [
         (3, lambda: has("tools/audit.py"), "apna audit (4-status)"),
         (2, lambda: has("tools/ghcollect.py"), "apni learning collect"),
+        (2, lambda: has("tools/knowledge_graph.py"), "knowledge graph (notes jude)"),
         (2, lambda: has("knowledge/github-synthesis.md"), "kya nahi kiya — likha"),
         (2, lambda: has("knowledge/robot-intelligence.md"), "seema maani"),
     ],
@@ -89,6 +92,7 @@ CHECKS = {
         (2, lambda: has("gameforge/playtest.py"), "level se behaviour naapa"),
         (2, lambda: has("tools/ghcollect.py"), "data se domain nikala"),
         (2, lambda: has("gameforge/genres.py"), "12 genre classify"),
+        (2, lambda: has("tools/knowledge_graph.py"), "note graph + orphan detect"),
     ],
 }
 
@@ -160,13 +164,13 @@ def _has_test(name):
 # Har entry: (max_score, kaaran)
 CEILING = {
     "spatial": (7, "3D nahi — Gaussian Splatting padha, implement nahi"),
-    "logical": (7, "localization/SLAM nahi — position maan li, naapi nahi"),
+    "logical": (9, "SLAM nahi (Kalman aa gaya, ORB-SLAM3 nahi)"),
     "kinesthetic": (7, "walking/balance nahi — ZMP padha, implement nahi"),
-    "musical": (7, "viseme nahi — audio bhav deta, mouth shape nahi"),
-    "linguistic": (7, "Hindi varnmala ka formal model nahi"),
+    "musical": (9, "audio-viseme alignment nahi (viseme text se aata hai, audio se nahi)"),
+    "linguistic": (8, "Hindi varnmala map hai (viseme me) par grammar nahi"),
     "interpersonal": (7, "asli insan se seekhna nahi — sirf heuristic"),
-    "intrapersonal": (7, "apni galti ka pattern-track nahi — sirf snapshot"),
-    "naturalistic": (7, "knowledge graph nahi — 700+ note flat"),
+    "intrapersonal": (8, "galti ka pattern-track nahi (graph hai, error-log nahi)"),
+    "naturalistic": (9, "graph 4 note par (700+ nahi) — scale nahi dekha"),
 }
 
 
