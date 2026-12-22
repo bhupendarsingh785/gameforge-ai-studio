@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
   "version": "0.1.0",
-  "file_count": 23,
+  "file_count": 26,
   "files": [
     ".github/workflows/pages.yml",
     ".github/workflows/test.yml",
@@ -11,6 +11,8 @@
     "UPSTREAMS.md",
     "engine/ai/brain.js",
     "engine/ai/pathfind.js",
+    "engine/ai/steer.js",
+    "engine/anim.js",
     "engine/audio.js",
     "engine/core.js",
     "engine/ecs/ecs.js",
@@ -22,6 +24,7 @@
     "games/demo/index.html",
     "package.json",
     "tests/test_advanced.js",
+    "tests/test_anim_steer.js",
     "tests/test_forge.js",
     "tests/test_game.js",
     "tools/manifest.py",

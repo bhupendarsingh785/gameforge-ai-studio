@@ -22,6 +22,8 @@ audio file nahi. Isliye repo 100 KB ka hai aur offline chalta hai.
 | `engine/ai/pathfind.js` | A* grid pathfinding, binary heap |
 | `engine/ai/brain.js` | FSM — idle/patrol/chase/attack/flee/dead |
 | `engine/replay.js` | deterministic replay, RLE (89% compress) |
+| `engine/ai/steer.js` | seek / arrive / path-following radius ke saath |
+| `engine/anim.js` | animation clips + state machine |
 | `forge/spec.js` | text se level, deterministic |
 | `games/demo/` | khelne layak demo |
 
@@ -63,6 +65,7 @@ npm test    # 73 test, 3 file
 | `test_game.js` | 17 | physics, level, coin, goal |
 | `test_forge.js` | 20 | text se level, honesty, limits |
 | `test_advanced.js` | 36 | ECS, spatial, A*, FSM, replay |
+| `test_anim_steer.js` | 28 | clips, animator, seek/arrive, path radius |
 
 ### Bug jo test ne pakde (aur fix hue)
 
@@ -80,6 +83,8 @@ npm test    # 73 test, 3 file
 | 10,000 entity query | < 200 ms |
 | 1,000 box spatial build + near | < 100 ms |
 | A* 50×50 grid (98 step path) | **4 ms** |
+| Path follow, radius 0.6 | **47 step** |
+| Path follow, radius 0.01 | 124 step (gol ghoomta hai) |
 
 ## Free stack
 
@@ -117,13 +122,33 @@ python3 tools/manifest.py --check   # 16 file, SHA256 match, junk 0
 `PACKAGE-MANIFEST.json` aur `SHA256SUMS.txt` `.gitignore` ke hisaab se bante
 hain — **junk entry nahi** (`__pycache__`, `node_modules` kabhi nahi).
 
+## Research se seekha
+
+**Path following me radius zaroori hai** (Reynolds GDC 99; WPI IMGD 4000):
+
+> Point "mil gaya" tab maano jab character `radius` ke andar ho — exactly
+> point par nahi. Radius ke bina character point ke **aas-paas gol ghoomta**
+> rehta hai.
+
+Naapa hua farak (mere test me):
+
+| radius | step |
+|---|---|
+| 0.6 (theek) | **47** |
+| 0.01 (bahut chhota) | 124 |
+
+**Arrive** — paas aate hi speed ghati hai (`ramped = maxSpeed * d / slowRadius`).
+Bina iske character target ke **aage nikal** jaata hai.
+
+**Smoothing** (Robin Green, Sony) — heading ko velocity se alag rakho aur
+kuch ticks ka average lo. Warna seek aur avoid aapas me ladte hain → "judder".
+
 ## Aage
 
 - [ ] Tile-based level editor
-- [ ] Dushman ka pathfinding
 - [ ] Multi-level + save
-- [ ] Sprite animation frames
 - [ ] Level ko URL se share
+- [ ] Nav grid ko platform-aware (abhi sirf zameen)
 
 ## License
 
