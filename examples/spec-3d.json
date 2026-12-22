@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "project_id": "3d-walkaround-demo",
+  "title": "3D Walkaround Demo",
+  "world_dimension": "3d",
+  "genre": "sandbox",
+  "target_platforms": ["windows", "linux", "android"],
+  "seed": 20261222,
+  "description": "A minimal 3D scene with a ground plane, light, camera and controllable capsule character.",
+  "acceptance_tests": ["Scene loads", "Player moves with directional input", "Player can jump", "Player collides with ground"],
+  "asset_policy": "procedural_only"
+}

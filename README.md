@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.7.0
+**Version:** 0.9.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -31,6 +31,11 @@ audio file nahi. Isliye repo 100 KB ka hai aur offline chalta hai.
 | `engine/anim.js` | animation clips + state machine |
 | `forge/spec.js` | text se level, deterministic |
 | `games/demo/` | khelne layak demo |
+| `gameforge/agent.py` | **SafeAgent** — allowlist actions, workspace guard, budget |
+| `gameforge/spec.py` | typed project spec validator |
+| `gameforge/project_store.py` | atomic revisioned save/load |
+| `gameforge/godot.py` | Godot 2D project generator |
+| `schemas/game-project.schema.json` | canonical project schema |
 
 ## Khelo
 
@@ -156,6 +161,29 @@ Bina iske character target ke **aage nikal** jaata hai.
 
 **Smoothing** (Robin Green, Sony) — heading ko velocity se alag rakho aur
 kuch ticks ka average lo. Warna seek aur avoid aapas me ladte hain → "judder".
+
+## SafeAgent — kya AI khud nahi kar sakta
+
+Model **shell command nahi de sakta**. Sirf 3 named actions:
+
+```
+validate_spec · generate_godot_project · verify_project
+```
+
+Har action par 4 guard:
+
+| guard | kya roka |
+|---|---|
+| **allowlist** | `rm_rf` jaisa anjaan action denied |
+| **budget** | `max_actions` ke baad denied |
+| **path guard** | `../evil`, `/abs`, `a/b`, `.`, `..` — sab denied |
+| **type check** | args dict hona chahiye |
+
+**Maine khud test kiya:** 6 path escape try kiye — **sab denied**. Valid naam
+se project bana, 0 static error.
+
+Yeh **full OS sandbox nahi hai** — doc saaf kehta hai: "use a disposable
+VM/container for untrusted generated projects".
 
 ## Loop hardening — 3 asli bug
 

@@ -1,35 +1,33 @@
-# AI Game-Creation Pipeline — Proposed contract
+# AI Game-Creation Pipeline — implementation contract
 
-This document specifies the next product layer; it is **not implemented in v0.7.0**.
+## Implemented in v0.8.0
+- Version-1 canonical project specification and JSON schema.
+- Strict spec validator with platform, ID, seed, dimension, genre and asset-policy checks.
+- Optional OpenAI-compatible model inference to compile a natural-language brief into the constrained JSON spec.
+- Generated model output is treated as untrusted data and validated before file generation.
+- Deterministic Godot 4.8 starter generation for 2D and 3D projects.
+- Static artifact verifier for generated project files and references.
+- Safe default that refuses non-empty output directories unless explicitly overridden.
 
-## Game brief -> validated project
+## Still required for a complete autonomous pipeline
+1. Requirement clarification and traceable requirement IDs.
+2. Capability negotiation against the selected engine adapter.
+3. Scene graph and asset generation beyond starter templates.
+4. Sandbox execution with resource limits and explicit tool allowlists.
+5. Godot headless import/build and editor log parsing.
+6. Real-input playtest traces, screenshots/video and state assertions.
+7. Repair loop linked to failing requirements and regression tests.
+8. Save/reopen verification, target-device performance and release/license audit.
 
-A natural-language prompt must first become a typed specification. Minimum fields:
-- `schema_version`, `project_id`, `title`, `genre`, `camera`, `world_dimension` (2D/3D), `target_platforms` (Android/Windows/Linux/macOS/Web), `input_modes`.
-- `core_loop`, `mechanics[]`, `player`, `npc[]`, `levels[]`, `win_conditions[]`, `fail_conditions[]`.
-- `art_direction`, `audio_direction`, `accessibility`, `localization`, `performance_budget`.
-- `asset_requirements[]`, each with source policy, license policy and fallback behavior.
-- `acceptance_tests[]`, `known_constraints[]`, `unsupported_features[]`.
+## Agent roles
+Director/Planner, Engine Specialist, Gameplay Builder, Asset/Audio Builder, Build Engineer, Playtest Agent, Repair Agent and Release Auditor remain logical roles. They may be implemented by one model plus deterministic tools; separate paid models are not required.
 
-## Agent roles (logical roles, not separate models required)
-1. **Director/Planner:** resolves ambiguity, decomposes brief, tracks requirement IDs.
-2. **Engine Specialist:** maps specification to declared adapter capabilities.
-3. **Gameplay Builder:** creates scenes, mechanics and game state.
-4. **Art/Audio Builder:** requests or imports assets with provenance; never invents license permission.
-5. **Build Engineer:** imports, compiles, packages and records toolchain.
-6. **Playtest Agent:** drives real input traces and captures evidence.
-7. **Repair Agent:** addresses reproducible failures and reruns regression tests.
-8. **Release Auditor:** checks completeness, security, licenses and output integrity.
+## Security
+- Never execute model-produced shell commands.
+- Never load model-generated editor plugins or native binaries automatically.
+- Use per-job workspaces, path allowlists, size/time budgets and explicit network allowlists.
+- Keep API keys in environment variables or a secret manager, never in project files.
+- Preserve the last known-good project before repairs.
 
-A single model can perform multiple roles; role boundaries are contracts and audit logs, not a requirement to pay for eight models.
-
-## Agent execution contract
-- Every task has an ID, input hash, output paths, allowed tools, timeout, resource budget and acceptance tests.
-- Tool calls are schema-validated and logged. Filesystem access is confined to a per-job workspace. Network is deny-by-default and domain-allow-listed when needed.
-- Generated scripts are parsed and statically checked before import. No automatic execution of downloaded scripts, editor plugins or native binaries.
-- Large assets have explicit byte, dimension, duration and polygon budgets.
-- On failure, preserve logs and the failing artifact; do not silently overwrite a known-good project.
-- Each repair references the failed requirement/test and must rerun the affected tests plus the full regression suite before acceptance.
-
-## Completion evidence
-A generated game is `complete` only when all required quality gates in `ARCHITECTURE.md` pass for the selected target profile. A build success or screenshot alone is insufficient. The report must separate PASS, FAIL, BLOCKED and NOT TESTED.
+## Completion definition
+A generated project is not a complete game because it parses or compiles. It must pass import/build, launch, real-input gameplay, win/lose/restart, persistence where required, target-device performance, asset-license and release gates. Record PASS, FAIL, BLOCKED and NOT TESTED separately.

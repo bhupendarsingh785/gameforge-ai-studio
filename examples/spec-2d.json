@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "project_id": "coin-runner-demo",
+  "title": "Coin Runner Demo",
+  "world_dimension": "2d",
+  "genre": "platformer",
+  "target_platforms": ["android", "windows", "web"],
+  "seed": 20261222,
+  "description": "A small platformer starter with movement, jump, coin collection and a finish zone.",
+  "player": {"speed": 320, "jump_velocity": 520},
+  "acceptance_tests": ["Player moves left and right", "Player can jump", "Coins disappear on contact", "Reaching the right edge completes the level"],
+  "asset_policy": "procedural_only"
+}

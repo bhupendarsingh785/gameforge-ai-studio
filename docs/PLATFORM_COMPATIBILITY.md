@@ -3,8 +3,8 @@
 ## Target matrix
 | Target | Role | Current status |
 |---|---|---|
-| Android phone | Play exported games; lightweight editor/client later | Design target; device QA not yet run |
-| Windows desktop | Main authoring and integration workstation | Browser demo runs; engine adapters not shipped |
+| Android phone | Play exported games; lightweight companion editor later | Design target; device QA not yet run |
+| Windows desktop | Primary full authoring and integration workstation | Browser demo runs; engine adapters not shipped |
 | Linux desktop | CI and development | Node tests run in CI design |
 | Web browser | Current 2D demo runtime | Implemented; test on target browsers still required |
 | iOS/macOS | Future export target | Not certified |
@@ -23,3 +23,9 @@
 - Ozz Animation runtime requires C++17 and is tested on WebAssembly, Linux, macOS and Windows, including ARM architectures.
 
 These are upstream product requirements, not a promise that this repository has completed integration or device certification.
+
+## Practical device tiers
+- **Phone playback:** optimize exported game runtime for tested devices; 4–6 GB RAM may be a practical target tier, but this repository has not measured or certified it.
+- **Phone authoring:** keep to lightweight 2D edits and project review; full 3D editor and AI generation are not promised.
+- **Desktop authoring:** use a dedicated engine editor and adequate RAM/GPU for 3D workloads. Unreal's published recommended workstation tier is materially heavier than a typical phone.
+- **Cloud AI:** optional provider for large model inference; the project must still work in a documented manual/offline fallback mode where possible.
