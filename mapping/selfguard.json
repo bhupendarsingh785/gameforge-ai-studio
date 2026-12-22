@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "e8bc07f422328995eedf48b37297392eec5834f89ee366fcc9a76f661b83fe6a",
-  "size": 31298
+  "sha": "e00f0ebf20dc40dfa9b36b0f4d408ab48eedae9cdf4508302ba234f09d5dd8f1",
+  "size": 32203
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -232,8 +232,8 @@
   "size": 3297
  },
  "package.json": {
-  "sha": "49fe876f78b42c2003763bb1b3909c2902159e73aca37305fe0ecdd72ff4e41e",
-  "size": 1812
+  "sha": "0af47c5a297f53bd5c25adc22c4cc766bff0df5c1f8f60163dd0b28dd7b8abd8",
+  "size": 1924
  },
  "schemas/game-project.schema.json": {
   "sha": "04b16a34cd60c924ffc881ff31e93ceadb7f07f04b0905c5f8893af5c839dc14",
@@ -359,6 +359,10 @@
   "sha": "e5546c9668f88d9bfd0e87543060b94bfe2ecb59e8bf97ca05e8e02eb92f4f4a",
   "size": 3729
  },
+ "tests/test_upgrade.py": {
+  "sha": "20f53dc0de64d260cd2c62acc4ab6a3f8dbe1f35f938ac94c9d679853b447ab9",
+  "size": 3919
+ },
  "tests/test_utility.js": {
   "sha": "4e34d9a969abd8436312cd3ae66db3ecb2c7d8343ca1d9ae70e0d7aa9af320c7",
   "size": 2809
@@ -368,12 +372,16 @@
   "size": 3875
  },
  "tools/audit.py": {
-  "sha": "cbf4ce4e231e1ca74dad897458872be8ed2b7519721b5a597a687ab417e2abc3",
-  "size": 7598
+  "sha": "e57efa5b5df11f0939a02275afc2ceae5ecdc8671819b10e3da5d38c36339492",
+  "size": 7620
  },
  "tools/ghcollect.py": {
   "sha": "57016f36be751c247826f7e722d2f05351db97da91bfc6abdeb50f68f7c109aa",
   "size": 6239
+ },
+ "tools/hashcore.py": {
+  "sha": "e80be5ddd97662d3b3e3c84c2d279ec5ddd42a6cff89ba88b12657a399ba2481",
+  "size": 2786
  },
  "tools/intelligence_map.py": {
   "sha": "c767718887a58280ac8d112bbfd2cd349d0049d7c5c8da6e18b85f04ccc859c3",
@@ -384,16 +392,20 @@
   "size": 5230
  },
  "tools/manifest.py": {
-  "sha": "4170fe74e1eb4e21ce5bc964ed671fe7713cb5fcf276d36a9b8b2f6164fe1adc",
-  "size": 5369
+  "sha": "bc4d2707bdcef581c81c54a24b5a4e2b6769aab6dec76e0e6e47489811af4b7c",
+  "size": 5546
  },
  "tools/robot_budget.py": {
   "sha": "27c85abd8d403b58cb3ed377c94405a00b83a145920130d85d18a81379570685",
   "size": 5179
  },
  "tools/selfguard.py": {
-  "sha": "4fa3ff69332d7f59b03fd14a55bd1e0457a7a65d7dc7912e18378811a23aab23",
-  "size": 5483
+  "sha": "ad801af4162f7c37112493a5a54bfe4022e7038144338225d8eaa5410da74fa2",
+  "size": 5577
+ },
+ "tools/upgrade.py": {
+  "sha": "97d1ab3ebf4bdea122c09abfc3f389f586e3bc3fea294e5099779461a2d89135",
+  "size": 6581
  },
  "tools/verify_upstreams.py": {
   "sha": "23b544cb6f796816fa29a3face804f19159c4ffceffc87e27cae9b8e323bd4af",

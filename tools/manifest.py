@@ -68,6 +68,12 @@ def collect():
 
 
 def sha(path):
+    # hashcore se — ek hi ghar. selfguard bhi yahi use karta hai.
+    try:
+        from hashcore import sha as _s
+        return _s(path)
+    except ImportError:
+        pass
     h = hashlib.sha256()
     h.update(path.read_bytes())
     return h.hexdigest()

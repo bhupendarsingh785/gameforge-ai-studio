@@ -12,6 +12,15 @@
     "viseme"
    ]
   },
+  "knowledge/apni-suraksha.md": {
+   "path": "knowledge/apni-suraksha.md",
+   "words": 422,
+   "topics": [
+    "level",
+    "viseme",
+    "wfc"
+   ]
+  },
   "knowledge/github-collected/INDEX.md": {
    "path": "knowledge/github-collected/INDEX.md",
    "words": 2111,
@@ -51,6 +60,19 @@
     "slam",
     "viseme"
    ]
+  },
+  "knowledge/vistar-round1.md": {
+   "path": "knowledge/vistar-round1.md",
+   "words": 561,
+   "topics": [
+    "3d",
+    "audio",
+    "kalman",
+    "level",
+    "robot",
+    "slam",
+    "viseme"
+   ]
   }
  },
  "edges": [
@@ -65,8 +87,23 @@
    "type": "topic:3d"
   },
   {
+   "from": "knowledge/apni-intelligence.md",
+   "to": "knowledge/vistar-round1.md",
+   "type": "topic:3d"
+  },
+  {
    "from": "knowledge/github-collected/INDEX.md",
    "to": "knowledge/github-synthesis.md",
+   "type": "topic:3d"
+  },
+  {
+   "from": "knowledge/github-collected/INDEX.md",
+   "to": "knowledge/vistar-round1.md",
+   "type": "topic:3d"
+  },
+  {
+   "from": "knowledge/github-synthesis.md",
+   "to": "knowledge/vistar-round1.md",
    "type": "topic:3d"
   },
   {
@@ -85,6 +122,11 @@
    "type": "topic:audio"
   },
   {
+   "from": "knowledge/apni-intelligence.md",
+   "to": "knowledge/vistar-round1.md",
+   "type": "topic:audio"
+  },
+  {
    "from": "knowledge/github-collected/INDEX.md",
    "to": "knowledge/github-synthesis.md",
    "type": "topic:audio"
@@ -95,9 +137,34 @@
    "type": "topic:audio"
   },
   {
+   "from": "knowledge/github-collected/INDEX.md",
+   "to": "knowledge/vistar-round1.md",
+   "type": "topic:audio"
+  },
+  {
    "from": "knowledge/github-synthesis.md",
    "to": "knowledge/robot-intelligence.md",
    "type": "topic:audio"
+  },
+  {
+   "from": "knowledge/github-synthesis.md",
+   "to": "knowledge/vistar-round1.md",
+   "type": "topic:audio"
+  },
+  {
+   "from": "knowledge/robot-intelligence.md",
+   "to": "knowledge/vistar-round1.md",
+   "type": "topic:audio"
+  },
+  {
+   "from": "knowledge/apni-intelligence.md",
+   "to": "knowledge/vistar-round1.md",
+   "type": "topic:kalman"
+  },
+  {
+   "from": "knowledge/apni-intelligence.md",
+   "to": "knowledge/apni-suraksha.md",
+   "type": "topic:level"
   },
   {
    "from": "knowledge/apni-intelligence.md",
@@ -115,6 +182,31 @@
    "type": "topic:level"
   },
   {
+   "from": "knowledge/apni-intelligence.md",
+   "to": "knowledge/vistar-round1.md",
+   "type": "topic:level"
+  },
+  {
+   "from": "knowledge/apni-suraksha.md",
+   "to": "knowledge/github-collected/INDEX.md",
+   "type": "topic:level"
+  },
+  {
+   "from": "knowledge/apni-suraksha.md",
+   "to": "knowledge/github-synthesis.md",
+   "type": "topic:level"
+  },
+  {
+   "from": "knowledge/apni-suraksha.md",
+   "to": "knowledge/robot-intelligence.md",
+   "type": "topic:level"
+  },
+  {
+   "from": "knowledge/apni-suraksha.md",
+   "to": "knowledge/vistar-round1.md",
+   "type": "topic:level"
+  },
+  {
    "from": "knowledge/github-collected/INDEX.md",
    "to": "knowledge/github-synthesis.md",
    "type": "topic:level"
@@ -125,8 +217,23 @@
    "type": "topic:level"
   },
   {
+   "from": "knowledge/github-collected/INDEX.md",
+   "to": "knowledge/vistar-round1.md",
+   "type": "topic:level"
+  },
+  {
    "from": "knowledge/github-synthesis.md",
    "to": "knowledge/robot-intelligence.md",
+   "type": "topic:level"
+  },
+  {
+   "from": "knowledge/github-synthesis.md",
+   "to": "knowledge/vistar-round1.md",
+   "type": "topic:level"
+  },
+  {
+   "from": "knowledge/robot-intelligence.md",
+   "to": "knowledge/vistar-round1.md",
    "type": "topic:level"
   },
   {
@@ -140,14 +247,59 @@
    "type": "topic:slam"
   },
   {
+   "from": "knowledge/apni-intelligence.md",
+   "to": "knowledge/vistar-round1.md",
+   "type": "topic:slam"
+  },
+  {
    "from": "knowledge/github-collected/INDEX.md",
    "to": "knowledge/robot-intelligence.md",
    "type": "topic:slam"
+  },
+  {
+   "from": "knowledge/github-collected/INDEX.md",
+   "to": "knowledge/vistar-round1.md",
+   "type": "topic:slam"
+  },
+  {
+   "from": "knowledge/robot-intelligence.md",
+   "to": "knowledge/vistar-round1.md",
+   "type": "topic:slam"
+  },
+  {
+   "from": "knowledge/apni-intelligence.md",
+   "to": "knowledge/apni-suraksha.md",
+   "type": "topic:viseme"
   },
   {
    "from": "knowledge/apni-intelligence.md",
    "to": "knowledge/robot-intelligence.md",
    "type": "topic:viseme"
+  },
+  {
+   "from": "knowledge/apni-intelligence.md",
+   "to": "knowledge/vistar-round1.md",
+   "type": "topic:viseme"
+  },
+  {
+   "from": "knowledge/apni-suraksha.md",
+   "to": "knowledge/robot-intelligence.md",
+   "type": "topic:viseme"
+  },
+  {
+   "from": "knowledge/apni-suraksha.md",
+   "to": "knowledge/vistar-round1.md",
+   "type": "topic:viseme"
+  },
+  {
+   "from": "knowledge/robot-intelligence.md",
+   "to": "knowledge/vistar-round1.md",
+   "type": "topic:viseme"
+  },
+  {
+   "from": "knowledge/apni-suraksha.md",
+   "to": "knowledge/github-synthesis.md",
+   "type": "topic:wfc"
   },
   {
    "from": "knowledge/github-collected/INDEX.md",
@@ -166,57 +318,79 @@
   },
   {
    "from": "knowledge/github-collected/INDEX.md",
+   "to": "knowledge/vistar-round1.md",
+   "type": "topic:robot"
+  },
+  {
+   "from": "knowledge/robot-intelligence.md",
+   "to": "knowledge/vistar-round1.md",
+   "type": "topic:robot"
+  },
+  {
+   "from": "knowledge/github-collected/INDEX.md",
    "to": "knowledge/github-synthesis.md",
    "type": "topic:video"
   }
  ],
  "stats": {
-  "notes": 4,
-  "edges": 23,
-  "linked": 4,
+  "notes": 6,
+  "edges": 51,
+  "linked": 6,
   "orphans": 0,
   "topics": 13
  },
  "orphans": [],
  "hubs": [
   {
+   "note": "knowledge/vistar-round1.md",
+   "in": 0,
+   "out": 0,
+   "degree": 21
+  },
+  {
    "note": "knowledge/github-collected/INDEX.md",
    "in": 0,
    "out": 0,
-   "degree": 14
+   "degree": 20
   },
   {
    "note": "knowledge/apni-intelligence.md",
    "in": 0,
    "out": 0,
-   "degree": 11
-  },
-  {
-   "note": "knowledge/github-synthesis.md",
-   "in": 0,
-   "out": 0,
-   "degree": 11
+   "degree": 19
   },
   {
    "note": "knowledge/robot-intelligence.md",
    "in": 0,
    "out": 0,
-   "degree": 10
+   "degree": 17
+  },
+  {
+   "note": "knowledge/github-synthesis.md",
+   "in": 0,
+   "out": 0,
+   "degree": 16
+  },
+  {
+   "note": "knowledge/apni-suraksha.md",
+   "in": 0,
+   "out": 0,
+   "degree": 9
   }
  ],
  "topics": {
-  "3d": 3,
-  "audio": 4,
+  "3d": 4,
+  "audio": 5,
   "goap": 1,
-  "kalman": 1,
-  "level": 4,
+  "kalman": 2,
+  "level": 6,
   "llm": 2,
   "memory": 2,
-  "robot": 2,
-  "slam": 3,
+  "robot": 3,
+  "slam": 4,
   "utility": 1,
   "video": 2,
-  "viseme": 2,
-  "wfc": 1
+  "viseme": 4,
+  "wfc": 2
  }
 }

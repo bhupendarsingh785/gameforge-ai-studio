@@ -27,11 +27,17 @@ phir **tarakki**.
   python3 tools/selfguard.py check
   python3 tools/selfguard.py restore
 """
-import hashlib
 import json
 import subprocess
 import sys
 from pathlib import Path
+
+# SHA256 ka EK hi ghar — manifest bhi yahi use karta hai
+try:
+    from hashcore import sha as _sha, scan as _scan, diff as _diff
+except ImportError:                      # direct run
+    sys.path.insert(0, str(Path(__file__).parent))
+    from hashcore import sha as _sha, scan as _scan, diff as _diff
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "mapping" / "selfguard.json"
@@ -65,18 +71,12 @@ def files():
 
 
 def sha(p):
-    h = hashlib.sha256()
-    with open(p, "rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    """hashcore se — ek hi jagah hashing."""
+    return _sha(p)
 
 
 def snap():
-    data = {}
-    for p in files():
-        rel = str(p.relative_to(ROOT))
-        data[rel] = {"sha": sha(p), "size": p.stat().st_size}
+    data = _scan(ROOT, PROTECT, SKIP)
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps(data, indent=1, sort_keys=True), encoding="utf-8")
     print(f"snapshot: {len(data)} file → {STATE.relative_to(ROOT)}")

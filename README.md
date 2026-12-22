@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.25.0
+**Version:** 0.26.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,37 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Upgrade loop — rate badhta rahe
+
+Bade models ka pattern: **naapo → sabse kamzor pehle → ek badlav → rate**.
+
+`tools/upgrade.py` — har run par:
+
+```
+python test:  169  ✅      js test:  19/19 ✅
+selfguard:    ✅ saaf     graph edges: 51
+code lines:   7742        intel ceiling: 8.0/10
+→ SABSE KAMZOR: ...  → AGLA KADAM: ...
+```
+
+Har run `mapping/upgrade-log.json` me judta hai — **rate** wahin dikhta hai:
+
+```
+python3 tools/upgrade.py --history
+  2 run me: +98 line, +14 test
+  rate: ~49 line/run
+```
+
+**Suraksha sabse pehle** — agar file khoya/chhota hai to test theek karne
+ka koi matlab nahi. `weakest()` seedha selfguard return karta hai.
+
+## Duplication hataya — `tools/hashcore.py`
+
+`manifest.py` aur `selfguard.py` **dono** SHA256 karte the — wahi kaam do
+jagah. Ab ek hi ghar: `hashcore.sha()`, `scan()`, `diff()`.
+
+Bug ho to **ek jagah** theek karna padega, do nahi.
 
 ## Apni suraksha — pehle bachao, phir badho
 
