@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.4.0
+**Version:** 0.5.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -26,6 +26,7 @@ audio file nahi. Isliye repo 100 KB ka hai aur offline chalta hai.
 | `engine/ai/brain.js` | FSM — idle/patrol/chase/attack/flee/dead |
 | `engine/replay.js` | deterministic replay, RLE (89% compress) |
 | `engine/ai/steer.js` | seek / arrive / path-following radius ke saath |
+| `engine/ai/platform_nav.js` | **platformer-aware A*** — jump links ke saath |
 | `engine/anim.js` | animation clips + state machine |
 | `forge/spec.js` | text se level, deterministic |
 | `games/demo/` | khelne layak demo |
@@ -73,7 +74,8 @@ Yeh **assertion ki ginti** hai, poore engine ki coverage ka dawa nahi.
 | `test_anim_steer.js` | 28 | clips, animator, seek/arrive, path radius |
 | `test_regressions.js` | 5 | khaali/null/bada input, seed, rectangular |
 | `test_input.js` | 9 | multi-touch, pointer cancel, keyboard edge |
-| **total** | **115** | |
+| `test_platform_nav.js` | 25 | jump range, khaai, deewar, path quality |
+| **total** | **140** | |
 
 ### Bug jo test ne pakde (aur fix hue)
 
@@ -93,6 +95,7 @@ Yeh **assertion ki ginti** hai, poore engine ki coverage ka dawa nahi.
 | A* 50×50 grid (98 step path) | **4 ms** |
 | Path follow, radius 0.6 | **47 step** |
 | Path follow, radius 0.01 | 124 step (gol ghoomta hai) |
+| Platform A*, 60×20 level, jump links | **0 ms** |
 
 ## Free stack
 
@@ -150,6 +153,35 @@ Bina iske character target ke **aage nikal** jaata hai.
 
 **Smoothing** (Robin Green, Sony) — heading ko velocity se alag rakho aur
 kuch ticks ka average lo. Warna seek aur avoid aapas me ladte hain → "judder".
+
+## Platformer A* — jump links
+
+Normal grid A* maan leta hai ki character **har jagah chal** sakta hai.
+Platformer me woh jhooth hai — 5 cell ka gap hai to chal kar nahi ja sakte,
+**jump** karna padega. Aur jump ki apni unchai/doori hai.
+
+Research (levi.dev "Building a platformer AI"; Envato "A* for 2D Grid-Based
+Platformers"):
+
+> Har node par `jumpLength` (jump phase) rakho — zameen par 0, hawa me
+> badhta. Max se zyada → prune. Trajectory store mat karo, **instructions**
+> (input sequence) store karo — bahut chhota.
+
+Yahan jump links **asli physics se simulate** hote hain:
+
+| | |
+|---|---|
+| jump velocity | 5.4 m/s |
+| walk speed | 4.2 m/s |
+| air time | 2 × 5.4 / 9.81 = **1.10 s** |
+| horizontal range | 4.2 × 1.10 = **4.6 m** |
+
+**Naapa hua:** 4-cell gap paar hota hai, 5-cell **nahi**. Yeh physics se
+milta hai — code me hardcode nahi.
+
+**Bug jo test ne pakda:** chaudi khaai me girna bhi "utarna" gin raha tha
+(grid ke neeche `solid()` true deta hai), isliye 9-cell gap bhi paar ho
+jaata tha. Fix: `ncy >= H` → `null`.
 
 ## Aage
 

@@ -34,13 +34,14 @@
 <script src="../../engine/ai/brain.js"></script>
 <script src="../../engine/ai/pathfind.js"></script>
 <script src="../../engine/ai/steer.js"></script>
+<script src="../../engine/ai/platform_nav.js"></script>
 <script src="../../engine/replay.js"></script>
 <script src="../../engine/anim.js"></script>
 <script>
 (function () {
   'use strict';
   var P = GFPhysics, C = GFCore, A = GFAudio, S = GFSprite, B = GFBrain;
-  var PF = GFPath, ST = GFSteer, AN = GFAnim;
+  var PF = GFPath, ST = GFSteer, AN = GFAnim, PN = GFPlatformNav;
 
   var cv = document.getElementById('c');
   var g = cv.getContext('2d');
@@ -74,6 +75,7 @@
   var solids = [], coins = [], enemies = [], goal = null;
   var player, score, won, dead, tick;
   var navGrid = [];             // 0 = khula, 1 = deewar (pathfinding ke liye)
+  var platNav = null;           // platformer-aware A* (jump links ke saath)
 
   /** Level se nav grid banao — 1 cell = 1 meter */
   function buildNavGrid() {
@@ -85,6 +87,8 @@
       }
       navGrid.push(row);
     }
+    // platformer-aware nav — jump links ke saath
+    platNav = new PN.PlatformNav(navGrid, { jumpV: JUMP_V, walkV: SPEED });
   }
 
   function buildLevel() {
@@ -180,9 +184,13 @@
         if (e.repath <= 0 || e.steer.done) {
           var from = { x: Math.floor(e.x), y: Math.floor(e.y) };
           var to = { x: Math.floor(player.x), y: Math.floor(player.y) };
-          var path = PF.findPath(navGrid, from, to, { maxNodes: 3000 });
+          // platformer-aware A* — jump links ke saath. Normal grid A* se
+          // behtar: woh khaai paar karne ka raasta dhoondh leta hai.
+          var path = platNav ? platNav.findPath(from.x, from.y, to.x, to.y,
+                                                { maxNodes: 2500 }) : null;
+          if (!path) path = PF.findPath(navGrid, from, to, { maxNodes: 2000 });
           if (path && path.length) e.steer.setPath(path);
-          e.repath = 0.45;                 // har 0.45s me dobara
+          e.repath = 0.35;                 // har 0.35s me dobara
         }
         var mv = e.steer.step({ x: e.x, y: e.y }, { x: e.vx, y: 0 }, dt, 1);
         e.vx = mv.vx;
