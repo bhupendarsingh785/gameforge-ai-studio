@@ -55,7 +55,7 @@ def js_tests():
 def py_tests():
     rc, o = run([sys.executable, "-m", "unittest",
                  "tests.test_project_pipeline", "tests.test_extended_pipeline",
-                 "tests.test_godot_gen", "tests.test_godot_runtime", "tests.test_genres", "tests.test_leveldesign", "tests.test_playtest", "tests.test_wfc", "tests.test_ghcollect", "tests.test_robot", "tests.test_intelligence_map", "tests.test_knowledge_graph"], 280)
+                 "tests.test_godot_gen", "tests.test_godot_runtime", "tests.test_genres", "tests.test_leveldesign", "tests.test_playtest", "tests.test_wfc", "tests.test_ghcollect", "tests.test_robot", "tests.test_intelligence_map", "tests.test_knowledge_graph", "tests.test_selfguard"], 280)
     if rc == -1:
         return [("python pipeline", BLOCKED, "timeout")]
     if rc == 0:
@@ -152,6 +152,19 @@ def main():
         return 0
 
     rows = []
+    # SELFGUARD sabse pehle — apne aap ko nuksan se bachao
+    rc, o = run([sys.executable, "tools/selfguard.py", "check"], 60)
+    if rc == -1:
+        rows.append(("selfguard", BLOCKED, "timeout"))
+    elif rc == 0:
+        rows.append(("selfguard", PASS, "kuch nahi khoya/chhota"))
+    elif rc == 2:
+        rows.append(("selfguard", NOT_TESTED, "snapshot nahi"))
+    else:
+        # line dhoondo jisme problem likhi ho
+        bad = [l.strip() for l in (o or "").splitlines() if "❌" in l or "⚠️" in l]
+        rows.append(("selfguard", FAIL, bad[0][:40] if bad else "problem"))
+
     rows += js_tests()
     rows += py_tests()
     rows += structure()

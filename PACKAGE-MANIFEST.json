@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
-  "version": "0.24.0",
-  "file_count": 109,
+  "version": "0.25.0",
+  "file_count": 113,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -66,12 +66,14 @@
     "gameforge/wfc.py",
     "games/demo/index.html",
     "knowledge/apni-intelligence.md",
+    "knowledge/apni-suraksha.md",
     "knowledge/github-collected/INDEX.md",
     "knowledge/github-collected/github-2026-12-22.json",
     "knowledge/github-synthesis.md",
     "knowledge/robot-intelligence.md",
     "knowledge/vistar-round1.md",
     "mapping/knowledge-graph.json",
+    "mapping/selfguard.json",
     "package.json",
     "schemas/game-project.schema.json",
     "tests/test_advanced.js",
@@ -100,6 +102,7 @@
     "tests/test_properties.js",
     "tests/test_regressions.js",
     "tests/test_robot.py",
+    "tests/test_selfguard.py",
     "tests/test_sprite.js",
     "tests/test_tickrate.js",
     "tests/test_tracking.js",
@@ -111,6 +114,7 @@
     "tools/knowledge_graph.py",
     "tools/manifest.py",
     "tools/robot_budget.py",
+    "tools/selfguard.py",
     "tools/verify_upstreams.py"
   ]
 }

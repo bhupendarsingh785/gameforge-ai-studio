@@ -1,0 +1,402 @@
+{
+ "PLAN.md": {
+  "sha": "9c13b9e9426b8c362ef2963dfbd8efc1f96fcf7bcc809605935e5f21af74d526",
+  "size": 2522
+ },
+ "README.md": {
+  "sha": "e8bc07f422328995eedf48b37297392eec5834f89ee366fcc9a76f661b83fe6a",
+  "size": 31298
+ },
+ "UPSTREAMS.md": {
+  "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
+  "size": 1819
+ },
+ "docs/AI_GAME_CREATION_PIPELINE.md": {
+  "sha": "eff3140b963cf2544b1e932b462e2ce2d29b50103182ab2542a9e8a2674a19f3",
+  "size": 2223
+ },
+ "docs/ARCHITECTURE.md": {
+  "sha": "c69b6bb0be67b31e98a8de9977a2da6a287346db0ecd24128e2eaadd10ce9828",
+  "size": 5553
+ },
+ "docs/ENGINE_BUILD_AND_QA.md": {
+  "sha": "a8d7c0088e9687ece172018b47cfeb5fcc0571ca863b785d70aa812d29baf53c",
+  "size": 2377
+ },
+ "docs/GODOT_ADAPTER.md": {
+  "sha": "9f12c67fa19460b82a3bb3f4e3cc2125638fa781659a1ff91329c5aa57e3b548",
+  "size": 2733
+ },
+ "docs/IMPLEMENTATION_STATUS_V0.9.md": {
+  "sha": "53ee41c4df921bd6543fa5b5d360cc43951d824469e7f68918182dac968c5856",
+  "size": 2358
+ },
+ "docs/PLATFORM_COMPATIBILITY.md": {
+  "sha": "27b9f8c187dd19a3cd943afde11b9b2a53a4545a0b4defca266429ea03ba7905",
+  "size": 2618
+ },
+ "docs/PROJECT_SCHEMA_AND_AGENT.md": {
+  "sha": "3e0b4d60336181d970207ff8b3ea50be2c0b5305780bb0a5651b7d33e892413d",
+  "size": 1256
+ },
+ "docs/RELEASE_CHECKLIST.md": {
+  "sha": "8c2fe076378b02222bcd23a9a5ce4fa388ee7495066b44cd02a3e1dd291a364b",
+  "size": 596
+ },
+ "docs/RESEARCH_DECISIONS.md": {
+  "sha": "1693004c5438fd2e72dab78ffd3effdce2c01bf8353edc19956f38f9d4dba42e",
+  "size": 3370
+ },
+ "docs/ROADMAP.md": {
+  "sha": "7960ec89e003c459ec2659bdc9e6da3cac8fac278aec388cc978cf08b373121c",
+  "size": 1640
+ },
+ "docs/UPSTREAM_INTEGRATION_POLICY.md": {
+  "sha": "76c96f855712aaf16b445d06bee18e2772e5d5194c1a872e37c2d2bd9a70b0db",
+  "size": 778
+ },
+ "engine/ai/brain.js": {
+  "sha": "1403d88d20e779cd46024f47f60895bcdb2d4389ff725f219da9e62f9e72fdc3",
+  "size": 3937
+ },
+ "engine/ai/kalman.js": {
+  "sha": "aab1df6b9580d9bf0d06425a7df671e71d70c8817c27ba099a2ebb93673d3cda",
+  "size": 5622
+ },
+ "engine/ai/pathfind.js": {
+  "sha": "2b5c9cd767bda1fc1b1b7aeed92bdac513de5e649047bf134d1a5b652e710f10",
+  "size": 4438
+ },
+ "engine/ai/planner.js": {
+  "sha": "6c595be218d066fc553c0efb585aa0d439b0ab24805da8676a97bc7af8416d36",
+  "size": 9918
+ },
+ "engine/ai/platform_nav.js": {
+  "sha": "e15aa5de177cb444783654795a82b7d5c823d19181e905ad7554618a73d47067",
+  "size": 7194
+ },
+ "engine/ai/steer.js": {
+  "sha": "2047a8050dd655a180e3cd91ec509eae67769a2708129bc72d08bf63d52690dd",
+  "size": 4623
+ },
+ "engine/ai/tracking.js": {
+  "sha": "ae864f20e2dde8ae7366b2067cef5d7f2cf0c6973f68cf4064f32a585251fbab",
+  "size": 7222
+ },
+ "engine/ai/utility.js": {
+  "sha": "3467d5b4ecb1e32bd44f1c9884ded95391ab4f11b361a1da2b533f1b1d478d47",
+  "size": 3942
+ },
+ "engine/anim.js": {
+  "sha": "e27b21d99c9721a178b750ac4a26ca2233c000e04f78495110e36a5a35519324",
+  "size": 3198
+ },
+ "engine/audio.js": {
+  "sha": "b3ff21d38065f42bb365eddbe2d15ac4c7605a82d7bcc4fe5a9a83795814d4c4",
+  "size": 3925
+ },
+ "engine/core.js": {
+  "sha": "771e0e232490ab58f7c6be2c057fbf1fb78fc7671604869b94e92499f841e365",
+  "size": 6211
+ },
+ "engine/determinism.js": {
+  "sha": "a602b76b2f7c51712b1f560189ec33560c258e9eb9536bb6eb3d0a4b9a6633e1",
+  "size": 6742
+ },
+ "engine/ecs/ecs.js": {
+  "sha": "7ecdbb5aadf34a1441ee2775aeef54a454a2122fe5b3ef6622884a39700c889b",
+  "size": 3484
+ },
+ "engine/feel.js": {
+  "sha": "ee3191560930177e864bda3127028f01467f838144450a661f60c00a0eb7e971",
+  "size": 11362
+ },
+ "engine/physics.js": {
+  "sha": "2d2274f1e1b39e13a653b86f653aa117a1af390fbe07abbf0e57b6dec2db8546",
+  "size": 5610
+ },
+ "engine/proptest.js": {
+  "sha": "11d4054fa286b0791b8fd7d93eff75af2bd0e518e43ca5c98d3bf51c317c782f",
+  "size": 5552
+ },
+ "engine/replay.js": {
+  "sha": "cd13e262e4f5e1bb7e0ab7f44e77f138daf85e9bb3a3398da8f9d1755d3bbdb2",
+  "size": 2176
+ },
+ "engine/spatial.js": {
+  "sha": "59cd9d3fd9e2659e4e864da710bf60c4bd13c727e020f185c58b221b8e869f11",
+  "size": 3460
+ },
+ "engine/sprite.js": {
+  "sha": "8c55965fd731526b1a45ec41b455a187537c39af7d73761bd4625acfd987de5c",
+  "size": 4686
+ },
+ "engine/viseme.js": {
+  "sha": "6ed40fa979c45e478becfbe8e58c1d4f7c80ec4042b154c275f30eae59e30f87",
+  "size": 7092
+ },
+ "examples/spec-2d.json": {
+  "sha": "c9c7bbb0e8413d616dbe6d94ffad38dc9d7a4086bf29ea7f32572bc8ef56ede0",
+  "size": 559
+ },
+ "examples/spec-3d.json": {
+  "sha": "f7147edfe33d0e850fadacec9ec7658ea974ce0bba17cc6d7414b8cf0e8dbb60",
+  "size": 496
+ },
+ "gameforge/__init__.py": {
+  "sha": "8d940df113514081daefea3146c24e1a35dba420a051b3c490866649f9b2f91d",
+  "size": 40
+ },
+ "gameforge/agent.py": {
+  "sha": "3a162cd4cede276d8c903b9c5156772c8f7b12db1dc3fe76185616ab83bfa091",
+  "size": 2869
+ },
+ "gameforge/ai_provider.py": {
+  "sha": "ad6b0a36a196f36640e2282916439fa4ac995b6c3df1f241c148282c45e623a7",
+  "size": 3129
+ },
+ "gameforge/assets.py": {
+  "sha": "062c933b4754b7798bfd5ae57b804d1597ab84048b8db591beadd43a03a50fb9",
+  "size": 1527
+ },
+ "gameforge/cli.py": {
+  "sha": "9c851c4cd61624e09ec43353d05b0e085b70e41aae601fd761ea5fdfcc85bc57",
+  "size": 4774
+ },
+ "gameforge/critics.py": {
+  "sha": "84de6dc2ed8e8762e830336dc4c9dccdd9057f3b8ee6c5e732c791270152034d",
+  "size": 8892
+ },
+ "gameforge/engine_cli.py": {
+  "sha": "d83897ad5432e93a97892cf9b85a7e4ad56640966011a3946e101b792dec5318",
+  "size": 2561
+ },
+ "gameforge/gen2d.py": {
+  "sha": "b2e40af4d5b90f95871472a5cea707df9450c9327ab7cec3a1bda9b00c026b6b",
+  "size": 10979
+ },
+ "gameforge/genres.py": {
+  "sha": "4d4149ee1824243041e6dbfc4a54d4be85537af43f9755bbdfecf1c2890df6b9",
+  "size": 4441
+ },
+ "gameforge/godot.py": {
+  "sha": "c74bb37414a126a647800d3fcd740a8d58d06082a760576a2c3a6bc9218ac938",
+  "size": 21060
+ },
+ "gameforge/leveldesign.py": {
+  "sha": "a97e3b9dd236dc2b2dedca9759a5c18a07676cbf313ef61aa87d86e96bd5d029",
+  "size": 6135
+ },
+ "gameforge/levelgen.py": {
+  "sha": "f1109b58ad0c17138eab24982cb7e0749ead6f34c900b78adb8302753baeac60",
+  "size": 10071
+ },
+ "gameforge/playtest.py": {
+  "sha": "48ce211a714aabe66724395d6b42b4149c22dcfb11078f44367cc791c2109d00",
+  "size": 15629
+ },
+ "gameforge/project_store.py": {
+  "sha": "bf4f348750b9b77ec624fee6976325c91680f65a5e1f60733ab85536780c5af2",
+  "size": 2591
+ },
+ "gameforge/qa.py": {
+  "sha": "c49b21173f8c82c61af871d2f01c3d3aaa02682de27133a41feb36460a38dfd2",
+  "size": 2027
+ },
+ "gameforge/spec.py": {
+  "sha": "a99075db933b99e9b108aba88a9aa8856a2029d9fd8e0a909fb2430d9415d8e9",
+  "size": 3692
+ },
+ "gameforge/wfc.py": {
+  "sha": "691ed4f6bd66ef4ced4e4c96abfcc2427b1a39a7075ded695d4d6888987b0243",
+  "size": 13468
+ },
+ "knowledge/apni-intelligence.md": {
+  "sha": "c5ad80a2be46d330be3d8e870e8ecb8051b8ae47e2151d84c2ae15f6b5bc7da5",
+  "size": 2993
+ },
+ "knowledge/apni-suraksha.md": {
+  "sha": "6f27b44a42a2fe70e8cf6ca8e40ce46bdfb66a7bd4a91be436b83ab7a0461249",
+  "size": 2528
+ },
+ "knowledge/github-synthesis.md": {
+  "sha": "ff6487ab6fafaacd4e19b8f12c84e155e259096f1f4d3bf7e68f86e88bc6fa15",
+  "size": 5506
+ },
+ "knowledge/robot-intelligence.md": {
+  "sha": "7983fecd8966d10cbdfec46bb0589c165e962a1507e13baccd1915aa14d3e17e",
+  "size": 8427
+ },
+ "knowledge/vistar-round1.md": {
+  "sha": "5e0daeea9016f00a0634203e9ab3cd2f30ef625499097a4c02e2d8318d99be76",
+  "size": 3297
+ },
+ "package.json": {
+  "sha": "49fe876f78b42c2003763bb1b3909c2902159e73aca37305fe0ecdd72ff4e41e",
+  "size": 1812
+ },
+ "schemas/game-project.schema.json": {
+  "sha": "04b16a34cd60c924ffc881ff31e93ceadb7f07f04b0905c5f8893af5c839dc14",
+  "size": 1364
+ },
+ "tests/test_advanced.js": {
+  "sha": "0fa714fb77b283505223b63e1f7b226ef0da284bbb23037666ed4a9e4ddb7acf",
+  "size": 7015
+ },
+ "tests/test_anim_steer.js": {
+  "sha": "84bfed08df30d8255455155c369903373663c79abff146bf515a8528b383e687",
+  "size": 3584
+ },
+ "tests/test_audio.js": {
+  "sha": "72739f9f86e60533138560e1803c267b8960006e5c11e5cd8fe41d620454160a",
+  "size": 2219
+ },
+ "tests/test_crossplatform.js": {
+  "sha": "81cd21a33aeb007fc252f0f2597add30261fe00449ff568fe18e24381e37cee1",
+  "size": 5549
+ },
+ "tests/test_determinism.js": {
+  "sha": "aff17627896301a5acfd723bca3003a6031a34483b73efdd07e455df26180842",
+  "size": 6386
+ },
+ "tests/test_extended_pipeline.py": {
+  "sha": "1bdbc045eb32e85e1a9cf5ff4c8b0c04efa68d2260ef8a98705999acca11dc3d",
+  "size": 3508
+ },
+ "tests/test_feel.js": {
+  "sha": "05241924b73194f601aa6cedcebe2cad4d388fbfcc776bf9ba06879809693ad5",
+  "size": 8041
+ },
+ "tests/test_forge.js": {
+  "sha": "eb7297ff633e4d19e37b3e02a277776432731a6ded6adc5365eef5cdf49297ef",
+  "size": 2291
+ },
+ "tests/test_game.js": {
+  "sha": "504a9ae4e09429a893119beafca5bac4f0abfbc28c05fe11b7d81d886b2b8782",
+  "size": 3305
+ },
+ "tests/test_genres.py": {
+  "sha": "34f58229d76742244201c8df7768feb712de090de551dca1fcd880cfb80b2ba1",
+  "size": 6048
+ },
+ "tests/test_ghcollect.py": {
+  "sha": "0b95c6459005b5e45b56e366133f86d88d258db5680d646cc2ce276a73876a4b",
+  "size": 3343
+ },
+ "tests/test_godot_gen.py": {
+  "sha": "78e61d3a6039e0957361ec66a9a45dca8ac571afc1fa657770438b1d63ee0e00",
+  "size": 4227
+ },
+ "tests/test_godot_runtime.py": {
+  "sha": "85e6a86e96f1d4686e4df6da493114f663cfc07f37698c23a7c2511522b56020",
+  "size": 4325
+ },
+ "tests/test_input.js": {
+  "sha": "96253a767f42fe7cb38e8754ca3f3049bc0f506f2785bcc92deecc55140f1c29",
+  "size": 1581
+ },
+ "tests/test_intelligence_map.py": {
+  "sha": "49e34ae2c7f5d5e2ced5a4fd3bdf82cdb921621833f7d75c238f638b58eb8e88",
+  "size": 2949
+ },
+ "tests/test_kalman_viseme.js": {
+  "sha": "d75664f5650cc59a09b5ff52fcf7f08d9aa7f0d6020bb190cad54242c7e505bd",
+  "size": 3243
+ },
+ "tests/test_knowledge_graph.py": {
+  "sha": "91900cf82497d1b20ae837c915d44de605ddff5b4b07cf3ad217472bcb4f21af",
+  "size": 3237
+ },
+ "tests/test_leveldesign.py": {
+  "sha": "0b8566d86fa6dc2b647d1e15038800f84c3ee88e723d1f5ba59009f1add6502f",
+  "size": 6655
+ },
+ "tests/test_loop.js": {
+  "sha": "69286070d92bb8aa1a3a387dc40abbbb95313e6946a30207ba18aa46bc290576",
+  "size": 1635
+ },
+ "tests/test_planner.js": {
+  "sha": "5983029d59af00f5e42689bee0a3f870a226073b35f316a19894a1e7a56bdd2e",
+  "size": 4516
+ },
+ "tests/test_platform_nav.js": {
+  "sha": "b9eaab2b7c6ac4ced106ade5f2f5631ea630db590b3fe5585a71cc89029cc2a4",
+  "size": 3345
+ },
+ "tests/test_playtest.py": {
+  "sha": "0e8c04faf9eb906935fbd8c5a9c700bb113c49eed382a3c6adaa54e4bc17f5e4",
+  "size": 6161
+ },
+ "tests/test_project_pipeline.py": {
+  "sha": "c17c4f5291ea42057dfb0dd2311219311a06712bac15a081d56cc112720a696e",
+  "size": 3894
+ },
+ "tests/test_properties.js": {
+  "sha": "9852679a988258e7eb6a8e3c6faebda0aaeb0f53eb8170428bb9e519ac7d8784",
+  "size": 12392
+ },
+ "tests/test_regressions.js": {
+  "sha": "b7f44263425c388918931dbe0be180a2f509f175a757cf5d0a387472551c82b4",
+  "size": 1107
+ },
+ "tests/test_robot.py": {
+  "sha": "71a765110d04afac8cbd0169e6a2bd7921713c9717cb3ce3e7c7397daa7c462c",
+  "size": 3917
+ },
+ "tests/test_selfguard.py": {
+  "sha": "113cff9b81bba9989aa4834f0e81dc3c572e993e8e3ca93b4d0506cdab73b1d6",
+  "size": 4044
+ },
+ "tests/test_sprite.js": {
+  "sha": "49f6bfd9221bdde59f3001759432ceb108d8928d012e79e734da480b570962ac",
+  "size": 3807
+ },
+ "tests/test_tickrate.js": {
+  "sha": "92f0c11fe298b34fdd072cf1be321264d99f23e8ba9d8f0e64dc871980a8df2b",
+  "size": 3836
+ },
+ "tests/test_tracking.js": {
+  "sha": "e5546c9668f88d9bfd0e87543060b94bfe2ecb59e8bf97ca05e8e02eb92f4f4a",
+  "size": 3729
+ },
+ "tests/test_utility.js": {
+  "sha": "4e34d9a969abd8436312cd3ae66db3ecb2c7d8343ca1d9ae70e0d7aa9af320c7",
+  "size": 2809
+ },
+ "tests/test_wfc.py": {
+  "sha": "70eb5c368b9329d5fb5efae7d4a07db7f4df1ff18441a058eda1bf9e8053cd4d",
+  "size": 3875
+ },
+ "tools/audit.py": {
+  "sha": "cbf4ce4e231e1ca74dad897458872be8ed2b7519721b5a597a687ab417e2abc3",
+  "size": 7598
+ },
+ "tools/ghcollect.py": {
+  "sha": "57016f36be751c247826f7e722d2f05351db97da91bfc6abdeb50f68f7c109aa",
+  "size": 6239
+ },
+ "tools/intelligence_map.py": {
+  "sha": "c767718887a58280ac8d112bbfd2cd349d0049d7c5c8da6e18b85f04ccc859c3",
+  "size": 8870
+ },
+ "tools/knowledge_graph.py": {
+  "sha": "7b7ec71c5127376d2d941f26e4bf1eb60490c9af88ef263ad39064b35464775c",
+  "size": 5230
+ },
+ "tools/manifest.py": {
+  "sha": "4170fe74e1eb4e21ce5bc964ed671fe7713cb5fcf276d36a9b8b2f6164fe1adc",
+  "size": 5369
+ },
+ "tools/robot_budget.py": {
+  "sha": "27c85abd8d403b58cb3ed377c94405a00b83a145920130d85d18a81379570685",
+  "size": 5179
+ },
+ "tools/selfguard.py": {
+  "sha": "4fa3ff69332d7f59b03fd14a55bd1e0457a7a65d7dc7912e18378811a23aab23",
+  "size": 5483
+ },
+ "tools/verify_upstreams.py": {
+  "sha": "23b544cb6f796816fa29a3face804f19159c4ffceffc87e27cae9b8e323bd4af",
+  "size": 4399
+ }
+}

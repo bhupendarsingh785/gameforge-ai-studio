@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.24.0
+**Version:** 0.25.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,29 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Apni suraksha — pehle bachao, phir badho
+
+`tools/selfguard.py` — **audit me sabse pehle** chalta hai.
+
+| guard | kya |
+|---|---|
+| **snap** | 98 zaroori file ka SHA256 + size |
+| **check** | gaya / chhota / khaali |
+| **downgrade detect** | 40% se zyada chhoti → **CHILLAO** |
+| **restore** | git se wapas |
+
+**Sabse aam nuksan size regression hai** — file 500 line se 50 line.
+Koi error nahi aata, bas kaam band. Isliye size par nazar.
+
+**Saboot — jaan-boojh kar toda:**
+
+```
+❌ GAYAB   gameforge/wfc.py
+❌ KHAALI  engine/viseme.js  (7092 → 0)
+⚠️  CHHOTI  engine/physics.js (5610 → 1407, 25%)
+→ restore: 3/3 wapas ✅
+```
 
 ## Vistar — 6.8 → 7.6 (plan se poora)
 
