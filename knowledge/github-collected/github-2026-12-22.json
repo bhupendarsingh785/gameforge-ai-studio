@@ -1,0 +1,3372 @@
+{
+ "video": {
+  "repos": [
+   {
+    "repo": "huggingface/diffusers",
+    "stars": 35175,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "🤗 Diffusers: State-of-the-art diffusion models for image, video, and audio generation in PyTorch.",
+    "url": "https://github.com/huggingface/diffusers",
+    "topics": [
+     "deep-learning",
+     "diffusion",
+     "flux",
+     "image-generation",
+     "image2image",
+     "image2video"
+    ],
+    "query": "video generation diffusion"
+   },
+   {
+    "repo": "open-mmlab/mmagic",
+    "stars": 7491,
+    "lang": "Jupyter Notebook",
+    "license": "Apache-2.0",
+    "desc": "OpenMMLab Multimodal Advanced, Generative, and Intelligent Creation Toolbox. Unlock the magic 🪄: Generative-AI (AIGC), easy-to-use APIs, awsome model zoo, diffu",
+    "url": "https://github.com/open-mmlab/mmagic",
+    "topics": [
+     "aigc",
+     "computer-vision",
+     "deep-learning",
+     "diffusion",
+     "diffusion-models",
+     "generative-adversarial-network"
+    ],
+    "query": "video generation diffusion"
+   },
+   {
+    "repo": "showlab/Awesome-Video-Diffusion",
+    "stars": 5865,
+    "lang": null,
+    "license": "NONE",
+    "desc": "A curated list of recent diffusion models for video generation, editing, and various other applications.",
+    "url": "https://github.com/showlab/Awesome-Video-Diffusion",
+    "topics": [
+     "awesome",
+     "diffusion-models",
+     "motion-customization",
+     "video-editing",
+     "video-generation",
+     "video-generation-evaluation"
+    ],
+    "query": "video generation diffusion"
+   },
+   {
+    "repo": "showlab/Tune-A-Video",
+    "stars": 4341,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "[ICCV 2023] Tune-A-Video: One-Shot Tuning of Image Diffusion Models for Text-to-Video Generation",
+    "url": "https://github.com/showlab/Tune-A-Video",
+    "topics": [],
+    "query": "video generation diffusion"
+   },
+   {
+    "repo": "Picsart-AI-Research/Text2Video-Zero",
+    "stars": 4249,
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "desc": "[ICCV 2023 Oral] Text-to-Image Diffusion Models are Zero-Shot Video Generators",
+    "url": "https://github.com/Picsart-AI-Research/Text2Video-Zero",
+    "topics": [
+     "video-editing",
+     "video-generation"
+    ],
+    "query": "text to video model"
+   },
+   {
+    "repo": "QwenLM/Qwen2.5-Omni",
+    "stars": 4110,
+    "lang": "Jupyter Notebook",
+    "license": "Apache-2.0",
+    "desc": "Qwen2.5-Omni is an end-to-end multimodal model by Qwen team at Alibaba Group, capable of understanding text, audio, vision, video, and performing real-time spee",
+    "url": "https://github.com/QwenLM/Qwen2.5-Omni",
+    "topics": [],
+    "query": "text to video model"
+   },
+   {
+    "repo": "cirosantilli/china-dictatorship",
+    "stars": 3415,
+    "lang": "HTML",
+    "license": "CC-BY-SA-4.0",
+    "desc": "反中共政治宣传库。Anti Chinese government propaganda. 住在中国真名用户的网友请别给星星，不然你要被警察请喝茶。常见问答集，新闻集和饭店和音乐建议。卐习万岁卐。冠状病毒审查郝海东新疆改造中心六四事件法轮功 996.ICU709大抓捕巴拿马文件邓家贵低端人口西藏骚乱。Friends wh",
+    "url": "https://github.com/cirosantilli/china-dictatorship",
+    "topics": [
+     "996",
+     "censorship",
+     "censorship-circumvention",
+     "china",
+     "china-dictatorship",
+     "chinese-communist-party"
+    ],
+    "query": "text to video model"
+   },
+   {
+    "repo": "ali-vilab/VGen",
+    "stars": 3146,
+    "lang": "Python",
+    "license": "NONE",
+    "desc": "Official repo for VGen: a holistic video generation ecosystem for video generation building on diffusion models",
+    "url": "https://github.com/ali-vilab/VGen",
+    "topics": [
+     "diffusion-models",
+     "video-synthesis"
+    ],
+    "query": "video generation diffusion"
+   },
+   {
+    "repo": "ddalcu/mlx-serve",
+    "stars": 2951,
+    "lang": "Zig",
+    "license": "NOASSERTION",
+    "desc": "Native LLM inference server for Apple Silicon. OpenAI + Anthropic API compatible. No Python. Zig backend, Swift frontend macOS app with chat, music, voice, vide",
+    "url": "https://github.com/ddalcu/mlx-serve",
+    "topics": [
+     "agent",
+     "anthropic-api",
+     "apple-silicon",
+     "claude-code",
+     "deepseek-v4",
+     "diffusion"
+    ],
+    "query": "video generation diffusion"
+   },
+   {
+    "repo": "TMElyralab/MuseV",
+    "stars": 2866,
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "desc": "MuseV: Infinite-length and High Fidelity Virtual Human Video Generation with Visual Conditioned Parallel Denoising",
+    "url": "https://github.com/TMElyralab/MuseV",
+    "topics": [
+     "diffusion",
+     "human-video-generation",
+     "image2video",
+     "infinite-length",
+     "musev",
+     "video-generation"
+    ],
+    "query": "video generation diffusion"
+   },
+   {
+    "repo": "SoraWebui/SoraWebui",
+    "stars": 2389,
+    "lang": "TypeScript",
+    "license": "Apache-2.0",
+    "desc": "SoraWebui is an open-source Sora web client, enabling users to easily create videos from text with OpenAI's Sora model.",
+    "url": "https://github.com/SoraWebui/SoraWebui",
+    "topics": [
+     "openai",
+     "sora",
+     "webui"
+    ],
+    "query": "text to video model"
+   },
+   {
+    "repo": "PKU-YuanGroup/Helios",
+    "stars": 2318,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "[TPAMI 2026🔥] Helios: Real Real-Time Long Video Generation Model",
+    "url": "https://github.com/PKU-YuanGroup/Helios",
+    "topics": [
+     "acceleration",
+     "diffusion",
+     "diffusion-model",
+     "diffusion-models",
+     "efficient-tuning",
+     "high-quality"
+    ],
+    "query": "video generation diffusion"
+   },
+   {
+    "repo": "gege-circle/.github",
+    "stars": 2172,
+    "lang": null,
+    "license": "NONE",
+    "desc": "这里是GitHub的草场，也是戈戈圈爱好者的交流地，主要讨论动漫、游戏、科技、人文、生活等所有话题，欢迎各位小伙伴们在此讨论趣事。This is GitHub grassland, and the community place for Gege circle lovers, mainly discusses anim",
+    "url": "https://github.com/gege-circle/.github",
+    "topics": [
+     "a-soul",
+     "acfun",
+     "bilibili",
+     "china",
+     "gege-circle",
+     "message-board"
+    ],
+    "query": "text to video model"
+   },
+   {
+    "repo": "veedstudio/open-edit",
+    "stars": 1892,
+    "lang": "TypeScript",
+    "license": "Apache-2.0",
+    "desc": "Open-source, agent-driven editing pipeline: create subtitles, motion graphics, slides, edit and render videos.",
+    "url": "https://github.com/veedstudio/open-edit",
+    "topics": [
+     "ai-agents",
+     "captions",
+     "claude-code",
+     "ffmpeg",
+     "macos",
+     "subtitles"
+    ],
+    "query": "video editing ffmpeg pipeline"
+   },
+   {
+    "repo": "gufo-org/gufo",
+    "stars": 1723,
+    "lang": "C++",
+    "license": "MIT",
+    "desc": "The open-source AI engine for AMD Ryzen AI: Strix Halo, Gorgon Halo, Strix Point and Gorgon Point, 32 to 192 GiB. Text, embedding, speech, image, video and musi",
+    "url": "https://github.com/gufo-org/gufo",
+    "topics": [
+     "amd",
+     "asr",
+     "gfx1151",
+     "image-generation",
+     "llm",
+     "ryzen-ai"
+    ],
+    "query": "text to video model"
+   },
+   {
+    "repo": "itsPremkumar/Automated-Video-Generator",
+    "stars": 161,
+    "lang": "TypeScript",
+    "license": "MIT",
+    "desc": "Agentic AI video generator — fully autonomous text-to-video pipeline with free TTS/voice-clone, auto-editing, captions, and 20+ single-task operations. Zero-cos",
+    "url": "https://github.com/itsPremkumar/Automated-Video-Generator",
+    "topics": [
+     "agentic",
+     "ai",
+     "ai-video",
+     "automation",
+     "captions",
+     "chatterbox"
+    ],
+    "query": "video editing ffmpeg pipeline"
+   },
+   {
+    "repo": "prefix-tree/uberscene",
+    "stars": 110,
+    "lang": "TypeScript",
+    "license": "MIT",
+    "desc": "A whole multimedia pipeline written as code: one TSX file is the video, played in the browser, edited on a timeline, exported to MP4, WebM, ProRes, audio or sti",
+    "url": "https://github.com/prefix-tree/uberscene",
+    "topics": [
+     "animation",
+     "ffmpeg",
+     "gsap",
+     "motion-graphics",
+     "react",
+     "rendering"
+    ],
+    "query": "video editing ffmpeg pipeline"
+   },
+   {
+    "repo": "billythegoat356/OVNI",
+    "stars": 48,
+    "lang": "C",
+    "license": "NONE",
+    "desc": "🛸 Optimized Video Native Interface - The fastest video editing GPU-accelerated pipeline.",
+    "url": "https://github.com/billythegoat356/OVNI",
+    "topics": [
+     "cuda",
+     "ffmpeg",
+     "moviepy",
+     "nvc",
+     "nvdec",
+     "nvenc"
+    ],
+    "query": "video editing ffmpeg pipeline"
+   },
+   {
+    "repo": "AgriciDaniel/claude-video",
+    "stars": 44,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "AI-powered video production suite for Claude Code. Edit, transcode, caption, analyze, generate (Veo), stock footage promos with contrast-aware text, shortform p",
+    "url": "https://github.com/AgriciDaniel/claude-video",
+    "topics": [
+     "ai-tools",
+     "ai-video",
+     "claude-code",
+     "claude-code-skill",
+     "ffmpeg",
+     "python"
+    ],
+    "query": "video editing ffmpeg pipeline"
+   },
+   {
+    "repo": "rahadexe/agent-video-editor",
+    "stars": 23,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "Local, open-source video editing pipeline and agent skills for Antigravity, Claude Code, Cursor, and Codex. Dual-mode raw cut, motion graphics, and Remotion 4.",
+    "url": "https://github.com/rahadexe/agent-video-editor",
+    "topics": [
+     "agent-skills",
+     "agent-video-editor",
+     "ai-video",
+     "ai-video-editor",
+     "antigravity",
+     "claude-code"
+    ],
+    "query": "video editing ffmpeg pipeline"
+   },
+   {
+    "repo": "Supersynergy/awesome-ai-video-editing",
+    "stars": 13,
+    "lang": null,
+    "license": "CC0-1.0",
+    "desc": "A curated list of AI video editing & production tools — agent-native focus: Claude Code skills, MCP servers, CLI pipelines. 110+ tools, stars verified June 2026",
+    "url": "https://github.com/Supersynergy/awesome-ai-video-editing",
+    "topics": [
+     "agent-skills",
+     "ai-video",
+     "awesome",
+     "awesome-list",
+     "claude-code",
+     "comfyui"
+    ],
+    "query": "video editing ffmpeg pipeline"
+   },
+   {
+    "repo": "TheUnknown550/ScriptSmith-Engine",
+    "stars": 9,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "AI video pipeline that turns text scripts into narrated YouTube videos with TTS, AI scene images, SFX, and FFmpeg editing.",
+    "url": "https://github.com/TheUnknown550/ScriptSmith-Engine",
+    "topics": [
+     "ai-image-generation",
+     "ai-video",
+     "audio-processing",
+     "automation",
+     "content-creation",
+     "gemini"
+    ],
+    "query": "video editing ffmpeg pipeline"
+   }
+  ]
+ },
+ "audio": {
+  "repos": [
+   {
+    "repo": "debpalash/VoiceStudio",
+    "stars": 134029,
+    "lang": "Python",
+    "license": "AGPL-3.0",
+    "desc": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation i",
+    "url": "https://github.com/debpalash/VoiceStudio",
+    "topics": [
+     "ai",
+     "audiobook",
+     "cuda",
+     "dubbing",
+     "elevenlabs-alternative",
+     "huggingface"
+    ],
+    "query": "voice cloning TTS"
+   },
+   {
+    "repo": "bilibili/GPT-SoVITS",
+    "stars": 65305,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "1 min voice data can also be used to train a good TTS model! (few shot voice cloning)",
+    "url": "https://github.com/bilibili/GPT-SoVITS",
+    "topics": [
+     "text-to-speech",
+     "tts",
+     "vits",
+     "voice-clone",
+     "voice-cloneai",
+     "voice-cloning"
+    ],
+    "query": "voice cloning TTS"
+   },
+   {
+    "repo": "CorentinJ/Real-Time-Voice-Cloning",
+    "stars": 60287,
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "desc": "Clone a voice in 5 seconds to generate arbitrary speech in real-time",
+    "url": "https://github.com/CorentinJ/Real-Time-Voice-Cloning",
+    "topics": [
+     "deep-learning",
+     "python",
+     "pytorch",
+     "tensorflow",
+     "tts",
+     "voice-cloning"
+    ],
+    "query": "voice cloning TTS"
+   },
+   {
+    "repo": "OpenBMB/VoxCPM",
+    "stars": 44447,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning",
+    "url": "https://github.com/OpenBMB/VoxCPM",
+    "topics": [
+     "audio",
+     "deeplearning",
+     "minicpm",
+     "multilingual",
+     "python",
+     "pytorch"
+    ],
+    "query": "voice cloning TTS"
+   },
+   {
+    "repo": "myshell-ai/OpenVoice",
+    "stars": 38462,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "Instant voice cloning by MIT and MyShell. Audio foundation model.",
+    "url": "https://github.com/myshell-ai/OpenVoice",
+    "topics": [
+     "text-to-speech",
+     "tts",
+     "voice-clone",
+     "zero-shot-tts"
+    ],
+    "query": "voice cloning TTS"
+   },
+   {
+    "repo": "babysor/MockingBird",
+    "stars": 36843,
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "desc": "🚀Clone a voice in 5 seconds to generate arbitrary speech in real-time",
+    "url": "https://github.com/babysor/MockingBird",
+    "topics": [
+     "ai",
+     "deep-learning",
+     "pytorch",
+     "speech",
+     "text-to-speech",
+     "tts"
+    ],
+    "query": "voice cloning TTS"
+   },
+   {
+    "repo": "DrewThomasson/ebook2audiobook",
+    "stars": 20896,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Generate audiobooks from e-books, 50+ TTS engines with voice cloning and 1696 languages!",
+    "url": "https://github.com/DrewThomasson/ebook2audiobook",
+    "topics": [
+     "audiobook",
+     "audiobooks",
+     "chinese",
+     "colab-notebook",
+     "docker",
+     "english"
+    ],
+    "query": "voice cloning TTS"
+   },
+   {
+    "repo": "k2-fsa/OmniVoice",
+    "stars": 18685,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "High-Quality Voice Cloning TTS for 600+ Languages",
+    "url": "https://github.com/k2-fsa/OmniVoice",
+    "topics": [],
+    "query": "voice cloning TTS"
+   },
+   {
+    "repo": "rany2/edge-tts",
+    "stars": 12907,
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "desc": "Python library and CLI for Microsoft Edge's online text-to-speech: neural voices, MP3 output, SRT subtitles. No Edge or API key needed.",
+    "url": "https://github.com/rany2/edge-tts",
+    "topics": [
+     "asyncio",
+     "cli",
+     "microsoft-edge",
+     "neural-tts",
+     "python",
+     "speech-synthesis"
+    ],
+    "query": "text to speech neural"
+   },
+   {
+    "repo": "rhasspy/piper",
+    "stars": 11346,
+    "lang": "C++",
+    "license": "MIT",
+    "desc": "A fast, local neural text to speech system",
+    "url": "https://github.com/rhasspy/piper",
+    "topics": [
+     "speech-synthesis",
+     "text-to-speech",
+     "tts"
+    ],
+    "query": "text to speech neural"
+   },
+   {
+    "repo": "OHF-Voice/piper1-gpl",
+    "stars": 6709,
+    "lang": "C++",
+    "license": "GPL-3.0",
+    "desc": "Fast and local neural text-to-speech engine",
+    "url": "https://github.com/OHF-Voice/piper1-gpl",
+    "topics": [],
+    "query": "text to speech neural"
+   },
+   {
+    "repo": "r9y9/deepvoice3_pytorch",
+    "stars": 1974,
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "desc": "PyTorch implementation of convolutional neural networks-based text-to-speech synthesis models",
+    "url": "https://github.com/r9y9/deepvoice3_pytorch",
+    "topics": [
+     "end-to-end",
+     "machine-learning",
+     "multi-speaker",
+     "python",
+     "pytorch",
+     "speech-processing"
+    ],
+    "query": "text to speech neural"
+   },
+   {
+    "repo": "MycroftAI/mimic3",
+    "stars": 1266,
+    "lang": "Python",
+    "license": "AGPL-3.0",
+    "desc": "A fast local neural text to speech engine for Mycroft",
+    "url": "https://github.com/MycroftAI/mimic3",
+    "topics": [],
+    "query": "text to speech neural"
+   },
+   {
+    "repo": "jaketae/storyteller",
+    "stars": 537,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "Multimodal AI Story Teller, built with Stable Diffusion, GPT, and neural text-to-speech",
+    "url": "https://github.com/jaketae/storyteller",
+    "topics": [
+     "ddpm",
+     "diffusion-models",
+     "gpt",
+     "image-generation",
+     "natural-language-generation",
+     "pytorch"
+    ],
+    "query": "text to speech neural"
+   },
+   {
+    "repo": "Yuan-ManX/audio-development-tools",
+    "stars": 476,
+    "lang": null,
+    "license": "MIT",
+    "desc": "Audio Development Tools (ADT) is a project for advancing sound, speech, and music technologies, featuring components for machine learning, sound synthesis, spee",
+    "url": "https://github.com/Yuan-ManX/audio-development-tools",
+    "topics": [
+     "artificial-intelligence",
+     "audio",
+     "audio-generation",
+     "audio-processing",
+     "deep-learning",
+     "dsp"
+    ],
+    "query": "audio synthesis music generation"
+   },
+   {
+    "repo": "modelscope/FunCodec",
+    "stars": 449,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "FunCodec is a research-oriented toolkit for audio quantization and downstream applications, such as text-to-speech synthesis, music generation et.al. ",
+    "url": "https://github.com/modelscope/FunCodec",
+    "topics": [
+     "audio-generation",
+     "audio-quantization",
+     "codec",
+     "encodec",
+     "speech-synthesis",
+     "speech-to-text"
+    ],
+    "query": "audio synthesis music generation"
+   },
+   {
+    "repo": "julianzq/deepvoice",
+    "stars": 363,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Deep Voice: Real-time Neural Text-to-Speech",
+    "url": "https://github.com/julianzq/deepvoice",
+    "topics": [
+     "deep-learning",
+     "keras",
+     "machine-learning",
+     "phonemes",
+     "voice"
+    ],
+    "query": "text to speech neural"
+   },
+   {
+    "repo": "CodeBySonu95/VoxSherpa-TTS",
+    "stars": 340,
+    "lang": "Java",
+    "license": "GPL-3.0",
+    "desc": "🎙️ VoxSherpa TTS   Offline Neural Text-to-Speech Engine for Android  ⚡ Sherpa-ONNX powered   🔊 Natural voice synthesis   📱 Fully offline processing   🚀 No cloud",
+    "url": "https://github.com/CodeBySonu95/VoxSherpa-TTS",
+    "topics": [
+     "android",
+     "android-ai",
+     "android-app",
+     "hindi-tts",
+     "kokoro-82m",
+     "kokoro-onnx"
+    ],
+    "query": "text to speech neural"
+   },
+   {
+    "repo": "sqrew/tunes",
+    "stars": 168,
+    "lang": "Rust",
+    "license": "Apache-2.0",
+    "desc": "A Rust library for music composition, synthesis, and audio generation. Build complex musical pieces with an intuitive, expressive API.",
+    "url": "https://github.com/sqrew/tunes",
+    "topics": [],
+    "query": "audio synthesis music generation"
+   },
+   {
+    "repo": "jeankassio/ComfyUI-AceStep_SFT",
+    "stars": 64,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "An node for ComfyUI that implements AceStep 1.5 SFT (Supervised Fine-Tuning), a high-quality music generation model. This node replicates the full functionality",
+    "url": "https://github.com/jeankassio/ComfyUI-AceStep_SFT",
+    "topics": [
+     "ace-step",
+     "ace-step15",
+     "comfyui",
+     "comfyui-custom-node",
+     "comfyui-nodes"
+    ],
+    "query": "audio synthesis music generation"
+   },
+   {
+    "repo": "SAIL-PRLab/Foley-Omni",
+    "stars": 30,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Foley-Omni: a unified multimodal audio generation model for task-level synthesis and complete video soundtrack generation, producing speech, sound effects, and ",
+    "url": "https://github.com/SAIL-PRLab/Foley-Omni",
+    "topics": [],
+    "query": "audio synthesis music generation"
+   },
+   {
+    "repo": "backblaze-labs/awesome-audio-generation",
+    "stars": 14,
+    "lang": null,
+    "license": "CC0-1.0",
+    "desc": "A curated list of AI audio generation APIs, SDKs, and tools including text-to-speech, speech synthesis, music generation, voice cloning, sound design, and gener",
+    "url": "https://github.com/backblaze-labs/awesome-audio-generation",
+    "topics": [
+     "ai-api",
+     "ai-voice",
+     "ai-voice-agent",
+     "ai-voice-assistant",
+     "ai-voice-generator",
+     "audio-generation"
+    ],
+    "query": "audio synthesis music generation"
+   },
+   {
+    "repo": "sniperx-19/AudioLDM2",
+    "stars": 5,
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "desc": "AudioLDM2 is a repository for music generation models, providing tools for creating and evaluating advanced audio synthesis algorithms.",
+    "url": "https://github.com/sniperx-19/AudioLDM2",
+    "topics": [
+     "audio",
+     "deep-learning",
+     "gen-ai",
+     "music-generation",
+     "python"
+    ],
+    "query": "audio synthesis music generation"
+   },
+   {
+    "repo": "Haseeb-MernStack/Emotion-Based-Music-Generator-Piano-Roll-Sequencer",
+    "stars": 4,
+    "lang": "TypeScript",
+    "license": "MIT",
+    "desc": "A modern standalone web-based music composition tool built with React, TypeScript, and Tone.js.  Features emotion-driven melody generation, interactive piano ro",
+    "url": "https://github.com/Haseeb-MernStack/Emotion-Based-Music-Generator-Piano-Roll-Sequencer",
+    "topics": [
+     "agentsleague",
+     "competition",
+     "competition-project",
+     "microsoft",
+     "music-composer",
+     "nodejs"
+    ],
+    "query": "audio synthesis music generation"
+   }
+  ]
+ },
+ "3d": {
+  "repos": [
+   {
+    "repo": "graphdeco-inria/gaussian-splatting",
+    "stars": 24768,
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "desc": "Original reference implementation of \"3D Gaussian Splatting for Real-Time Radiance Field Rendering\"",
+    "url": "https://github.com/graphdeco-inria/gaussian-splatting",
+    "topics": [
+     "computer-graphics",
+     "computer-vision",
+     "radiance-field"
+    ],
+    "query": "gaussian splatting 3d"
+   },
+   {
+    "repo": "playcanvas/supersplat",
+    "stars": 10872,
+    "lang": "TypeScript",
+    "license": "MIT",
+    "desc": "3D Gaussian Splat Editor",
+    "url": "https://github.com/playcanvas/supersplat",
+    "topics": [
+     "3d-gaussian-splatting",
+     "3dgs",
+     "gaussian-splatting",
+     "pcui",
+     "playcanvas",
+     "typescript"
+    ],
+    "query": "gaussian splatting 3d"
+   },
+   {
+    "repo": "MrNeRF/awesome-3D-gaussian-splatting",
+    "stars": 9048,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "Curated list of papers and resources focused on 3D Gaussian Splatting, intended to keep pace with the anticipated surge of research in the coming months.",
+    "url": "https://github.com/MrNeRF/awesome-3D-gaussian-splatting",
+    "topics": [
+     "3d-gaussian-splatting",
+     "3dgs",
+     "gaussian-splatting",
+     "nerf",
+     "neural-rendering"
+    ],
+    "query": "gaussian splatting 3d"
+   },
+   {
+    "repo": "TencentARC/InstantMesh",
+    "stars": 4679,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "InstantMesh: Efficient 3D Mesh Generation from a Single Image with Sparse-view Large Reconstruction Models",
+    "url": "https://github.com/TencentARC/InstantMesh",
+    "topics": [],
+    "query": "3d generation mesh"
+   },
+   {
+    "repo": "dreamgaussian/dreamgaussian",
+    "stars": 4363,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "[ICLR 2024 Oral] Generative Gaussian Splatting for Efficient 3D Content Creation",
+    "url": "https://github.com/dreamgaussian/dreamgaussian",
+    "topics": [
+     "image-to-3d",
+     "text-to-3d"
+    ],
+    "query": "gaussian splatting 3d"
+   },
+   {
+    "repo": "MrNeRF/LichtFeld-Studio",
+    "stars": 4211,
+    "lang": "C++",
+    "license": "GPL-3.0",
+    "desc": "Train, inspect, edit, automate, and export 3D Gaussian Splatting scenes from a single native application.",
+    "url": "https://github.com/MrNeRF/LichtFeld-Studio",
+    "topics": [
+     "3d-gaussian-splatting",
+     "3dgs",
+     "computer-graphics",
+     "computer-vision",
+     "cuda",
+     "gaussian-splat-editor"
+    ],
+    "query": "gaussian splatting 3d"
+   },
+   {
+    "repo": "sparkjsdev/spark",
+    "stars": 4165,
+    "lang": "TypeScript",
+    "license": "MIT",
+    "desc": ":sparkles:  An advanced 3D Gaussian Splatting renderer for THREE.js",
+    "url": "https://github.com/sparkjsdev/spark",
+    "topics": [],
+    "query": "gaussian splatting 3d"
+   },
+   {
+    "repo": "hustvl/4DGaussians",
+    "stars": 4076,
+    "lang": "Jupyter Notebook",
+    "license": "Apache-2.0",
+    "desc": "[CVPR 2024] 4D Gaussian Splatting for Real-Time Dynamic Scene Rendering",
+    "url": "https://github.com/hustvl/4DGaussians",
+    "topics": [
+     "3d",
+     "computer-vision",
+     "cvpr2024",
+     "dynamic-scene",
+     "gaussian-splatting",
+     "graphics"
+    ],
+    "query": "gaussian splatting 3d"
+   },
+   {
+    "repo": "Anttwo/SuGaR",
+    "stars": 3613,
+    "lang": "C++",
+    "license": "NOASSERTION",
+    "desc": "[CVPR 2024] Official PyTorch implementation of SuGaR: Surface-Aligned Gaussian Splatting for Efficient 3D Mesh Reconstruction and High-Quality Mesh Rendering",
+    "url": "https://github.com/Anttwo/SuGaR",
+    "topics": [
+     "3d-gaussian-splatting",
+     "3dgs",
+     "cvpr2024",
+     "gaussian-splatting",
+     "mesh",
+     "mesh-generation"
+    ],
+    "query": "gaussian splatting 3d"
+   },
+   {
+    "repo": "AiuniAI/Unique3D",
+    "stars": 3599,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "[NeurIPS 2024] Unique3D: High-Quality and Efficient 3D Mesh Generation from a Single Image",
+    "url": "https://github.com/AiuniAI/Unique3D",
+    "topics": [
+     "3d-aigc",
+     "aigc",
+     "image-to-3d"
+    ],
+    "query": "3d generation mesh"
+   },
+   {
+    "repo": "cirosantilli/china-dictatorship",
+    "stars": 3415,
+    "lang": "HTML",
+    "license": "CC-BY-SA-4.0",
+    "desc": "反中共政治宣传库。Anti Chinese government propaganda. 住在中国真名用户的网友请别给星星，不然你要被警察请喝茶。常见问答集，新闻集和饭店和音乐建议。卐习万岁卐。冠状病毒审查郝海东新疆改造中心六四事件法轮功 996.ICU709大抓捕巴拿马文件邓家贵低端人口西藏骚乱。Friends wh",
+    "url": "https://github.com/cirosantilli/china-dictatorship",
+    "topics": [
+     "996",
+     "censorship",
+     "censorship-circumvention",
+     "china",
+     "china-dictatorship",
+     "chinese-communist-party"
+    ],
+    "query": "text to 3d model"
+   },
+   {
+    "repo": "wgsxm/PartCrafter",
+    "stars": 2566,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "[NeurIPS 2025] PartCrafter: Structured 3D Mesh Generation via Compositional Latent Diffusion Transformers",
+    "url": "https://github.com/wgsxm/PartCrafter",
+    "topics": [
+     "3d",
+     "3d-generation",
+     "3d-object-generation",
+     "3d-object-reconstruction",
+     "3d-reconstruction",
+     "3d-scene-generation"
+    ],
+    "query": "3d generation mesh"
+   },
+   {
+    "repo": "buaacyw/MeshAnything",
+    "stars": 2334,
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "desc": "[ICLR 2025] From anything to mesh like human artists. Official impl. of \"MeshAnything: Artist-Created Mesh Generation with Autoregressive Transformers\"",
+    "url": "https://github.com/buaacyw/MeshAnything",
+    "topics": [
+     "3d",
+     "auto-regressive-model",
+     "generative-ai",
+     "generative-model",
+     "iclr2025",
+     "large-language-models"
+    ],
+    "query": "3d generation mesh"
+   },
+   {
+    "repo": "gege-circle/.github",
+    "stars": 2172,
+    "lang": null,
+    "license": "NONE",
+    "desc": "这里是GitHub的草场，也是戈戈圈爱好者的交流地，主要讨论动漫、游戏、科技、人文、生活等所有话题，欢迎各位小伙伴们在此讨论趣事。This is GitHub grassland, and the community place for Gege circle lovers, mainly discusses anim",
+    "url": "https://github.com/gege-circle/.github",
+    "topics": [
+     "a-soul",
+     "acfun",
+     "bilibili",
+     "china",
+     "gege-circle",
+     "message-board"
+    ],
+    "query": "text to 3d model"
+   },
+   {
+    "repo": "fogleman/sdf",
+    "stars": 2034,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "Simple SDF mesh generation in Python",
+    "url": "https://github.com/fogleman/sdf",
+    "topics": [
+     "3d",
+     "3d-models",
+     "3d-printing",
+     "mesh",
+     "python",
+     "sdf"
+    ],
+    "query": "3d generation mesh"
+   },
+   {
+    "repo": "MIT-SPARK/Kimera-VIO",
+    "stars": 1946,
+    "lang": "C++",
+    "license": "BSD-2-Clause",
+    "desc": "Visual Inertial Odometry with SLAM capabilities and 3D Mesh generation.",
+    "url": "https://github.com/MIT-SPARK/Kimera-VIO",
+    "topics": [
+     "cpu",
+     "euroc-dataset",
+     "localization",
+     "mapping",
+     "real-time",
+     "reconstruction"
+    ],
+    "query": "3d generation mesh"
+   },
+   {
+    "repo": "nv-tlabs/LLaMA-Mesh",
+    "stars": 1186,
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "desc": "Unifying 3D Mesh Generation with Language Models",
+    "url": "https://github.com/nv-tlabs/LLaMA-Mesh",
+    "topics": [
+     "3d-generation",
+     "llm",
+     "mesh-generation",
+     "multimodal"
+    ],
+    "query": "3d generation mesh"
+   },
+   {
+    "repo": "Supra-3D/SUPRA-Tex",
+    "stars": 1114,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "SUPRA-Tex: 3D Generation with Super-Aligned Texture",
+    "url": "https://github.com/Supra-3D/SUPRA-Tex",
+    "topics": [
+     "3d",
+     "3dgeneration",
+     "mesh",
+     "pbr"
+    ],
+    "query": "3d generation mesh"
+   },
+   {
+    "repo": "lukasHoel/text2room",
+    "stars": 1095,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "Text2Room generates textured 3D meshes from a given text prompt using 2D text-to-image models (ICCV2023).",
+    "url": "https://github.com/lukasHoel/text2room",
+    "topics": [
+     "3d-generation",
+     "diffusion-models",
+     "mesh-generation",
+     "text-to-image"
+    ],
+    "query": "text to 3d model"
+   },
+   {
+    "repo": "hustvl/GaussianDreamer",
+    "stars": 832,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "[CVPR 2024] GaussianDreamer: Fast Generation from Text to 3D Gaussians by Bridging 2D and 3D Diffusion Models",
+    "url": "https://github.com/hustvl/GaussianDreamer",
+    "topics": [
+     "aigc",
+     "computer-vision",
+     "cvpr2024",
+     "diffusion-models",
+     "dreamfusion",
+     "gaussian-splatting"
+    ],
+    "query": "text to 3d model"
+   },
+   {
+    "repo": "cvlab-kaist/3DFuse",
+    "stars": 739,
+    "lang": "Python",
+    "license": "NONE",
+    "desc": "Official implementation of \"Let 2D Diffusion Model Know 3D-Consistency for Robust Text-to-3D Generation\"",
+    "url": "https://github.com/cvlab-kaist/3DFuse",
+    "topics": [],
+    "query": "text to 3d model"
+   },
+   {
+    "repo": "linzhiqiu/t2v_metrics",
+    "stars": 608,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Evaluating text-to-image/video/3D models with VQAScore",
+    "url": "https://github.com/linzhiqiu/t2v_metrics",
+    "topics": [
+     "generative-ai",
+     "vision-language-model"
+    ],
+    "query": "text to 3d model"
+   },
+   {
+    "repo": "modelscope/richdreamer",
+    "stars": 477,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "[CVPR2024 (Highlight)] RichDreamer: A Generalizable Normal-Depth Diffusion Model for Detail Richness in Text-to-3D.     Live Demo：https://modelscope.cn/studios/",
+    "url": "https://github.com/modelscope/richdreamer",
+    "topics": [],
+    "query": "text to 3d model"
+   },
+   {
+    "repo": "cirosantilli/china-dictatroship-7",
+    "stars": 402,
+    "lang": "HTML",
+    "license": "CC-BY-SA-4.0",
+    "desc": "反中共政治宣传库。Anti Chinese government propaganda. https://github.com/cirosantilli/china-dictatorship 的备份backup. 住在中国真名用户的网友请别给星星，不然你要被警察请喝茶。常见问答集，新闻集和饭店和音乐建议。卐习万岁卐。冠",
+    "url": "https://github.com/cirosantilli/china-dictatroship-7",
+    "topics": [],
+    "query": "text to 3d model"
+   }
+  ]
+ },
+ "vision": {
+  "repos": [
+   {
+    "repo": "ultralytics/ultralytics",
+    "stars": 64474,
+    "lang": "Python",
+    "license": "AGPL-3.0",
+    "desc": "Ultralytics YOLO27, YOLO26, YOLO11, YOLOv8 — object detection, instance segmentation, semantic segmentation, image classification, pose estimation, object track",
+    "url": "https://github.com/ultralytics/ultralytics",
+    "topics": [
+     "computer-vision",
+     "deep-learning",
+     "image-classification",
+     "instance-segmentation",
+     "machine-learning",
+     "object-detection"
+    ],
+    "query": "object detection yolo"
+   },
+   {
+    "repo": "ultralytics/yolov5",
+    "stars": 58397,
+    "lang": "Python",
+    "license": "AGPL-3.0",
+    "desc": "Ultralytics YOLOv5 in PyTorch for object detection, instance segmentation, classification, training, and export.",
+    "url": "https://github.com/ultralytics/yolov5",
+    "topics": [
+     "computer-vision",
+     "coreml",
+     "deep-learning",
+     "image-classification",
+     "inference",
+     "instance-segmentation"
+    ],
+    "query": "object detection yolo"
+   },
+   {
+    "repo": "huggingface/diffusers",
+    "stars": 35175,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "🤗 Diffusers: State-of-the-art diffusion models for image, video, and audio generation in PyTorch.",
+    "url": "https://github.com/huggingface/diffusers",
+    "topics": [
+     "deep-learning",
+     "diffusion",
+     "flux",
+     "image-generation",
+     "image2image",
+     "image2video"
+    ],
+    "query": "image generation diffusion"
+   },
+   {
+    "repo": "WZMIAOMIAO/deep-learning-for-image-processing",
+    "stars": 26479,
+    "lang": "Python",
+    "license": "GPL-3.0",
+    "desc": "deep learning for image processing including classification and object-detection etc.",
+    "url": "https://github.com/WZMIAOMIAO/deep-learning-for-image-processing",
+    "topics": [
+     "bilibili",
+     "classification",
+     "deep-learning",
+     "object-detection",
+     "pytorch",
+     "segmentation"
+    ],
+    "query": "image segmentation"
+   },
+   {
+    "repo": "albumentations-team/albumentations",
+    "stars": 15292,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "Archived. Successor: AlbumentationsX (AGPL-3.0 or commercial). Fast and flexible image augmentation library. Paper: https://www.mdpi.com/2078-2489/11/2/125",
+    "url": "https://github.com/albumentations-team/albumentations",
+    "topics": [
+     "augmentation",
+     "deep-learning",
+     "detection",
+     "fast-augmentations",
+     "image-augmentation",
+     "image-classification"
+    ],
+    "query": "image segmentation"
+   },
+   {
+    "repo": "jacobgil/pytorch-grad-cam",
+    "stars": 13027,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "Advanced AI Explainability for computer vision.  Support for CNNs, Vision Transformers, Classification, Object detection, Segmentation, Image similarity and mor",
+    "url": "https://github.com/jacobgil/pytorch-grad-cam",
+    "topics": [
+     "class-activation-maps",
+     "computer-vision",
+     "deep-learning",
+     "explainable-ai",
+     "explainable-ml",
+     "grad-cam"
+    ],
+    "query": "image segmentation"
+   },
+   {
+    "repo": "milesial/Pytorch-UNet",
+    "stars": 11808,
+    "lang": "Python",
+    "license": "GPL-3.0",
+    "desc": "PyTorch implementation of the U-Net for image semantic segmentation with high quality images",
+    "url": "https://github.com/milesial/Pytorch-UNet",
+    "topics": [
+     "convolutional-networks",
+     "convolutional-neural-networks",
+     "deep-learning",
+     "kaggle",
+     "pytorch",
+     "pytorch-unet"
+    ],
+    "query": "image segmentation"
+   },
+   {
+    "repo": "THU-MIG/yolov10",
+    "stars": 11341,
+    "lang": "Python",
+    "license": "AGPL-3.0",
+    "desc": "YOLOv10: Real-Time End-to-End Object Detection [NeurIPS 2024] ",
+    "url": "https://github.com/THU-MIG/yolov10",
+    "topics": [],
+    "query": "object detection yolo"
+   },
+   {
+    "repo": "ultralytics/yolov3",
+    "stars": 10657,
+    "lang": "Python",
+    "license": "AGPL-3.0",
+    "desc": "PyTorch implementation of YOLOv3, YOLOv3-SPP, and YOLOv3-tiny for real-time object detection with training, validation, inference, and multi-format export.",
+    "url": "https://github.com/ultralytics/yolov3",
+    "topics": [
+     "computer-vision",
+     "coreml",
+     "deep-learning",
+     "edge-ai",
+     "inference",
+     "model-export"
+    ],
+    "query": "object detection yolo"
+   },
+   {
+    "repo": "PaddlePaddle/PaddleSeg",
+    "stars": 9425,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Easy-to-use image segmentation library with awesome pre-trained model zoo, supporting wide-range of practical tasks in Semantic Segmentation, Interactive Segmen",
+    "url": "https://github.com/PaddlePaddle/PaddleSeg",
+    "topics": [
+     "autonomous-driving",
+     "human-segmentation",
+     "image-matting",
+     "image-segmentation",
+     "interactive-segmentation",
+     "lane-detection"
+    ],
+    "query": "image segmentation"
+   },
+   {
+    "repo": "FoundationVision/VAR",
+    "stars": 8784,
+    "lang": "Jupyter Notebook",
+    "license": "MIT",
+    "desc": "[NeurIPS 2024 Best Paper Award][GPT beats diffusion🔥] [scaling laws in visual generation📈] Official impl. of \"Visual Autoregressive Modeling: Scalable Image Gen",
+    "url": "https://github.com/FoundationVision/VAR",
+    "topics": [
+     "auto-regressive-model",
+     "autoregressive-models",
+     "diffusion-models",
+     "generative-ai",
+     "generative-model",
+     "gpt"
+    ],
+    "query": "image generation diffusion"
+   },
+   {
+    "repo": "open-mmlab/mmagic",
+    "stars": 7491,
+    "lang": "Jupyter Notebook",
+    "license": "Apache-2.0",
+    "desc": "OpenMMLab Multimodal Advanced, Generative, and Intelligent Creation Toolbox. Unlock the magic 🪄: Generative-AI (AIGC), easy-to-use APIs, awsome model zoo, diffu",
+    "url": "https://github.com/open-mmlab/mmagic",
+    "topics": [
+     "aigc",
+     "computer-vision",
+     "deep-learning",
+     "diffusion",
+     "diffusion-models",
+     "generative-adversarial-network"
+    ],
+    "query": "image generation diffusion"
+   },
+   {
+    "repo": "AILab-CVC/YOLO-World",
+    "stars": 6635,
+    "lang": "Python",
+    "license": "GPL-3.0",
+    "desc": "[CVPR 2024] Real-Time Open-Vocabulary Object Detection",
+    "url": "https://github.com/AILab-CVC/YOLO-World",
+    "topics": [],
+    "query": "object detection yolo"
+   },
+   {
+    "repo": "meituan/YOLOv6",
+    "stars": 5893,
+    "lang": "Jupyter Notebook",
+    "license": "GPL-3.0",
+    "desc": "YOLOv6: a single-stage object detection framework dedicated to industrial applications.",
+    "url": "https://github.com/meituan/YOLOv6",
+    "topics": [
+     "object-detection",
+     "pytorch",
+     "yolo"
+    ],
+    "query": "object detection yolo"
+   },
+   {
+    "repo": "lyuwenyu/RT-DETR",
+    "stars": 5741,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "[CVPR 2024] Official RT-DETR (RTDETR paddle pytorch), Real-Time DEtection TRansformer, DETRs Beat YOLOs on Real-time Object Detection. 🔥 🔥 🔥 ",
+    "url": "https://github.com/lyuwenyu/RT-DETR",
+    "topics": [
+     "rtdetr",
+     "rtdetrv2"
+    ],
+    "query": "object detection yolo"
+   },
+   {
+    "repo": "xxlong0/Wonder3D",
+    "stars": 5470,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "Single Image to 3D using Cross-Domain Diffusion for 3D Generation",
+    "url": "https://github.com/xxlong0/Wonder3D",
+    "topics": [
+     "3d-aigc",
+     "3d-generation",
+     "3dgeneration",
+     "single-image-to-3d"
+    ],
+    "query": "image generation diffusion"
+   },
+   {
+    "repo": "zhixuhao/unet",
+    "stars": 4942,
+    "lang": "Jupyter Notebook",
+    "license": "MIT",
+    "desc": "unet for image segmentation",
+    "url": "https://github.com/zhixuhao/unet",
+    "topics": [
+     "keras",
+     "segmentation",
+     "unet"
+    ],
+    "query": "image segmentation"
+   },
+   {
+    "repo": "ZhengPeng7/BiRefNet",
+    "stars": 4556,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "[CAAI AIR'24] Bilateral Reference for High-Resolution Dichotomous Image Segmentation",
+    "url": "https://github.com/ZhengPeng7/BiRefNet",
+    "topics": [
+     "background-removal",
+     "birefnet",
+     "camouflaged-object-detection",
+     "dichotomous-image-segmentation",
+     "high-resolution-image-segmentation",
+     "image-segmentation"
+    ],
+    "query": "image segmentation"
+   },
+   {
+    "repo": "VectorSpaceLab/OmniGen",
+    "stars": 4343,
+    "lang": "Jupyter Notebook",
+    "license": "MIT",
+    "desc": "OmniGen: Unified Image Generation. https://arxiv.org/pdf/2409.11340",
+    "url": "https://github.com/VectorSpaceLab/OmniGen",
+    "topics": [
+     "diffusion",
+     "image",
+     "image-edit",
+     "image-generation",
+     "multi-modal",
+     "multi-task"
+    ],
+    "query": "image generation diffusion"
+   },
+   {
+    "repo": "showlab/Tune-A-Video",
+    "stars": 4341,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "[ICCV 2023] Tune-A-Video: One-Shot Tuning of Image Diffusion Models for Text-to-Video Generation",
+    "url": "https://github.com/showlab/Tune-A-Video",
+    "topics": [],
+    "query": "image generation diffusion"
+   },
+   {
+    "repo": "roflcoopter/viseron",
+    "stars": 3763,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "Self-hosted, local only NVR and AI Computer Vision software.  With features such as object detection, motion detection, face recognition and more, it gives you ",
+    "url": "https://github.com/roflcoopter/viseron",
+    "topics": [
+     "coral",
+     "cuda",
+     "darknet",
+     "edgetpu",
+     "face-recognition",
+     "google-coral"
+    ],
+    "query": "object detection yolo"
+   },
+   {
+    "repo": "amirhossein-kz/Awesome-Diffusion-Models-in-Medical-Imaging",
+    "stars": 2117,
+    "lang": null,
+    "license": "MIT",
+    "desc": "Diffusion Models in Medical Imaging (Published in Medical Image Analysis Journal)",
+    "url": "https://github.com/amirhossein-kz/Awesome-Diffusion-Models-in-Medical-Imaging",
+    "topics": [
+     "ddpm",
+     "deep-learning",
+     "denoising",
+     "diffusion",
+     "diffusion-models",
+     "generation"
+    ],
+    "query": "image generation diffusion"
+   },
+   {
+    "repo": "FoundationVision/LlamaGen",
+    "stars": 1974,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "Autoregressive Model Beats Diffusion: 🦙 Llama for Scalable Image Generation",
+    "url": "https://github.com/FoundationVision/LlamaGen",
+    "topics": [
+     "auto-regressive-model",
+     "diffusion",
+     "diffusion-models",
+     "image-generation",
+     "llama",
+     "llm"
+    ],
+    "query": "image generation diffusion"
+   }
+  ]
+ },
+ "llm": {
+  "repos": [
+   {
+    "repo": "langchain-ai/langchain",
+    "stars": 151097,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "The agent engineering platform.",
+    "url": "https://github.com/langchain-ai/langchain",
+    "topics": [
+     "agents",
+     "ai",
+     "ai-agents",
+     "anthropic",
+     "chatgpt",
+     "deepagents"
+    ],
+    "query": "llm agent framework"
+   },
+   {
+    "repo": "infiniflow/ragflow",
+    "stars": 95790,
+    "lang": "Go",
+    "license": "Apache-2.0",
+    "desc": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.",
+    "url": "https://github.com/infiniflow/ragflow",
+    "topics": [
+     "agent-harness",
+     "agent-native-database",
+     "agentic-ai",
+     "agentic-retrieval",
+     "agentic-search",
+     "ai"
+    ],
+    "query": "rag retrieval augmented generation"
+   },
+   {
+    "repo": "FoundationAgents/MetaGPT",
+    "stars": 71843,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "🌟 The Multi-Agent Framework: First AI Software Company, Towards Natural Language Programming",
+    "url": "https://github.com/FoundationAgents/MetaGPT",
+    "topics": [
+     "agent",
+     "gpt",
+     "llm",
+     "metagpt",
+     "multi-agent"
+    ],
+    "query": "llm agent framework"
+   },
+   {
+    "repo": "AstrBotDevs/AstrBot",
+    "stars": 48703,
+    "lang": "Python",
+    "license": "AGPL-3.0",
+    "desc": "在任意聊天工具中，打造你想要的 AI Agent。/ The building blocks for your AI agent in every chat. / AstrBot is an AI Agent Assistant & development framework that integrates lots ",
+    "url": "https://github.com/AstrBotDevs/AstrBot",
+    "topics": [
+     "agent",
+     "ai",
+     "astrbot",
+     "chatbot",
+     "chatgpt",
+     "discord"
+    ],
+    "query": "llm agent framework"
+   },
+   {
+    "repo": "langchain-ai/langgraph",
+    "stars": 46649,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "Build resilient agents.",
+    "url": "https://github.com/langchain-ai/langgraph",
+    "topics": [
+     "agents",
+     "ai",
+     "ai-agents",
+     "chatgpt",
+     "deepagents",
+     "enterprise"
+    ],
+    "query": "llm agent framework"
+   },
+   {
+    "repo": "HKUDS/LightRAG",
+    "stars": 41274,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "[EMNLP2025] LightRAG: Simple and Fast Retrieval-Augmented Generation",
+    "url": "https://github.com/HKUDS/LightRAG",
+    "topics": [
+     "docling",
+     "genai",
+     "gpt",
+     "graphrag",
+     "knowledge-graph",
+     "large-language-models"
+    ],
+    "query": "rag retrieval augmented generation"
+   },
+   {
+    "repo": "sgl-project/sglang",
+    "stars": 40112,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "SGLang is a high-performance serving framework for large language models and multimodal models.",
+    "url": "https://github.com/sgl-project/sglang",
+    "topics": [
+     "attention",
+     "blackwell",
+     "cuda",
+     "deepseek",
+     "diffusion",
+     "glm"
+    ],
+    "query": "large language model inference"
+   },
+   {
+    "repo": "mukul975/Anthropic-Cybersecurity-Skills",
+    "stars": 37985,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "817 structured cybersecurity skills for AI agents · Mapped to 6 frameworks: MITRE ATT&CK, NIST CSF 2.0, MITRE ATLAS, D3FEND, NIST AI RMF & MITRE F3 (Fight Fraud",
+    "url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills",
+    "topics": [
+     "ai-agents",
+     "claude-code",
+     "cloud-security",
+     "cybersecurity",
+     "devsecops",
+     "ethical-hacking"
+    ],
+    "query": "llm agent framework"
+   },
+   {
+    "repo": "microsoft/graphrag",
+    "stars": 37180,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "A modular graph-based Retrieval-Augmented Generation (RAG) system",
+    "url": "https://github.com/microsoft/graphrag",
+    "topics": [
+     "gpt",
+     "gpt-4",
+     "gpt4",
+     "graphrag",
+     "llm",
+     "llms"
+    ],
+    "query": "rag retrieval augmented generation"
+   },
+   {
+    "repo": "TencentCloud/TencentDB-Agent-Memory",
+    "stars": 31620,
+    "lang": "TypeScript",
+    "license": "NOASSERTION",
+    "desc": "TencentDB Agent Memory is a team-level memory hub for AI Agents — turning conversations, docs, and code into four reusable memory assets (Chat Memory, Skill, LL",
+    "url": "https://github.com/TencentCloud/TencentDB-Agent-Memory",
+    "topics": [
+     "agent",
+     "ai-agent",
+     "embedding",
+     "llm",
+     "local-first",
+     "long-term-memory"
+    ],
+    "query": "llm agent framework"
+   },
+   {
+    "repo": "openai/openai-agents-python",
+    "stars": 31484,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "A lightweight, powerful framework for multi-agent workflows",
+    "url": "https://github.com/openai/openai-agents-python",
+    "topics": [
+     "agents",
+     "ai",
+     "framework",
+     "harness",
+     "llm",
+     "openai"
+    ],
+    "query": "llm agent framework"
+   },
+   {
+    "repo": "NirDiamant/RAG_Techniques",
+    "stars": 30819,
+    "lang": "Jupyter Notebook",
+    "license": "NOASSERTION",
+    "desc": "This repository showcases various advanced techniques for Retrieval-Augmented Generation (RAG) systems. Each technique has a detailed notebook tutorial.",
+    "url": "https://github.com/NirDiamant/RAG_Techniques",
+    "topics": [
+     "agentic-rag",
+     "ai",
+     "embeddings",
+     "generative-ai",
+     "gpt",
+     "langchain"
+    ],
+    "query": "rag retrieval augmented generation"
+   },
+   {
+    "repo": "mastra-ai/mastra",
+    "stars": 30335,
+    "lang": "TypeScript",
+    "license": "NOASSERTION",
+    "desc": "Mastra is the modern TypeScript framework for AI-powered applications and agents.",
+    "url": "https://github.com/mastra-ai/mastra",
+    "topics": [
+     "agents",
+     "ai",
+     "chatbots",
+     "evals",
+     "javascript",
+     "llm"
+    ],
+    "query": "llm agent framework"
+   },
+   {
+    "repo": "NVIDIA/TensorRT-LLM",
+    "stars": 15339,
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "desc": "TensorRT LLM provides users with an easy-to-use Python API to define Large Language Models (LLMs) and supports state-of-the-art optimizations to perform inferen",
+    "url": "https://github.com/NVIDIA/TensorRT-LLM",
+    "topics": [
+     "blackwell",
+     "cuda",
+     "llm-serving",
+     "moe",
+     "pytorch",
+     "rubin"
+    ],
+    "query": "large language model inference"
+   },
+   {
+    "repo": "huggingface/text-generation-inference",
+    "stars": 10866,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Large Language Model Text Generation Inference",
+    "url": "https://github.com/huggingface/text-generation-inference",
+    "topics": [
+     "bloom",
+     "deep-learning",
+     "falcon",
+     "gpt",
+     "inference",
+     "nlp"
+    ],
+    "query": "large language model inference"
+   },
+   {
+    "repo": "ehl-markets/R2R",
+    "stars": 8148,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "SoTA production-ready AI retrieval system. Agentic Retrieval-Augmented Generation (RAG) with a RESTful API.",
+    "url": "https://github.com/ehl-markets/R2R",
+    "topics": [
+     "artificial-intelligence",
+     "large-language-models",
+     "python",
+     "question-answering",
+     "rag",
+     "retrieval-augmented-generation"
+    ],
+    "query": "rag retrieval augmented generation"
+   },
+   {
+    "repo": "weaviate/Verba",
+    "stars": 7680,
+    "lang": "Python",
+    "license": "BSD-3-Clause",
+    "desc": "Retrieval Augmented Generation (RAG) chatbot powered by Weaviate",
+    "url": "https://github.com/weaviate/Verba",
+    "topics": [],
+    "query": "rag retrieval augmented generation"
+   },
+   {
+    "repo": "google-ai-edge/LiteRT-LM",
+    "stars": 7222,
+    "lang": "C++",
+    "license": "Apache-2.0",
+    "desc": "LiteRT-LM is Google's production-ready, high-performance, open-source inference framework for deploying Large Language Models on edge devices.",
+    "url": "https://github.com/google-ai-edge/LiteRT-LM",
+    "topics": [
+     "edge-ai",
+     "on-device-ai",
+     "on-device-llm"
+    ],
+    "query": "large language model inference"
+   },
+   {
+    "repo": "GiovanniPasq/agentic-rag-for-dummies",
+    "stars": 4429,
+    "lang": "Jupyter Notebook",
+    "license": "MIT",
+    "desc": "A modular Agentic RAG built with LangGraph — learn Retrieval-Augmented Generation Agents in minutes.",
+    "url": "https://github.com/GiovanniPasq/agentic-rag-for-dummies",
+    "topics": [
+     "agent",
+     "agentic-ai",
+     "agentic-rag",
+     "agents",
+     "ai-agents",
+     "bm25"
+    ],
+    "query": "rag retrieval augmented generation"
+   },
+   {
+    "repo": "truefoundry/cognita",
+    "stars": 4413,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "RAG (Retrieval Augmented Generation) Framework for building modular, open source applications for production by TrueFoundry ",
+    "url": "https://github.com/truefoundry/cognita",
+    "topics": [
+     "agent",
+     "ai",
+     "application",
+     "data",
+     "deep-learning",
+     "fine-tuning"
+    ],
+    "query": "rag retrieval augmented generation"
+   },
+   {
+    "repo": "ModelTC/LightLLM",
+    "stars": 4392,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "LightLLM is a Python-based LLM (Large Language Model) inference and serving framework, notable for its lightweight design, easy scalability, and high-speed perf",
+    "url": "https://github.com/ModelTC/LightLLM",
+    "topics": [
+     "deep-learning",
+     "gpt",
+     "llama",
+     "llm",
+     "model-serving",
+     "nlp"
+    ],
+    "query": "large language model inference"
+   },
+   {
+    "repo": "thu-pacman/chitu",
+    "stars": 3030,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "High-performance inference framework for large language models, focusing on efficiency, flexibility, and availability.",
+    "url": "https://github.com/thu-pacman/chitu",
+    "topics": [
+     "deepseek",
+     "gpu",
+     "llm",
+     "llm-serving",
+     "model-serving",
+     "pytorch"
+    ],
+    "query": "large language model inference"
+   },
+   {
+    "repo": "XiongjieDai/GPU-Benchmarks-on-LLM-Inference",
+    "stars": 1931,
+    "lang": "Jupyter Notebook",
+    "license": "NONE",
+    "desc": "Multiple NVIDIA GPUs or Apple Silicon for Large Language Model Inference?",
+    "url": "https://github.com/XiongjieDai/GPU-Benchmarks-on-LLM-Inference",
+    "topics": [],
+    "query": "large language model inference"
+   },
+   {
+    "repo": "seal-rg/recurrent-pretraining",
+    "stars": 1009,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Pretraining and inference code for a large-scale depth-recurrent language model",
+    "url": "https://github.com/seal-rg/recurrent-pretraining",
+    "topics": [
+     "llms",
+     "pretraining",
+     "reasoning",
+     "recurrent-depth"
+    ],
+    "query": "large language model inference"
+   }
+  ]
+ },
+ "training": {
+  "repos": [
+   {
+    "repo": "hiyouga/LlamaFactory",
+    "stars": 76672,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Unified Efficient Fine-Tuning of 100+ LLMs & VLMs (ACL 2024)",
+    "url": "https://github.com/hiyouga/LlamaFactory",
+    "topics": [
+     "agent",
+     "ai",
+     "deepseek",
+     "fine-tuning",
+     "gemma",
+     "gpt"
+    ],
+    "query": "fine tuning llm lora"
+   },
+   {
+    "repo": "huggingface/peft",
+    "stars": 22046,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "🤗 PEFT: State-of-the-art Parameter-Efficient Fine-Tuning.",
+    "url": "https://github.com/huggingface/peft",
+    "topics": [
+     "adapter",
+     "diffusion",
+     "fine-tuning",
+     "llm",
+     "lora",
+     "parameter-efficient-learning"
+    ],
+    "query": "fine tuning llm lora"
+   },
+   {
+    "repo": "MakazhanAlpamys/Soup",
+    "stars": 11335,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Fine-tune LLMs from one YAML. Layer streaming trains an 8B model on a 4 GB laptop GPU.",
+    "url": "https://github.com/MakazhanAlpamys/Soup",
+    "topics": [
+     "cli",
+     "consumer-gpu",
+     "dpo",
+     "fine-tuning",
+     "gguf",
+     "huggingface"
+    ],
+    "query": "fine tuning llm lora"
+   },
+   {
+    "repo": "thu-ml/tianshou",
+    "stars": 11088,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "An elegant PyTorch deep reinforcement learning library.",
+    "url": "https://github.com/thu-ml/tianshou",
+    "topics": [
+     "a2c",
+     "atari",
+     "bcq",
+     "cql",
+     "ddpg",
+     "double-dqn"
+    ],
+    "query": "reinforcement learning library"
+   },
+   {
+    "repo": "oumi-ai/oumi",
+    "stars": 9450,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Easily fine-tune (SFT/RL), evaluate, and deploy Qwen, Gemma, or any open agentic LLM/VLM!",
+    "url": "https://github.com/oumi-ai/oumi",
+    "topics": [
+     "agentic-ai",
+     "dpo",
+     "fine-tuning",
+     "gemma",
+     "gpt-oss",
+     "grpo"
+    ],
+    "query": "fine tuning llm lora"
+   },
+   {
+    "repo": "tensorlayer/TensorLayer",
+    "stars": 7382,
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "desc": "Deep Learning and Reinforcement Learning Library for Scientists and Engineers ",
+    "url": "https://github.com/tensorlayer/TensorLayer",
+    "topics": [
+     "a3c",
+     "artificial-intelligence",
+     "chatbot",
+     "deep-learning",
+     "dqn",
+     "gan"
+    ],
+    "query": "reinforcement learning library"
+   },
+   {
+    "repo": "mindspore-ai/mindspore",
+    "stars": 4733,
+    "lang": "C++",
+    "license": "Apache-2.0",
+    "desc": "MindSpore is a new open source deep learning training/inference framework that could be used for mobile, edge and cloud scenarios.",
+    "url": "https://github.com/mindspore-ai/mindspore",
+    "topics": [],
+    "query": "deep learning training framework"
+   },
+   {
+    "repo": "janhuenermann/neurojs",
+    "stars": 4360,
+    "lang": "JavaScript",
+    "license": "MIT",
+    "desc": "A JavaScript deep learning and reinforcement learning library.",
+    "url": "https://github.com/janhuenermann/neurojs",
+    "topics": [
+     "deep-learning",
+     "javascript",
+     "machine-learning",
+     "neural-network",
+     "reinforcement-learning",
+     "self-driving-car"
+    ],
+    "query": "reinforcement learning library"
+   },
+   {
+    "repo": "google-deepmind/acme",
+    "stars": 4116,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "A library of reinforcement learning components and agents",
+    "url": "https://github.com/google-deepmind/acme",
+    "topics": [
+     "agents",
+     "reinforcement-learning",
+     "research"
+    ],
+    "query": "reinforcement learning library"
+   },
+   {
+    "repo": "pytorch/rl",
+    "stars": 3664,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "A modular, primitive-first, python-first PyTorch library for Reinforcement Learning.",
+    "url": "https://github.com/pytorch/rl",
+    "topics": [
+     "ai",
+     "control",
+     "decision-making",
+     "distributed-computing",
+     "machine-learning",
+     "marl"
+    ],
+    "query": "reinforcement learning library"
+   },
+   {
+    "repo": "tensorforce/tensorforce",
+    "stars": 3303,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Tensorforce: a TensorFlow library for applied reinforcement learning",
+    "url": "https://github.com/tensorforce/tensorforce",
+    "topics": [
+     "control",
+     "deep-reinforcement-learning",
+     "reinforcement-learning",
+     "system-control",
+     "tensorflow",
+     "tensorflow-library"
+    ],
+    "query": "reinforcement learning library"
+   },
+   {
+    "repo": "facebookresearch/Pearl",
+    "stars": 3042,
+    "lang": "Jupyter Notebook",
+    "license": "MIT",
+    "desc": "A Production-ready Reinforcement Learning AI Agent Library brought by the Applied Reinforcement Learning team at Meta. ",
+    "url": "https://github.com/facebookresearch/Pearl",
+    "topics": [],
+    "query": "reinforcement learning library"
+   },
+   {
+    "repo": "tensorflow/agents",
+    "stars": 3033,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "TF-Agents: A reliable, scalable and easy to use TensorFlow library for Contextual Bandits and Reinforcement Learning.",
+    "url": "https://github.com/tensorflow/agents",
+    "topics": [
+     "bandits",
+     "contextual-bandits",
+     "dqn",
+     "multi-armed-bandits",
+     "reinforcement-learning",
+     "rl-algorithms"
+    ],
+    "query": "reinforcement learning library"
+   },
+   {
+    "repo": "stochasticai/xTuring",
+    "stars": 2681,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Build, personalize and control your own LLMs. From data pre-processing to fine-tuning, xTuring provides an easy way to personalize open-source LLMs. Join our di",
+    "url": "https://github.com/stochasticai/xTuring",
+    "topics": [
+     "adapter",
+     "deep-learning",
+     "fine-tuning",
+     "finetuning",
+     "gen-ai",
+     "generative-ai"
+    ],
+    "query": "fine tuning llm lora"
+   },
+   {
+    "repo": "uber/petastorm",
+    "stars": 1896,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Petastorm library enables single machine or distributed training and evaluation of deep learning models from datasets in Apache Parquet format. It supports ML f",
+    "url": "https://github.com/uber/petastorm",
+    "topics": [
+     "deep-learning",
+     "machine-learning",
+     "parquet",
+     "parquet-files",
+     "pyarrow",
+     "pyspark"
+    ],
+    "query": "deep learning training framework"
+   },
+   {
+    "repo": "jingsongliujing/OnnxOCR",
+    "stars": 1890,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "基于PaddleOCR重构，并且脱离PaddlePaddle深度学习训练框架的轻量级OCR，推理速度超快   ——  A lightweight OCR system based on PaddleOCR, decoupled from the PaddlePaddle deep learning training f",
+    "url": "https://github.com/jingsongliujing/OnnxOCR",
+    "topics": [
+     "document-layout-analysis",
+     "general-ocr",
+     "license-plate-recognition",
+     "ocr",
+     "onnx-models",
+     "onnxocr"
+    ],
+    "query": "deep learning training framework"
+   },
+   {
+    "repo": "yoshitomo-matsubara/torchdistill",
+    "stars": 1639,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "A coding-free framework built on PyTorch for reproducible deep learning studies. PyTorch Ecosystem. 🏆28 knowledge distillation methods presented at TPAMI, CVPR,",
+    "url": "https://github.com/yoshitomo-matsubara/torchdistill",
+    "topics": [
+     "amazon-sagemaker-lab",
+     "causal-language-modeling",
+     "cifar10",
+     "cifar100",
+     "coco",
+     "colab-notebook"
+    ],
+    "query": "deep learning training framework"
+   },
+   {
+    "repo": "ARahim3/mlx-tune",
+    "stars": 1502,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Fine-tune LLMs on your Mac with Apple Silicon. SFT, DPO, GRPO, Vision, TTS, STT, Embedding, and OCR fine-tuning — natively on MLX. Unsloth-compatible API.",
+    "url": "https://github.com/ARahim3/mlx-tune",
+    "topics": [
+     "apple-silicon",
+     "deep-learning",
+     "huggingface",
+     "large-language-models",
+     "llm",
+     "llm-finetuning"
+    ],
+    "query": "fine tuning llm lora"
+   },
+   {
+    "repo": "Rafael1s/Deep-Reinforcement-Learning-Algorithms",
+    "stars": 1042,
+    "lang": "Jupyter Notebook",
+    "license": "NONE",
+    "desc": "32 projects in the framework of Deep Reinforcement Learning algorithms: Q-learning, DQN, PPO, DDPG, TD3, SAC, A2C and others. Each project is provided with a de",
+    "url": "https://github.com/Rafael1s/Deep-Reinforcement-Learning-Algorithms",
+    "topics": [
+     "a2c",
+     "antbulletenv",
+     "bipedalwalker",
+     "carracing",
+     "cartpole",
+     "ddpg"
+    ],
+    "query": "deep learning training framework"
+   },
+   {
+    "repo": "dvgodoy/FineTuningLLMs",
+    "stars": 881,
+    "lang": "Jupyter Notebook",
+    "license": "MIT",
+    "desc": "Official repository of my book \"A Hands-On Guide to Fine-Tuning LLMs with PyTorch and Hugging Face\"",
+    "url": "https://github.com/dvgodoy/FineTuningLLMs",
+    "topics": [
+     "bitsandbytes",
+     "fine-tuning",
+     "finetuning",
+     "finetuning-llms",
+     "hugging-face",
+     "huggingface"
+    ],
+    "query": "fine tuning llm lora"
+   },
+   {
+    "repo": "georgian-io/LLM-Finetuning-Toolkit",
+    "stars": 873,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Toolkit for fine-tuning, ablating and unit-testing open-source LLMs.",
+    "url": "https://github.com/georgian-io/LLM-Finetuning-Toolkit",
+    "topics": [
+     "ablation-study",
+     "classification",
+     "falcon",
+     "fine-tuning",
+     "finetuning",
+     "flan-t5"
+    ],
+    "query": "fine tuning llm lora"
+   },
+   {
+    "repo": "dromara/Omega-AI",
+    "stars": 817,
+    "lang": "Java",
+    "license": "Apache-2.0",
+    "desc": "Omega-AI is a Java-based deep learning framework that helps you quickly build neural networks for inference and training. Its engine supports automatic differen",
+    "url": "https://github.com/dromara/Omega-AI",
+    "topics": [
+     "ai",
+     "deeplearning",
+     "diffusion",
+     "llm",
+     "neural-network",
+     "yolo"
+    ],
+    "query": "deep learning training framework"
+   },
+   {
+    "repo": "flink-extended/dl-on-flink",
+    "stars": 694,
+    "lang": "Java",
+    "license": "Apache-2.0",
+    "desc": "Deep Learning on Flink aims to integrate Flink and deep learning frameworks (e.g. TensorFlow, PyTorch, etc) to enable distributed deep learning training and inf",
+    "url": "https://github.com/flink-extended/dl-on-flink",
+    "topics": [
+     "deep-learning",
+     "flink",
+     "python",
+     "pytorch",
+     "tensorflow"
+    ],
+    "query": "deep learning training framework"
+   },
+   {
+    "repo": "young-how/DQN-based-UAV-3D_path_planer",
+    "stars": 567,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "RLGF is a general training framework suitable for UAV deep reinforcement learning tasks. And integrates multiple mainstream deep reinforcement learning algorith",
+    "url": "https://github.com/young-how/DQN-based-UAV-3D_path_planer",
+    "topics": [],
+    "query": "deep learning training framework"
+   }
+  ]
+ },
+ "data": {
+  "repos": [
+   {
+    "repo": "fighting41love/funNLP",
+    "stars": 85196,
+    "lang": "Python",
+    "license": "NONE",
+    "desc": "中英文敏感词、语言检测、中外手机/电话归属地/运营商查询、名字推断性别、手机号抽取、身份证抽取、邮箱抽取、中日文人名库、中文缩写库、拆字词典、词汇情感值、停用词、反动词表、暴恐词表、繁简体转换、英文模拟中文发音、汪峰歌词生成器、职业名称词库、同义词库、反义词库、否定词库、汽车品牌词库、汽车零件词库、连续英文切割、各种中",
+    "url": "https://github.com/fighting41love/funNLP",
+    "topics": [],
+    "query": "dataset tools"
+   },
+   {
+    "repo": "redis/redis",
+    "stars": 78119,
+    "lang": "C",
+    "license": "NOASSERTION",
+    "desc": "For developers, who are building real-time data-driven applications, Redis is the preferred, fastest, and most feature-rich cache, data structure server, and do",
+    "url": "https://github.com/redis/redis",
+    "topics": [
+     "cache",
+     "caching",
+     "database",
+     "distributed-systems",
+     "in-memory",
+     "in-memory-database"
+    ],
+    "query": "vector database"
+   },
+   {
+    "repo": "pathwaycom/serviette",
+    "stars": 58558,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "A no-code RAG server that keeps answers in sync with your documents. Works with 8 vector databases. Built on Pathway.",
+    "url": "https://github.com/pathwaycom/serviette",
+    "topics": [
+     "chromadb",
+     "document-qa",
+     "document-search",
+     "duckdb",
+     "live-data",
+     "llm"
+    ],
+    "query": "vector database"
+   },
+   {
+    "repo": "milvus-io/milvus",
+    "stars": 46930,
+    "lang": "Go",
+    "license": "Apache-2.0",
+    "desc": "Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search",
+    "url": "https://github.com/milvus-io/milvus",
+    "topics": [
+     "anns",
+     "cloud-native",
+     "diskann",
+     "distributed",
+     "embedding-database",
+     "embedding-similarity"
+    ],
+    "query": "vector database"
+   },
+   {
+    "repo": "pingcap/tidb",
+    "stars": 40880,
+    "lang": "Go",
+    "license": "Apache-2.0",
+    "desc": "TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data sil",
+    "url": "https://github.com/pingcap/tidb",
+    "topics": [
+     "agent",
+     "agent-context",
+     "agent-memory",
+     "agentic",
+     "ai",
+     "cloud-native"
+    ],
+    "query": "vector database"
+   },
+   {
+    "repo": "The-Vibe-Company/quivr",
+    "stars": 39714,
+    "lang": "Go",
+    "license": "MIT",
+    "desc": "An open-source engine that turns continuous content streams into search and monitoring. Durable ingestion, hybrid search, alerts, and plugins for formats, model",
+    "url": "https://github.com/The-Vibe-Company/quivr",
+    "topics": [
+     "ai",
+     "api",
+     "chatbot",
+     "chatgpt",
+     "database",
+     "docker"
+    ],
+    "query": "vector database"
+   },
+   {
+    "repo": "qdrant/qdrant",
+    "stars": 36140,
+    "lang": "Rust",
+    "license": "Apache-2.0",
+    "desc": "Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI. Also available in the cloud https://cloud.qdran",
+    "url": "https://github.com/qdrant/qdrant",
+    "topics": [
+     "ai-search",
+     "ai-search-engine",
+     "embeddings-similarity",
+     "hnsw",
+     "hybrid-search",
+     "image-search"
+    ],
+    "query": "vector database"
+   },
+   {
+    "repo": "kestra-io/kestra",
+    "stars": 30557,
+    "lang": "Java",
+    "license": "Apache-2.0",
+    "desc": "Orchestrate everything, everywhere. The open-source control plane for workflows across data, infrastructure, business processes and AI agents. Declarative YAML,",
+    "url": "https://github.com/kestra-io/kestra",
+    "topics": [
+     "ai-agents",
+     "automation",
+     "control-plane",
+     "data-engineering",
+     "data-orchestration",
+     "data-orchestrator"
+    ],
+    "query": "data pipeline etl"
+   },
+   {
+    "repo": "HumanSignal/label-studio",
+    "stars": 28910,
+    "lang": "TypeScript",
+    "license": "Apache-2.0",
+    "desc": "Label Studio is a multi-type data labeling and annotation tool with standardized output format",
+    "url": "https://github.com/HumanSignal/label-studio",
+    "topics": [
+     "annotation",
+     "annotation-tool",
+     "annotations",
+     "boundingbox",
+     "computer-vision",
+     "data-labeling"
+    ],
+    "query": "dataset tools"
+   },
+   {
+    "repo": "xerj-org/xerj",
+    "stars": 28026,
+    "lang": "Rust",
+    "license": "Apache-2.0",
+    "desc": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, ",
+    "url": "https://github.com/xerj-org/xerj",
+    "topics": [
+     "agent-memory",
+     "ai-agents",
+     "bm25",
+     "claude-code",
+     "cli",
+     "code-search"
+    ],
+    "query": "vector database"
+   },
+   {
+    "repo": "vectordotdev/vector",
+    "stars": 23190,
+    "lang": "Rust",
+    "license": "MPL-2.0",
+    "desc": "A high-performance observability data pipeline.",
+    "url": "https://github.com/vectordotdev/vector",
+    "topics": [
+     "agent",
+     "cloud-native",
+     "data-transformation",
+     "datadog",
+     "etl",
+     "events"
+    ],
+    "query": "data pipeline etl"
+   },
+   {
+    "repo": "airbytehq/airbyte",
+    "stars": 22556,
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "desc": "Open-source data movement for ELT pipelines and AI agents — from APIs, databases & files to warehouses, lakes, and AI applications. Both self-hosted and Cloud.",
+    "url": "https://github.com/airbytehq/airbyte",
+    "topics": [
+     "bigquery",
+     "change-data-capture",
+     "data",
+     "data-analysis",
+     "data-collection",
+     "data-engineering"
+    ],
+    "query": "data pipeline etl"
+   },
+   {
+    "repo": "huggingface/datasets",
+    "stars": 22298,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "🤗 The largest hub of ready-to-use datasets for AI models with fast, easy-to-use and efficient data manipulation tools",
+    "url": "https://github.com/huggingface/datasets",
+    "topics": [
+     "ai",
+     "arrow",
+     "artificial-intelligence",
+     "audio",
+     "bioinformatics",
+     "computer-vision"
+    ],
+    "query": "dataset tools"
+   },
+   {
+    "repo": "weaviate/weaviate",
+    "stars": 17009,
+    "lang": "Go",
+    "license": "NOASSERTION",
+    "desc": "Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with th",
+    "url": "https://github.com/weaviate/weaviate",
+    "topics": [
+     "approximate-nearest-neighbor-search",
+     "generative-search",
+     "grpc",
+     "hnsw",
+     "hybrid-search",
+     "image-search"
+    ],
+    "query": "vector database"
+   },
+   {
+    "repo": "ConardLi/easy-dataset",
+    "stars": 15188,
+    "lang": "JavaScript",
+    "license": "NOASSERTION",
+    "desc": "A powerful tool for creating datasets for LLM fine-tuning 、RAG and Eval",
+    "url": "https://github.com/ConardLi/easy-dataset",
+    "topics": [
+     "dataset",
+     "fine-tuning",
+     "javascript",
+     "llm",
+     "rag"
+    ],
+    "query": "dataset tools"
+   },
+   {
+    "repo": "NVIDIA/cosmos",
+    "stars": 12685,
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "desc": "NVIDIA Cosmos is an open platform of world models, datasets, and tools that enables developers to build Physical AI for robots, autonomous vehicles, smart infra",
+    "url": "https://github.com/NVIDIA/cosmos",
+    "topics": [],
+    "query": "dataset tools"
+   },
+   {
+    "repo": "simonw/datasette",
+    "stars": 11846,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "An open source multi-tool for exploring and publishing data",
+    "url": "https://github.com/simonw/datasette",
+    "topics": [
+     "asgi",
+     "automatic-api",
+     "csv",
+     "datasets",
+     "datasette",
+     "datasette-io"
+    ],
+    "query": "dataset tools"
+   },
+   {
+    "repo": "doccano/doccano",
+    "stars": 10835,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "Open source annotation tool for machine learning practitioners.",
+    "url": "https://github.com/doccano/doccano",
+    "topics": [
+     "annotation-tool",
+     "data-labeling",
+     "dataset",
+     "datasets",
+     "machine-learning",
+     "natural-language-processing"
+    ],
+    "query": "dataset tools"
+   },
+   {
+    "repo": "mage-ai/mage-ai",
+    "stars": 8862,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "🧙 Build, run, and manage data pipelines for integrating and transforming data.",
+    "url": "https://github.com/mage-ai/mage-ai",
+    "topics": [
+     "artificial-intelligence",
+     "data",
+     "data-engineering",
+     "data-integration",
+     "data-pipelines",
+     "data-science"
+    ],
+    "query": "data pipeline etl"
+   },
+   {
+    "repo": "Zipstack/unstract",
+    "stars": 7517,
+    "lang": "Python",
+    "license": "AGPL-3.0",
+    "desc": "LLM-Driven Extraction of Unstructured Data — Built for API Deployments & ETL Pipeline Workflows",
+    "url": "https://github.com/Zipstack/unstract",
+    "topics": [
+     "ai-agents",
+     "data-engineering",
+     "document-ai",
+     "generative-ai",
+     "idp",
+     "json-extraction"
+    ],
+    "query": "data pipeline etl"
+   },
+   {
+    "repo": "cloudquery/cloudquery",
+    "stars": 6592,
+    "lang": "Go",
+    "license": "MPL-2.0",
+    "desc": "Data pipelines for cloud config and security data. Build cloud asset inventory, CSPM, FinOps, and vulnerability management solutions. Extract from AWS, Azure, G",
+    "url": "https://github.com/cloudquery/cloudquery",
+    "topics": [
+     "airbyte",
+     "attack-surface-management",
+     "aws",
+     "azure",
+     "bigquery",
+     "cspm"
+    ],
+    "query": "data pipeline etl"
+   },
+   {
+    "repo": "argilla-io/argilla",
+    "stars": 5247,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Argilla is a collaboration tool for AI engineers and domain experts to build high-quality datasets",
+    "url": "https://github.com/argilla-io/argilla",
+    "topics": [
+     "active-learning",
+     "ai",
+     "annotation-tool",
+     "developer-tools",
+     "gpt-4",
+     "human-in-the-loop"
+    ],
+    "query": "dataset tools"
+   },
+   {
+    "repo": "orchest/orchest",
+    "stars": 4127,
+    "lang": "TypeScript",
+    "license": "Apache-2.0",
+    "desc": "Build data pipelines, the easy way 🛠️",
+    "url": "https://github.com/orchest/orchest",
+    "topics": [
+     "airflow",
+     "cloud",
+     "dag",
+     "data-pipelines",
+     "data-science",
+     "deployment"
+    ],
+    "query": "data pipeline etl"
+   },
+   {
+    "repo": "instill-ai/instill-core",
+    "stars": 2323,
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "desc": "🔮 Instill Core is a full-stack AI infrastructure tool for data, model and pipeline orchestration, designed to streamline every aspect of building versatile AI-f",
+    "url": "https://github.com/instill-ai/instill-core",
+    "topics": [
+     "ai",
+     "api",
+     "cli",
+     "developer-tools",
+     "etl",
+     "generative-ai"
+    ],
+    "query": "data pipeline etl"
+   }
+  ]
+ },
+ "decision": {
+  "repos": [
+   {
+    "repo": "google-deepmind/open_spiel",
+    "stars": 5680,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "OpenSpiel is a collection of environments and algorithms for research in general reinforcement learning and search/planning in games.",
+    "url": "https://github.com/google-deepmind/open_spiel",
+    "topics": [
+     "cpp",
+     "games",
+     "multiagent",
+     "python",
+     "reinforcement-learning"
+    ],
+    "query": "reinforcement learning planning"
+   },
+   {
+    "repo": "QuipNetwork/xquad",
+    "stars": 5579,
+    "lang": "Python",
+    "license": "AGPL-3.0",
+    "desc": "A hardware-agnostic SDK for optimization problems: define a problem once, then lower it to any quantum or classical solver",
+    "url": "https://github.com/QuipNetwork/xquad",
+    "topics": [
+     "constraint-programming",
+     "quadratic-programming",
+     "quantum-computing"
+    ],
+    "query": "optimization solver"
+   },
+   {
+    "repo": "ceres-solver/ceres-solver",
+    "stars": 4627,
+    "lang": "C++",
+    "license": "NOASSERTION",
+    "desc": "A large scale non-linear optimization library",
+    "url": "https://github.com/ceres-solver/ceres-solver",
+    "topics": [
+     "bfgs",
+     "bundle-adjustment",
+     "c-plus-plus",
+     "computer-vision",
+     "conjugate-gradient",
+     "gauss-newton"
+    ],
+    "query": "optimization solver"
+   },
+   {
+    "repo": "apache/incubator-kie-optaplanner",
+    "stars": 3511,
+    "lang": "Java",
+    "license": "Apache-2.0",
+    "desc": "OplaPlanner has moved to https://github.com/apache/incubator-kie-drools. This repository is archived. OptaPlanner is an AI constraint solver in Java to optimize",
+    "url": "https://github.com/apache/incubator-kie-optaplanner",
+    "topics": [
+     "artificial-intelligence",
+     "branch-and-bound",
+     "constraint-programming",
+     "constraint-solver",
+     "constraints",
+     "employee-rostering"
+    ],
+    "query": "optimization solver"
+   },
+   {
+    "repo": "zhojyu/nedo",
+    "stars": 2571,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Implementation for Neural Deformable Optimizer (NeDO), a generic neural solver.",
+    "url": "https://github.com/zhojyu/nedo",
+    "topics": [
+     "neural-network",
+     "optimization",
+     "simulation",
+     "solver"
+    ],
+    "query": "optimization solver"
+   },
+   {
+    "repo": "osqp/osqp",
+    "stars": 2250,
+    "lang": "C",
+    "license": "Apache-2.0",
+    "desc": "The Operator Splitting QP Solver",
+    "url": "https://github.com/osqp/osqp",
+    "topics": [
+     "control",
+     "convex-optimization",
+     "lasso",
+     "machine-learning",
+     "model-predictive-control",
+     "numerical-optimization"
+    ],
+    "query": "optimization solver"
+   },
+   {
+    "repo": "VROOM-Project/vroom",
+    "stars": 1953,
+    "lang": "C++",
+    "license": "BSD-2-Clause",
+    "desc": "Vehicle Routing Open-source Optimization Machine",
+    "url": "https://github.com/VROOM-Project/vroom",
+    "topics": [
+     "cvrp",
+     "delivery",
+     "logistics",
+     "optimization",
+     "pdptw",
+     "pickup"
+    ],
+    "query": "optimization solver"
+   },
+   {
+    "repo": "TimefoldAI/timefold-solver",
+    "stars": 1906,
+    "lang": "Java",
+    "license": "Apache-2.0",
+    "desc": "The open source Solver AI for Java and Kotlin to optimize scheduling and routing. Solve the vehicle routing problem, employee rostering, task assignment, mainte",
+    "url": "https://github.com/TimefoldAI/timefold-solver",
+    "topics": [
+     "ai",
+     "artificial-intelligence",
+     "constraint-programming",
+     "constraint-solver",
+     "cvrp",
+     "employee-scheduling"
+    ],
+    "query": "optimization solver"
+   },
+   {
+    "repo": "acados/acados",
+    "stars": 1553,
+    "lang": "C",
+    "license": "NOASSERTION",
+    "desc": "Fast and embedded solvers for nonlinear optimal control and nonlinear model predictive control",
+    "url": "https://github.com/acados/acados",
+    "topics": [
+     "control",
+     "differentiable-model-predictive-control",
+     "differentiable-optimization",
+     "differentiable-programming",
+     "differential-dynamic-programming",
+     "embedded"
+    ],
+    "query": "optimization solver"
+   },
+   {
+    "repo": "andyzeng/visual-pushing-grasping",
+    "stars": 1115,
+    "lang": "Python",
+    "license": "BSD-2-Clause",
+    "desc": "Train robotic agents to learn to plan pushing and grasping actions for manipulation with deep reinforcement learning.",
+    "url": "https://github.com/andyzeng/visual-pushing-grasping",
+    "topics": [
+     "3d",
+     "artificial-intelligence",
+     "computer-vision",
+     "deep-learning",
+     "deep-reinforcement-learning",
+     "grasping"
+    ],
+    "query": "reinforcement learning planning"
+   },
+   {
+    "repo": "eleurent/phd-bibliography",
+    "stars": 982,
+    "lang": null,
+    "license": "NONE",
+    "desc": "References on Optimal Control, Reinforcement Learning and Motion Planning",
+    "url": "https://github.com/eleurent/phd-bibliography",
+    "topics": [
+     "bibliography",
+     "motion-planning",
+     "optimal-control",
+     "reinforcement-learning",
+     "robust-control"
+    ],
+    "query": "reinforcement learning planning"
+   },
+   {
+    "repo": "henbudidiao/UAV-path-planning",
+    "stars": 765,
+    "lang": "Python",
+    "license": "NONE",
+    "desc": "Multi/Single UAV(unmanned aerial vehicle) path planning based on deep reinforcement learning",
+    "url": "https://github.com/henbudidiao/UAV-path-planning",
+    "topics": [],
+    "query": "reinforcement learning planning"
+   },
+   {
+    "repo": "eleurent/rl-agents",
+    "stars": 730,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "Implementations of Reinforcement Learning and Planning algorithms",
+    "url": "https://github.com/eleurent/rl-agents",
+    "topics": [
+     "agents",
+     "planning",
+     "reinforcement-learning"
+    ],
+    "query": "reinforcement learning planning"
+   },
+   {
+    "repo": "sichkar-valentyn/Reinforcement_Learning_in_Python",
+    "stars": 517,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "Implementing Reinforcement Learning, namely Q-learning and Sarsa algorithms, for global path planning of mobile robot in unknown environment with obstacles. Com",
+    "url": "https://github.com/sichkar-valentyn/Reinforcement_Learning_in_Python",
+    "topics": [
+     "maze-algorithms",
+     "maze-solver",
+     "obstacle-avoidance",
+     "path-planning",
+     "q-learning",
+     "q-learning-vs-sarsa"
+    ],
+    "query": "reinforcement learning planning"
+   },
+   {
+    "repo": "panli-sudo/ThinkReshore-SCND",
+    "stars": 402,
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "desc": "A hybrid reinforcement learning and model-based planning framework for dynamic U.S. automotive supply chain network design under tariffs, disruption risk, lead-",
+    "url": "https://github.com/panli-sudo/ThinkReshore-SCND",
+    "topics": [],
+    "query": "reinforcement learning planning"
+   },
+   {
+    "repo": "JORKER1755/PathPlanning",
+    "stars": 368,
+    "lang": "Python",
+    "license": "NONE",
+    "desc": "Deep Reinforcement Learning based Adaptive Real-time Path Planning for UAV",
+    "url": "https://github.com/JORKER1755/PathPlanning",
+    "topics": [],
+    "query": "reinforcement learning planning"
+   },
+   {
+    "repo": "xploitspeeds/Bookmarklet-Hacks-For-School",
+    "stars": 181,
+    "lang": null,
+    "license": "NOASSERTION",
+    "desc": "* READ THE README FOR INFO!! * Incoming Tags- z score statistics,find mean median mode statistics in ms excel,variance,standard deviation,linear regression,data",
+    "url": "https://github.com/xploitspeeds/Bookmarklet-Hacks-For-School",
+    "topics": [
+     "bookmarks",
+     "computers",
+     "electronic",
+     "electronics",
+     "exploit",
+     "exploitation"
+    ],
+    "query": "decision making planning algorithm"
+   },
+   {
+    "repo": "Aryia-Behroziuan/neurons",
+    "stars": 102,
+    "lang": null,
+    "license": "NONE",
+    "desc": "An ANN is a model based on a collection of connected units or nodes called \"artificial neurons\", which loosely model the neurons in a biological brain. Each con",
+    "url": "https://github.com/Aryia-Behroziuan/neurons",
+    "topics": [
+     "an-ann",
+     "android",
+     "artificial-intelligence",
+     "aryia-behroziuan",
+     "bootstrap",
+     "csharp"
+    ],
+    "query": "decision making planning algorithm"
+   },
+   {
+    "repo": "Aryia-Behroziuan/References",
+    "stars": 81,
+    "lang": null,
+    "license": "NONE",
+    "desc": " Poole, Mackworth & Goebel 1998, p. 1.  Russell & Norvig 2003, p. 55.  Definition of AI as the study of intelligent agents: Poole, Mackworth & Goebel (1998), wh",
+    "url": "https://github.com/Aryia-Behroziuan/References",
+    "topics": [],
+    "query": "decision making planning algorithm"
+   },
+   {
+    "repo": "ShortestPathLab/posthoc-app",
+    "stars": 40,
+    "lang": "TypeScript",
+    "license": "NONE",
+    "desc": "Posthoc is a way to build simple and effective visualisations ✨ for sequential decision-making algorithms, such as search.",
+    "url": "https://github.com/ShortestPathLab/posthoc-app",
+    "topics": [
+     "algorithms",
+     "pathfinding",
+     "planning",
+     "visualization"
+    ],
+    "query": "decision making planning algorithm"
+   },
+   {
+    "repo": "KomasaQi/HitchOpen-THICV-Stack",
+    "stars": 22,
+    "lang": "C++",
+    "license": "MIT",
+    "desc": "This is a ROS repository containing algorithm implementations from perception, localization, mapping, decision making, planning to vehicle control, for THICV re",
+    "url": "https://github.com/KomasaQi/HitchOpen-THICV-Stack",
+    "topics": [],
+    "query": "decision making planning algorithm"
+   },
+   {
+    "repo": "szandavi/HybridModel-COVID-19-Prediction",
+    "stars": 16,
+    "lang": "MATLAB",
+    "license": "NONE",
+    "desc": "To accurately predict the regional spread of COVID-19 infection, this study proposes a novel hybrid model which combines a Long short-term memory (LSTM) artific",
+    "url": "https://github.com/szandavi/HybridModel-COVID-19-Prediction",
+    "topics": [],
+    "query": "decision making planning algorithm"
+   },
+   {
+    "repo": "jessee07/AGV-Fleet-Management-System-",
+    "stars": 14,
+    "lang": null,
+    "license": "NONE",
+    "desc": "README.md AGV-Fleet-Management-System Project Description:  The current industrial revolution mainly focuses on automation, artificial intelligence, and interco",
+    "url": "https://github.com/jessee07/AGV-Fleet-Management-System-",
+    "topics": [],
+    "query": "decision making planning algorithm"
+   },
+   {
+    "repo": "RachithP/planning-in-robotics",
+    "stars": 8,
+    "lang": "C++",
+    "license": "MIT",
+    "desc": "This repository contains graph based algorithms for motion planning/decision-making in Robotics context.",
+    "url": "https://github.com/RachithP/planning-in-robotics",
+    "topics": [
+     "algorithms",
+     "astar-algorithm",
+     "astar-pathfinding",
+     "decision-making",
+     "dijkstra-algorithm",
+     "dijkstra-shortest-path"
+    ],
+    "query": "decision making planning algorithm"
+   }
+  ]
+ },
+ "memory": {
+  "repos": [
+   {
+    "repo": "Graphify-Labs/graphify",
+    "stars": 163876,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini",
+    "url": "https://github.com/Graphify-Labs/graphify",
+    "topics": [
+     "ai-agents",
+     "antigravity",
+     "ast",
+     "claude-code",
+     "code-analysis",
+     "code-search"
+    ],
+    "query": "knowledge graph"
+   },
+   {
+    "repo": "KnowifyLab/Understand-Anything",
+    "stars": 97367,
+    "lang": "TypeScript",
+    "license": "MIT",
+    "desc": "Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. Works with Claude C",
+    "url": "https://github.com/KnowifyLab/Understand-Anything",
+    "topics": [
+     "antigravity-skills",
+     "business-knowledge",
+     "claude-code",
+     "claude-skills",
+     "codebase-analysis",
+     "codex"
+    ],
+    "query": "knowledge graph"
+   },
+   {
+    "repo": "ruvnet/ruflo",
+    "stars": 84942,
+    "lang": "TypeScript",
+    "license": "MIT",
+    "desc": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive me",
+    "url": "https://github.com/ruvnet/ruflo",
+    "topics": [
+     "agent-memory",
+     "agent-orchestration",
+     "agentic-ai",
+     "agentic-workflow",
+     "ai-agents",
+     "autonomous-agents"
+    ],
+    "query": "memory system ai agent"
+   },
+   {
+    "repo": "colbymchenry/codegraph",
+    "stars": 80839,
+    "lang": "TypeScript",
+    "license": "MIT",
+    "desc": "Pre-indexed code knowledge graph, auto syncs on code changes, for Claude Code, Codex, Gemini, Cursor, OpenCode, AntiGravity, Kiro, CoPilot, and Hermes Agent — f",
+    "url": "https://github.com/colbymchenry/codegraph",
+    "topics": [],
+    "query": "knowledge graph"
+   },
+   {
+    "repo": "logseq/logseq",
+    "stars": 46022,
+    "lang": "Clojure",
+    "license": "AGPL-3.0",
+    "desc": "A privacy-first, open-source platform for knowledge management and collaboration. Download link:  http://github.com/logseq/logseq/releases. roadmap: https://log",
+    "url": "https://github.com/logseq/logseq",
+    "topics": [
+     "clojure",
+     "git",
+     "graph",
+     "knowledge-base",
+     "knowledge-graph",
+     "local-first"
+    ],
+    "query": "knowledge graph"
+   },
+   {
+    "repo": "getzep/graphiti",
+    "stars": 33757,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Build Real-Time Knowledge Graphs for AI Agents",
+    "url": "https://github.com/getzep/graphiti",
+    "topics": [
+     "agents",
+     "graph",
+     "llms",
+     "rag"
+    ],
+    "query": "knowledge graph"
+   },
+   {
+    "repo": "deepset-ai/haystack",
+    "stars": 27300,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with exp",
+    "url": "https://github.com/deepset-ai/haystack",
+    "topics": [
+     "agent-framework",
+     "agentic-ai",
+     "agentic-rag",
+     "agents",
+     "ai",
+     "ai-agents"
+    ],
+    "query": "memory system ai agent"
+   },
+   {
+    "repo": "kortix-ai/CompanyOS",
+    "stars": 20945,
+    "lang": "TypeScript",
+    "license": "NOASSERTION",
+    "desc": "Kortix CompanyOS – the open-source operating system for the AI-native company. Connect every data source, orchestrate agents, and keep their skills, memory and ",
+    "url": "https://github.com/kortix-ai/CompanyOS",
+    "topics": [
+     "agent-orchestration",
+     "agent-platform",
+     "agentic-ai",
+     "ai",
+     "ai-agents",
+     "ai-assistant"
+    ],
+    "query": "memory system ai agent"
+   },
+   {
+    "repo": "MemoriLabs/Memori",
+    "stars": 18844,
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "desc": "Memori is agent-native memory infrastructure. A LLM-agnostic layer that turns agent execution and conversation into structured, persistent state for production ",
+    "url": "https://github.com/MemoriLabs/Memori",
+    "topics": [
+     "agent",
+     "agent-memory",
+     "agenticai",
+     "ai",
+     "ai-memory",
+     "claude-code"
+    ],
+    "query": "memory system ai agent"
+   },
+   {
+    "repo": "AgriciDaniel/claude-obsidian",
+    "stars": 17279,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "Self-organizing AI second brain for Obsidian + Claude Code. Drop any source and Claude reads, links, and files it into one connected knowledge graph of plain Ma",
+    "url": "https://github.com/AgriciDaniel/claude-obsidian",
+    "topics": [
+     "agent-skills",
+     "ai-note-taking",
+     "ai-second-brain",
+     "claude-code",
+     "claude-code-skill",
+     "claude-memory"
+    ],
+    "query": "knowledge graph"
+   },
+   {
+    "repo": "zilliztech/claude-context",
+    "stars": 12791,
+    "lang": "TypeScript",
+    "license": "MIT",
+    "desc": "Code search MCP for Claude Code. Make entire codebase the context for any coding agent.",
+    "url": "https://github.com/zilliztech/claude-context",
+    "topics": [
+     "agent",
+     "agentic-rag",
+     "ai-coding",
+     "claude-code",
+     "code-generation",
+     "code-search"
+    ],
+    "query": "embedding search"
+   },
+   {
+    "repo": "lancedb/lancedb",
+    "stars": 12121,
+    "lang": "Rust",
+    "license": "Apache-2.0",
+    "desc": "Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.",
+    "url": "https://github.com/lancedb/lancedb",
+    "topics": [
+     "approximate-nearest-neighbor-search",
+     "image-search",
+     "nearest-neighbor-search",
+     "recommender-system",
+     "search-engine",
+     "semantic-search"
+    ],
+    "query": "embedding search"
+   },
+   {
+    "repo": "holaboss-ai/holaOS",
+    "stars": 11257,
+    "lang": "TypeScript",
+    "license": "NOASSERTION",
+    "desc": "Open-source agentic workspace enterprises can make their own. Connect the systems you already run — 100+ integrations, MCP, chat tools, apps, browser, local fil",
+    "url": "https://github.com/holaboss-ai/holaOS",
+    "topics": [
+     "agent",
+     "agent-harness",
+     "agent-os",
+     "agentic",
+     "ai",
+     "ai-agent"
+    ],
+    "query": "memory system ai agent"
+   },
+   {
+    "repo": "FalkorDB/FalkorDB",
+    "stars": 10597,
+    "lang": "Rust",
+    "license": "NOASSERTION",
+    "desc": "A super fast Graph Database uses GraphBLAS under the hood for its sparse adjacency matrix graph representation. Our goal is to provide the best Knowledge Graph ",
+    "url": "https://github.com/FalkorDB/FalkorDB",
+    "topics": [
+     "cloud-database",
+     "database",
+     "database-as-a-service",
+     "developer-tools",
+     "devtools",
+     "graph-database"
+    ],
+    "query": "knowledge graph"
+   },
+   {
+    "repo": "Gentleman-Programming/engram",
+    "stars": 8648,
+    "lang": "Go",
+    "license": "MIT",
+    "desc": "Persistent memory system for AI coding agents. Agent-agnostic Go binary with SQLite + FTS5, MCP server, HTTP API, CLI, and TUI.",
+    "url": "https://github.com/Gentleman-Programming/engram",
+    "topics": [
+     "gentle-shell-package"
+    ],
+    "query": "memory system ai agent"
+   },
+   {
+    "repo": "xerrors/Yuxi",
+    "stars": 7871,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "可私有部署的多租户企业智能体基座：统一 RAG、知识图谱、多智能体、MCP/Skills、沙盒与权限管理。Yuxi = Cloud Agents + Knowledge RAG, Self-hosted knowledge agent platform for RAG, knowledge graphs and mul",
+    "url": "https://github.com/xerrors/Yuxi",
+    "topics": [
+     "agentic-rag",
+     "ai-agents",
+     "deepagents",
+     "docker",
+     "document-ai",
+     "fastapi"
+    ],
+    "query": "knowledge graph"
+   },
+   {
+    "repo": "KevinMusgrave/pytorch-metric-learning",
+    "stars": 6342,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "Train and evaluate embeddings for similarity search with PyTorch. Includes contrastive losses, hard example mining, samplers, and retrieval metrics.",
+    "url": "https://github.com/KevinMusgrave/pytorch-metric-learning",
+    "topics": [
+     "computer-vision",
+     "contrastive-learning",
+     "deep-learning",
+     "deep-metric-learning",
+     "embeddings",
+     "image-retrieval"
+    ],
+    "query": "embedding search"
+   },
+   {
+    "repo": "brianpetro/obsidian-smart-connections",
+    "stars": 5623,
+    "lang": "JavaScript",
+    "license": "NOASSERTION",
+    "desc": "Find related notes and excerpts while writing. Your link building copilot displays relevant content in graph + list view. A local embedding model powers semanti",
+    "url": "https://github.com/brianpetro/obsidian-smart-connections",
+    "topics": [
+     "chatgpt",
+     "claude",
+     "embeddings",
+     "gemini",
+     "obsidian",
+     "obsidian-md"
+    ],
+    "query": "embedding search"
+   },
+   {
+    "repo": "apple/embedding-atlas",
+    "stars": 5084,
+    "lang": "TypeScript",
+    "license": "MIT",
+    "desc": "Embedding Atlas is a tool that provides interactive visualizations for large embeddings. It allows you to visualize, cross-filter, and search embeddings and met",
+    "url": "https://github.com/apple/embedding-atlas",
+    "topics": [
+     "embedding",
+     "visualization"
+    ],
+    "query": "embedding search"
+   },
+   {
+    "repo": "ssrajadh/sentrysearch",
+    "stars": 4620,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Semantic search over videos using Gemini Embedding 2 or Qwen3-VL.",
+    "url": "https://github.com/ssrajadh/sentrysearch",
+    "topics": [
+     "chromadb",
+     "dashcam",
+     "gemini",
+     "gemini-embedding-2",
+     "mlx",
+     "mp4"
+    ],
+    "query": "embedding search"
+   },
+   {
+    "repo": "groupultra/telegram-search",
+    "stars": 4164,
+    "lang": "TypeScript",
+    "license": "AGPL-3.0",
+    "desc": "🔍 导出并模糊搜索 Telegram 聊天记录 | Export and fuzzy search your Telegram chat history",
+    "url": "https://github.com/groupultra/telegram-search",
+    "topics": [
+     "ai",
+     "ai-agent",
+     "embedding",
+     "mcp",
+     "telegram",
+     "telegram-bot"
+    ],
+    "query": "embedding search"
+   },
+   {
+    "repo": "Ar9av/obsidian-wiki",
+    "stars": 4072,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "Framework for AI agents to build and maintain a digital brain through Obsidian wiki | Memory System for Agents",
+    "url": "https://github.com/Ar9av/obsidian-wiki",
+    "topics": [
+     "agent-memory",
+     "agent-skills",
+     "brain",
+     "claude-code",
+     "claude-skills",
+     "codex"
+    ],
+    "query": "memory system ai agent"
+   },
+   {
+    "repo": "kuzudb/kuzu",
+    "stars": 4027,
+    "lang": "C++",
+    "license": "MIT",
+    "desc": "Embedded property graph database built for speed. Vector search and full-text search built in. Implements Cypher.",
+    "url": "https://github.com/kuzudb/kuzu",
+    "topics": [
+     "cypher",
+     "database",
+     "embeddable",
+     "embedded",
+     "graph",
+     "graph-database"
+    ],
+    "query": "embedding search"
+   },
+   {
+    "repo": "Josh-XT/AGiXT",
+    "stars": 3213,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "AGiXT is a dynamic AI Agent Automation Platform that seamlessly orchestrates instruction management and complex task execution across diverse AI providers. Comb",
+    "url": "https://github.com/Josh-XT/AGiXT",
+    "topics": [
+     "agent-llm",
+     "agi",
+     "agixt",
+     "ai",
+     "artificial",
+     "automation"
+    ],
+    "query": "memory system ai agent"
+   }
+  ]
+ },
+ "game": {
+  "error": "rate limit — 1 hour baad try karo"
+ },
+ "robotics": {
+  "error": "rate limit — 1 hour baad try karo"
+ },
+ "science": {
+  "error": "rate limit — 1 hour baad try karo"
+ }
+}

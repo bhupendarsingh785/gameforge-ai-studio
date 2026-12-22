@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.19.0
+**Version:** 0.20.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,31 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## GitHub se multi-domain collection
+
+**`tools/ghcollect.py`** — 12 domain, har ek me 2-3 query, GitHub Search API
+se top repos. **213 repo, 9 domain** collect kiye (3 par rate limit laga —
+60 req/hour bina token ke). Dobara chalaya ja sakta hai.
+
+```
+python3 tools/ghcollect.py              # sab domain
+python3 tools/ghcollect.py --domain 3d  # ek domain
+```
+
+Jo mila, usse **techniques** nikale — list nahi:
+
+| domain | sabak |
+|---|---|
+| **video** | frame-by-frame nahi — **temporal attention**. Text2Video-Zero dikhata hai motion latent me shift kar sakte hain, retrain nahi |
+| **audio** | cloning ke liye ghanton data nahi — **5 sec** (Real-Time-VC), **1 min** (GPT-SoVITS). OpenVoice me **tone colour** alag |
+| **3d** | **3D Gaussian Splatting** ne sab badal diya — real-time render, NeRF nahi. 24,768★ reference |
+| **decision** | mera A* **heuristic** hai. Ceres/OptaPlanner **exact** — chhote problem me solver, bade me A* |
+| **memory** | RAG **similar** dhoondta hai, knowledge graph **judi hui**. Mere 700+ notes **flat** hain — graph nahi |
+| **llm** | LangGraph: agent ko **state machine** socho, prompt chain nahi |
+
+**Sabse badi kami jo mili:** mere 700+ knowledge notes **flat** hain.
+Unke beech **rishta nahi** hai. Knowledge graph chahiye.
 
 ## GOAP + learning — utility AI se bhi aage
 
