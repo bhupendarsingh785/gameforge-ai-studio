@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.16.0
+**Version:** 0.17.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -265,6 +265,52 @@ Poora game shaamil hai: physics + game feel + AI FSM + A* + ECS + spatial hash.
 | multithreading | ✅ nahi hai |
 | random numbers | ✅ seeded LCG (audio me `Math.random` — woh simulation nahi) |
 | floating point | ✅ same machine, same build |
+
+## Asli level geometry — plan se tiles
+
+Pehle `plan()` 4-act **number** deta tha par generated game me utarta nahi
+tha — sirf flat pickup list. Ab `levelgen.py` plan ko **asli tiles** me
+badalta hai:
+
+```
+  .......................................#..................
+  ....o..o..o.........o..o...........o...#..................
+  .P...................E...E..........E.#E...........E....G
+  ################..############...############....#######.#
+      ki (safe)      sho        ten (twist)      ketsu
+```
+
+Gap width difficulty se aati hai: `gap = round(1 + difficulty*4)` — isliye
+4-act curve **geometry me dikhti** hai, sirf number me nahi.
+
+**ki me enemy kabhi nahi** — `check()` 6 niyam lagata hai.
+
+## Playtest bot — Valve method
+
+**Research** (Godotwright, PlayGoblin, GameQA AI):
+> "finds a path on the grid and drives the actor along it with the real
+>  controls, then says whether the level is completable"
+> "a stuck spot only counts as confirmed once it repeats"
+
+**Do alag nateeje — dono zaroori:**
+
+| nateeja | kya | authority |
+|---|---|---|
+| **`bfs_reachable`** | grid par BFS, physics se bandha hua | **AUTHORITATIVE** |
+| **`bot_completed`** | simple bot asli controls se khela | secondary (control test) |
+
+Dono ko alag rakhna zaroori — warna **bot ki kamzori ko level ka dosh**
+samajh liya jaata. Abhi: BFS **10/10**, bot 3/10.
+
+**5 asli bug jo playtest ne pakde:**
+
+| bug | kya hua |
+|---|---|
+| ground hover | player zameen se 0.02 upar tairta tha, kabhi `on_ground` nahi |
+| BFS hawa me | route `(1,8)→(5,7)→(9,6)` — physically namumkin |
+| BFS deewar ke paar | path check nahi tha, jhootha "completable" |
+| jump reach formula | sirf chadhai ka time leta tha, utrai ka nahi — 2-tile jump ki reach **0** |
+| enemy gap ke baad | landing hi enemy par hoti thi — bachna namumkin |
 
 ## Level design — Kishōtenketsu (起承転結)
 

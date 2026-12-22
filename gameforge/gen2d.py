@@ -17,6 +17,7 @@ Unity ka ScriptableObject, Godot ka Resource.
 from __future__ import annotations
 
 from .genres import Genre
+from .levelgen import build_from_seed
 
 
 def _gd(b) -> str:
@@ -255,24 +256,73 @@ def _hud_text(g: Genre) -> str:
     return ctrl + "   " + goal
 
 
+def _sanitize_gd(code: str) -> str:
+    """GDScript me TAB kabhi na ho — sirf 4-space indent.
+
+    Bug tha: level block me `\t` aa raha tha aur baaki file me space —
+    Godot "Used space character for indentation instead of tab" deta hai.
+    Yeh final pass hai taaki koi bhi path se tab na nikle.
+    """
+    out = []
+    for line in code.split("\n"):
+        stripped = line.lstrip("\t")
+        tabs = len(line) - len(stripped)
+        out.append("    " * tabs + stripped.replace("\t", "    "))
+    return "\n".join(out)
+
+
 def generate_generic(spec: dict, g: Genre) -> str:
-    """Ek genre-agnostic GDScript banao."""
+    """Ek genre-agnostic GDScript banao — ASLI 4-act level ke saath."""
     speed = float(spec.get("player", {}).get("speed", 320))
     jump = float(spec.get("player", {}).get("jump_velocity", 520))
     title = spec["title"].replace('"', "'")
-    return f'''extends Node2D
+
+    # 4-ACT LEVEL — plan se asli geometry
+    lv = build_from_seed(spec.get("seed", 1))
+    rows = ",\n    ".join('"' + r + '"' for r in lv.grid)
+    act_lines = "\n".join(
+        f'#   {n:6} cols {a:3}-{b:3}' for n, a, b in lv.acts)
+    level_block = f'''
+# ── ASLI LEVEL — Kishōtenketsu 4 act ────────────────────────────────
+# {act_lines}
+# tiles: # zameen   . khaali   o pickup   E dushman   P player   G goal
+const LEVEL := [
+	{rows}
+]
+const TILE := 48.0
+const LEVEL_W := {lv.width}
+const LEVEL_H := {lv.height}
+var pickups: Array[Vector2] = []
+var enemies: Array[Vector2] = []
+var goal_pos := Vector2.ZERO
+var act_at: Array[String] = []
+
+func _load_level() -> void:
+	for y in range(LEVEL.size()):
+		var row: String = LEVEL[y]
+		for x in range(row.length()):
+			var ch := row[x]
+			var world := Vector2(x * TILE + TILE * 0.5, y * TILE + TILE * 0.5)
+			if ch == "o":
+				pickups.append(world)
+			elif ch == "E":
+				enemies.append(world)
+			elif ch == "G":
+				goal_pos = world
+			elif ch == "P":
+				player_pos = world
+'''
+    return _sanitize_gd(f'''extends Node2D
 
 # {g.label.upper()} — generated from genre profile
 # {g.notes}
 # gravity={_gd(g.gravity)}  axes={",".join(g.axes)}  goal={g.goal}
 # hazard={g.hazard}  camera={g.camera}  feel={_gd(g.feel)}
 
-var player_pos := Vector2(160.0, {520.0 if g.gravity else 360.0})
+var player_pos := Vector2(160.0, 360.0)
 var touch_x := 0.0
-# draw block inhe hamesha maangta hai — genre ke hisaab se bharte hain
-var pickups: Array[Vector2] = []
-var enemies: Array[Vector2] = []
 var exit_pos := Vector2(1120, 400)
+{level_block}
 
 {_movement_block(g, speed, jump)}
 {_goal_block(g)}
@@ -288,6 +338,7 @@ func _input(event: InputEvent) -> void:
             touch_x = 0.0
 
 func _ready() -> void:
+    _load_level()
     if has_method("_ready_goal"):
         call("_ready_goal")
     if has_method("_ready_hazards"):
@@ -305,4 +356,4 @@ func _physics_process(delta: float) -> void:
     queue_redraw()
 
 {_draw_block(g, title)}
-'''
+''')

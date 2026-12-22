@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
-  "version": "0.16.0",
-  "file_count": 79,
+  "version": "0.17.0",
+  "file_count": 82,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -52,6 +52,8 @@
     "gameforge/genres.py",
     "gameforge/godot.py",
     "gameforge/leveldesign.py",
+    "gameforge/levelgen.py",
+    "gameforge/playtest.py",
     "gameforge/project_store.py",
     "gameforge/qa.py",
     "gameforge/spec.py",
@@ -74,6 +76,7 @@
     "tests/test_leveldesign.py",
     "tests/test_loop.js",
     "tests/test_platform_nav.js",
+    "tests/test_playtest.py",
     "tests/test_project_pipeline.py",
     "tests/test_properties.js",
     "tests/test_regressions.js",
