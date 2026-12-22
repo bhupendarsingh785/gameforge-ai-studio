@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
   "version": "0.1.0",
-  "file_count": 16,
+  "file_count": 23,
   "files": [
     ".github/workflows/pages.yml",
     ".github/workflows/test.yml",
@@ -9,15 +9,22 @@
     "LICENSE",
     "README.md",
     "UPSTREAMS.md",
+    "engine/ai/brain.js",
+    "engine/ai/pathfind.js",
     "engine/audio.js",
     "engine/core.js",
+    "engine/ecs/ecs.js",
     "engine/physics.js",
+    "engine/replay.js",
+    "engine/spatial.js",
     "engine/sprite.js",
     "forge/spec.js",
     "games/demo/index.html",
     "package.json",
+    "tests/test_advanced.js",
     "tests/test_forge.js",
     "tests/test_game.js",
-    "tools/manifest.py"
+    "tools/manifest.py",
+    "tools/verify_upstreams.py"
   ]
 }

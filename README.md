@@ -17,6 +17,11 @@ audio file nahi. Isliye repo 100 KB ka hai aur offline chalta hai.
 | `engine/core.js` | fixed 120 Hz timestep, input, camera |
 | `engine/audio.js` | WebAudio se sound — note physics se |
 | `engine/sprite.js` | insan ka naap (1/7.5 sir), code se drawing |
+| `engine/ecs/ecs.js` | Entity-Component-System, cached query |
+| `engine/spatial.js` | spatial hash — O(1) collision, 1000 box |
+| `engine/ai/pathfind.js` | A* grid pathfinding, binary heap |
+| `engine/ai/brain.js` | FSM — idle/patrol/chase/attack/flee/dead |
+| `engine/replay.js` | deterministic replay, RLE (89% compress) |
 | `forge/spec.js` | text se level, deterministic |
 | `games/demo/` | khelne layak demo |
 
@@ -50,9 +55,31 @@ Same text = same level. Seed se share ho sakta hai, test ho sakta hai.
 ## Test
 
 ```bash
-node tests/test_game.js     # 17 test — physics, level, coin, goal
-node tests/test_forge.js    # 17 test — text se level
+npm test    # 73 test, 3 file
 ```
+
+| file | kitne | kya |
+|---|---|---|
+| `test_game.js` | 17 | physics, level, coin, goal |
+| `test_forge.js` | 20 | text se level, honesty, limits |
+| `test_advanced.js` | 36 | ECS, spatial, A*, FSM, replay |
+
+### Bug jo test ne pakde (aur fix hue)
+
+| bug | kya hua |
+|---|---|
+| ECS cache stale | `destroy()` ke baad query purana result deta tha |
+| Spatial duplicate | ek box kai cells me — `near()` 8 deta tha, 2 chahiye |
+| A* reconstruction | path me **start** aa raha tha, **goal** chhoot raha tha |
+| FSM jhootha flag | `seePlayer=true` par 50m door dushman bhi "dekh" leta tha |
+
+## Performance (naapa hua, `test_advanced.js` me)
+
+| kaam | samay |
+|---|---|
+| 10,000 entity query | < 200 ms |
+| 1,000 box spatial build + near | < 100 ms |
+| A* 50×50 grid (98 step path) | **4 ms** |
 
 ## Free stack
 

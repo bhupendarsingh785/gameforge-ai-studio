@@ -28,10 +28,12 @@
 <script src="../../engine/core.js"></script>
 <script src="../../engine/audio.js"></script>
 <script src="../../engine/sprite.js"></script>
+<script src="../../engine/ai/brain.js"></script>
+<script src="../../engine/replay.js"></script>
 <script>
 (function () {
   'use strict';
-  var P = GFPhysics, C = GFCore, A = GFAudio, S = GFSprite;
+  var P = GFPhysics, C = GFCore, A = GFAudio, S = GFSprite, B = GFBrain;
 
   var cv = document.getElementById('c');
   var g = cv.getContext('2d');
@@ -74,7 +76,12 @@
         var x = c, y = r;
         if (ch === '#') solids.push(new P.Box(x, y, 1, 1));
         else if (ch === 'o') coins.push({ x: x, y: y, taken: false, ph: Math.random() * 6 });
-        else if (ch === 'E') enemies.push(new P.Body({ x: x, y: y - 0.5, w: 0.7, h: 0.7, vx: 1.4 }));
+        else if (ch === 'E') {
+          var eb = new P.Body({ x: x, y: y - 0.5, w: 0.7, h: 0.7, vx: 1.4 });
+          eb.brain = B.enemyBrain({ sight: 7, reach: 1.1, speed: 1.8 });
+          eb.brain.blackboard.dir = 1;
+          enemies.push(eb);
+        }
         else if (ch === 'G') goal = { x: x, y: y - 1, w: 1, h: 2 };
         else if (ch === 'P') {
           player = new P.Body({ x: x, y: y - 1.7, w: 0.55, h: 1.7 });
@@ -113,12 +120,19 @@
     if (player.onGround && !wasOnGround) A.SFX.land();
     wasOnGround = player.onGround;
 
-    // dushman — deewar se takra kar palat jayein
+    // dushman — FSM dimaag (idle/patrol/chase/attack)
     for (var i = 0; i < enemies.length; i++) {
       var e = enemies[i];
+      var bb = e.brain.blackboard;
+      bb.x = e.x;
+      bb.playerX = player.x;
+      bb.distToPlayer = Math.abs((e.x + e.w / 2) - (player.x + player.w / 2));
+      bb.hitWall = (e.vx === 0 && bb.vx !== 0);
+      e.brain.update(dt);
+      e.vx = bb.vx || 0;
       e.step(dt, solids);
-      if (e.vx === 0) e.vx = (e.facing = -e.facing || 1) * 1.4;
-      e.facing = e.vx > 0 ? 1 : -1;
+      if (e.vx === 0 && bb.vx) e.vx = bb.vx;   // deewar par phir bhi try
+      e.facing = (bb.vx || 1) > 0 ? 1 : -1;
       if (player.overlaps(e)) { dead = true; A.SFX.lose(); show('Haar gaye', 'Dushman se bachke chalo'); }
     }
 
@@ -185,7 +199,8 @@
     // dushman — laal
     for (var k = 0; k < enemies.length; k++) {
       var e = enemies[k];
-      g.fillStyle = '#e53e3e';
+      g.fillStyle = e.brain.state === 'chase' ? '#f56565'
+                  : e.brain.state === 'attack' ? '#c53030' : '#e53e3e';
       g.beginPath();
       g.ellipse((e.x + e.w / 2) * PPM, (e.y + e.h / 2) * PPM,
                 e.w / 2 * PPM, e.h / 2 * PPM, 0, 0, Math.PI * 2);
