@@ -13,6 +13,7 @@ Har cheez ko PASS / FAIL / BLOCKED / NOT TESTED me baanto. "Not tested" ko
 import sys
 import json
 import subprocess
+import shutil
 import os
 from pathlib import Path
 
@@ -54,7 +55,7 @@ def js_tests():
 def py_tests():
     rc, o = run([sys.executable, "-m", "unittest",
                  "tests.test_project_pipeline", "tests.test_extended_pipeline",
-                 "tests.test_godot_gen"], 180)
+                 "tests.test_godot_gen", "tests.test_godot_runtime"], 280)
     if rc == -1:
         return [("python pipeline", BLOCKED, "timeout")]
     if rc == 0:
@@ -114,16 +115,33 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
 OUT_OF_SCOPE = ["Unity", "Unreal"]
 
 
+def find_godot():
+    """Godot binary — env, PATH, ya /scratch/work/godot."""
+    v = os.environ.get("GAMEFORGE_GODOT")
+    if v and Path(v).exists():
+        return v
+    w = shutil.which("godot")
+    if w:
+        return w
+    for pat in ("/scratch/work/godot/Godot_v*_linux.x86_64",
+                "/opt/godot/godot"):
+        for h in sorted(Path("/").glob(pat.lstrip("/"))):
+            if h.exists():
+                return str(h)
+    return None
+
+
 def engine_present():
-    """Godot install hai? (Unity/Unreal scope me nahi)"""
+    """Godot mila? (Unity/Unreal scope me nahi)"""
     out = []
-    found = False
-    for p in os.environ.get("PATH", "").split(os.pathsep):
-        if p and (Path(p) / "godot").exists():
-            found = True
-            break
-    out.append(("Godot install", PASS if found else NOT_TESTED,
-                "mila" if found else "install nahi — import/build test nahi ho sakta"))
+    g = find_godot()
+    if g:
+        rc, o = run([g, "--version"], 60)
+        ver = o.strip().splitlines()[0] if o.strip() else "?"
+        out.append(("Godot install", PASS if rc == 0 else FAIL, ver[:34]))
+    else:
+        out.append(("Godot install", NOT_TESTED,
+                    "binary nahi mila — GAMEFORGE_GODOT set karo"))
     return out
 
 

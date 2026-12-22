@@ -13,9 +13,12 @@
 (function (root) {
   'use strict';
 
-  var nextId = 1;
-
-  function World() {
+  // BUG tha: `nextId` module-level tha, isliye naya World bhi pichhle World
+  // ke baad se ginti karta tha (pehla entity 1 nahi, 21 hota tha).
+  // Replay/save ke liye ID **stable** chahiye — do run same ID paayein.
+  // Fix: counter World ka apna, aur `seed` se shuru.
+  function World(startId) {
+    this._nextId = startId || 1;
     this.entities = new Set();
     this.comp = {};            // compName -> Map(entityId -> data)
     this.systems = [];
@@ -24,9 +27,15 @@
 
   /** Naya entity. @returns {number} id */
   World.prototype.create = function () {
-    var id = nextId++;
+    var id = this._nextId++;
     this.entities.add(id);
     return id;
+  };
+
+  /** ID counter reset — replay/save ke liye. */
+  World.prototype.resetIds = function (startId) {
+    this._nextId = startId || 1;
+    return this;
   };
 
   /** Entity hatao — sab components saaf. */

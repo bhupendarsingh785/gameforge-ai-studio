@@ -64,23 +64,30 @@ console.log('\n=== determinism har rate par ===');
   }
 }
 
-console.log('\n=== tap hop har rate par ===');
+console.log('\n=== tap hop har rate par (TIME-based) ===');
 {
+  // Tap = 50 ms hold. Pehle "1 tick" tha — 30 Hz par 33 ms, 240 Hz par 4 ms,
+  // isliye tap hop rate se badalta tha (36% vs 22%). Ab TIME naapte hain.
+  const pcts = [];
   for (const hz of [30, 60, 120, 240]) {
-    const full = jumpAt(hz);
-    const tap = jumpAt(hz, {});
-    // tap: 1 tick jump
     const cfg = new FeelConfig({ tickRate: hz, jumpHeight: 1.6, timeToApex: 0.32, apexHang: 1 });
-    const b = new P.Body({ x: 0, y: 0, w: 0.55, h: 1.7 });
-    const c = new Controller(b, cfg);
-    const s = [new P.Box(-50, 1.7, 100, 1)];
     const dt = 1 / hz;
-    for (let i = 0; i < hz * 3; i++) c.step({ jump: false }, s, dt);
-    const y0 = b.y; let mx = 0;
-    for (let i = 0; i < hz * 2; i++) { c.step({ jump: i < 1 }, s, dt); mx = Math.max(mx, y0 - b.y); }
-    const pct = mx / full * 100;
-    ok(`${hz} Hz tap hop ${pct.toFixed(0)}%`, pct > 10 && pct < 40, pct.toFixed(0) + '%');
+    const run = (holdSec) => {
+      const b = new P.Body({ x: 0, y: 0, w: 0.55, h: 1.7 });
+      const c = new Controller(b, cfg);
+      const s = [new P.Box(-50, 1.7, 100, 1)];
+      for (let i = 0; i < hz * 3; i++) c.step({ jump: false }, s, dt);
+      const y0 = b.y; let mx = 0;
+      const ht = Math.max(1, Math.round(holdSec * hz));
+      for (let i = 0; i < hz * 2; i++) { c.step({ jump: i < ht }, s, dt); mx = Math.max(mx, y0 - b.y); }
+      return mx;
+    };
+    const pct = run(0.05) / run(1.0) * 100;
+    pcts.push(pct);
+    ok(`${hz} Hz tap hop ${pct.toFixed(0)}%`, pct > 15 && pct < 60, pct.toFixed(0) + '%');
   }
+  const spread = Math.max(...pcts) - Math.min(...pcts);
+  ok('rate ke beech 10 point se kam farak', spread < 10, spread.toFixed(1) + ' point');
 }
 
 console.log('\n' + '='.repeat(46));

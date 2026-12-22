@@ -87,8 +87,9 @@ Yeh **assertion ki ginti** hai, poore engine ki coverage ka dawa nahi.
 | `test_sprite.js` | 22 | human proportions, drawing calls, coin/platform |
 | `test_determinism.js` | 11 | state hash, 3-run match, replay verify, desync hunt |
 | `test_properties.js` | 16 | property-based: 2600 random input, nested shrink |
-| `test_tickrate.js` | 21 | 30/60/120/240 Hz par same feel + determinism |
-| **total** | **255** | |
+| `test_tickrate.js` | 22 | 30/60/120/240 Hz par same feel + determinism |
+| `test_crossplatform.js` | 9 | entity order, precision drift, NaN isolation |
+| **total** | **266** | |
 
 ### Bug jo test ne pakde (aur fix hue)
 
@@ -166,6 +167,26 @@ Bina iske character target ke **aage nikal** jaata hai.
 
 **Smoothing** (Robin Green, Sony) — heading ko velocity se alag rakho aur
 kuch ticks ka average lo. Warna seek aur avoid aapas me ladte hain → "judder".
+
+## Cross-platform — kya replay doosri machine par chalega?
+
+**Research** (Scientropic, Gaffer On Games): float alag platform par alag ho
+sakta hai. Maine **naapa** ki mera engine kitna sensitive hai.
+
+| test | nateeja |
+|---|---|
+| entity insertion order badla | ✅ hash same — order par depend nahi |
+| spatial hash build order badla | ✅ `near()` same |
+| ECS id allocation | ✅ ab per-World counter (pehle module-level tha — **bug**) |
+| A* tie-breaking | ✅ same path har baar |
+| seeded RNG | ✅ same seed = same sequence |
+| **float32 vs float64** | ❌ **tick 0 se alag** — precision drift |
+
+**Iska matlab saaf:** replay **same precision** par chalega. float32 (kuch
+mobile GPU) aur float64 (desktop) ke beech replay **nahi chalega**.
+Cross-machine replay ke liye **fixed-point** arithmetic chahiye hoga.
+
+Yeh maine chhupaya nahi — `determinism.precisionDrift()` se naapa.
 
 ## Tick rate — feel kabhi nahi badalti
 

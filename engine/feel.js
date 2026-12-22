@@ -79,6 +79,12 @@
     // directly." Maine hold model + height formula mila diya tha -> jump
     // 3.14 m ho gayi jabki 1.60 chahiye thi. Release-cut me formula sahi hai.
     this.jumpCut = o.jumpCut !== undefined ? o.jumpCut : 0.45;
+    // TAP WINDOW — second me, tick me nahi.
+    // BUG tha: 1 tick ka tap 30 Hz par 33 ms hota hai, 240 Hz par 4 ms.
+    // Isliye tap hop rate se badalta tha (30 Hz 36%, 240 Hz 22%).
+    // Ab hold ka TIME naapते hain — har rate par same.
+    this.tapWindow = o.tapWindow !== undefined ? o.tapWindow : 0.06;   // 60 ms
+    this.fullHold = o.fullHold !== undefined ? o.fullHold : 0.14;      // 140 ms
     this.apexThreshold = o.apexThreshold !== undefined
       ? o.apexThreshold : this.launchSpeed * 0.4;
     this.apexHang = o.apexHang !== undefined ? o.apexHang : 0.5;
@@ -126,7 +132,8 @@
     this.tick = 0;
     this.lastGroundTick = -1e9;
     this.lastPressTick = -1e9;
-    this.holdLeft = 0;
+    this.holdTime = 0;        // jump ke baad button kitni der daba raha
+    this.jumping = false;
     this.jumpHeld = false;
     this.facing = 1;
     this._prevJump = false;
@@ -160,16 +167,36 @@
       this.lastPressTick = -1e9;
       this.lastGroundTick = -1e9;
       b.onGround = false;
+      this.jumping = true;
+      this.holdTime = 0;
       // buffered press pehle hi chhod diya gaya tha -> chhota hop
-      if (!jumpNow) b.vy *= c.jumpCut;
+      if (!jumpNow) { b.vy *= c.jumpCut; this.jumping = false; }
     }
 
-    // ── variable height: RELEASE CUT ─────────────────────────────────
-    // Button chhoda jab upar ja rahe the -> speed 45% -> jump chhota.
-    // Height = v²/2g se seedha nikalti hai (formula sahi rehta hai).
-    if (released && b.vy < 0) {
-      b.vy *= c.jumpCut;
+    // ── variable height: TIME-BASED release cut ──────────────────────
+    // Hold ka TIME naapo, tick nahi. Isse tap hop HAR rate par same.
+    //   hold < tapWindow (60ms)   -> poora cut (chhota hop)
+    //   hold > fullHold (140ms)   -> koi cut (poori jump)
+    //   beech me                   -> proportionally
+    if (this.jumping) {
+      if (jumpNow && b.vy < 0) {
+        this.holdTime += dt;
+      } else {
+        // chhod diya — jitni der dabaya tha uske hisaab se cut
+        if (b.vy < 0) {
+          // Half-tick tolerance — 30 Hz par 1 tick = 33 ms, isliye 60 ms ka
+          // tap 66 ms ban jaata. Bina tolerance ke rate se farak aata hai.
+          var tol = 0.5 / c.tickRate;
+          var ht = Math.max(0, this.holdTime - tol);
+          var frac = Math.min(1, Math.max(0, (ht - c.tapWindow) /
+                                             Math.max(1e-6, c.fullHold - c.tapWindow)));
+          var cut = c.jumpCut + (1 - c.jumpCut) * frac;
+          b.vy *= cut;
+        }
+        this.jumping = false;
+      }
     }
+    if (b.vy >= 0) this.jumping = false;
 
     // ── horizontal: accel/decel, air control ──────────────────────────
     var want = (input.right ? 1 : 0) - (input.left ? 1 : 0);

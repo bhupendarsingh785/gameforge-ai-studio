@@ -140,9 +140,53 @@
     return { ok: got.length === expected.length, firstDiff: -1 };
   }
 
+  /**
+   * PRECISION DRIFT — float32 vs float64 kitna farak karta hai?
+   *
+   * Research (Scientropic): "Different precision: older x86 used 80-bit
+   * internal registers... consoles, phones and PCs may use different
+   * instruction sets." Matlab: alag machine par float alag ho sakta hai.
+   *
+   * Yeh tool naapta hai kitna. Agar drift bada hai to **replay doosri
+   * machine par alag chalega** — yeh saaf batana chahiye, chhupana nahi.
+   *
+   * @param {function} setup  () => {bodies, step, round?}
+   * @param {Array} inputs
+   * @param {number} dt
+   * @returns {object} {drift, firstDiff, ticks}
+   */
+  function precisionDrift(setup, inputs, dt) {
+    function run(round) {
+      var w = setup();
+      var bodies = w.bodies();
+      var trace = [];
+      for (var i = 0; i < inputs.length; i++) {
+        w.step(dt, inputs[i] || {});
+        if (round) {
+          for (var j = 0; j < bodies.length; j++) {
+            var b = bodies[j];
+            b.x = Math.fround(b.x); b.y = Math.fround(b.y);
+            b.vx = Math.fround(b.vx); b.vy = Math.fround(b.vy);
+          }
+        }
+        trace.push(hashState({ bodies: bodies }));
+      }
+      return trace;
+    }
+    var a = run(false), b = run(true);
+    for (var i = 0; i < Math.min(a.length, b.length); i++) {
+      if (a[i] !== b[i]) {
+        return { ok: false, drift: true, firstDiff: i, ticks: a.length,
+                 msg: 'float32/float64 tick ' + i + ' par alag ho gaye' };
+      }
+    }
+    return { ok: true, drift: false, firstDiff: -1, ticks: a.length,
+             msg: a.length + ' tick tak precision se farak nahi' };
+  }
+
   var api = { fnv1a: fnv1a, floatBits: floatBits, hashState: hashState,
               traceRun: traceRun, verify: verify,
-              replayMatches: replayMatches };
+              replayMatches: replayMatches, precisionDrift: precisionDrift };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFDeterminism = api;
 
