@@ -10,6 +10,20 @@ const { Clip, Animator, playerClips, clipFor } = require('../engine/anim.js');
 const { Recorder, Player: RP } = require('../engine/replay.js');
 const { forgeSpec } = require('../forge/spec.js');
 const D = require('../engine/determinism.js');
+const A = require('../engine/audio.js');
+const S = require('../engine/sprite.js');
+
+/** Fake canvas context */
+function fakeCtx() {
+  const calls = [];
+  const f = () => calls.push(1);
+  return {
+    calls, fillStyle: '', strokeStyle: '', lineWidth: 0, lineCap: '',
+    beginPath: f, ellipse: f, arc: f, fill: f, stroke: f,
+    moveTo: f, lineTo: f, fillRect: f, save: f, restore: f, closePath: f
+  };
+}
+const rngLocal = PT.rng(999);
 
 let pass = 0, fail = 0;
 function report(r) {
@@ -221,6 +235,68 @@ report(PT.check('forge level hamesha khelne layak',
     if (s.width < 20 || s.width > 200) return 'width ' + s.width;
     return true;
   }, { runs: 300 }));
+
+console.log('\n=== audio ===');
+report(PT.check('noteHz hamesha 20-20000 Hz ke beech',
+  r => {
+    const notes = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+    return { n: PT.rPick(r, notes) + PT.rInt(r, 0, 8),
+             bad: PT.rPick(r, ['', 'zzz', 'H4', 'A', '4A', null, undefined, 123]) };
+  },
+  o => {
+    const hz = A.noteHz(o.n);
+    if (!isFinite(hz) || hz <= 0) return 'bad hz: ' + hz;
+    // galat naam par 440 default
+    const hz2 = A.noteHz(o.bad);
+    if (!isFinite(hz2) || hz2 <= 0) return 'bad input par hz: ' + hz2;
+    return true;
+  }, { runs: 300 }));
+
+report(PT.check('octave hamesha 2x',
+  r => {
+    const notes = ['C','D','E','F','G','A','B'];
+    const oct = PT.rInt(r, 0, 7);
+    return { n: PT.rPick(r, notes), o: oct };
+  },
+  o => {
+    const lo = A.noteHz(o.n + o.o), hi = A.noteHz(o.n + (o.o + 1));
+    const ratio = hi / lo;
+    return Math.abs(ratio - 2) < 1e-6 || `${o.n}${o.o}: ${lo} -> ${hi} = ${ratio.toFixed(6)}`;
+  }, { runs: 200 }));
+
+console.log('\n=== sprite ===');
+report(PT.check('humanSpec kabhi crash nahi, hamesha valid',
+  r => {
+    const patch = {};
+    const keys = ['body','shirt','pants','hair'];
+    if (r() < 0.5) patch[PT.rPick(r, keys)] = PT.rPick(r, ['#fff', '#000000', 'red', '', null, 123]);
+    if (r() < 0.5) patch.h = PT.rFloat(r, -10, 100);
+    return patch;
+  },
+  patch => {
+    const spec = S.humanSpec(patch);
+    if (typeof spec.h !== 'number' || !isFinite(spec.h)) return 'h: ' + spec.h;
+    for (const k of ['body','shirt','pants','hair'])
+      if (typeof spec[k] !== 'string') return k + ': ' + typeof spec[k];
+    return true;
+  }, { runs: 200 }));
+
+report(PT.check('drawHuman kabhi crash nahi',
+  r => {
+    return {
+      h: PT.rFloat(r, -5, 50),
+      facing: PT.rPick(r, [1, -1, 0, 2, NaN]),
+      walkPhase: PT.rFloat(r, -100, 100)
+    };
+  },
+  o => {
+    const g = fakeCtx();
+    try {
+      S.drawHuman(g, S.humanSpec({ h: o.h }), PT.rInt(rngLocal, 1, 200), 0, 0,
+                  { facing: o.facing, walkPhase: o.walkPhase });
+    } catch (e) { return 'crash: ' + e.message.slice(0, 40); }
+    return g.calls.length > 0 || 'koi drawing call nahi';
+  }, { runs: 150 }));
 
 console.log('\n=== determinism ===');
 report(PT.check('same input = same hash',

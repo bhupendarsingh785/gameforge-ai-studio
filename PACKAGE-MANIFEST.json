@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
   "version": "0.9.0",
-  "file_count": 70,
+  "file_count": 71,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -70,6 +70,7 @@
     "tests/test_properties.js",
     "tests/test_regressions.js",
     "tests/test_sprite.js",
+    "tests/test_tickrate.js",
     "tools/audit.py",
     "tools/manifest.py",
     "tools/verify_upstreams.py"

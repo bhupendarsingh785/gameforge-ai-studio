@@ -21,16 +21,29 @@
     shoulderW: 0.45 / 1.70 // shoulder width / height
   };
 
-  /** Default insan */
+  var DEFAULT_SPEC = {
+    body: '#e8b48a', shirt: '#2b6cb0', pants: '#2d3748', hair: '#2d1b12'
+  };
+
+  /**
+   * Default insan — input ko SANITIZE karta hai.
+   *
+   * Property test ne pakda: `humanSpec({pants: 123})` number hi return kar
+   * deta tha, aur `h: -10` bhi chala jaata tha. Canvas ko galat type se
+   * silently bekaar drawing hoti hai — pata hi nahi chalta.
+   */
   function humanSpec(o) {
-    o = o || {};
-    return {
-      body: o.body || '#e8b48a',
-      shirt: o.shirt || '#2b6cb0',
-      pants: o.pants || '#2d3748',
-      hair: o.hair || '#2d1b12',
-      h: o.h || 1.7
-    };
+    o = (o && typeof o === 'object') ? o : {};
+    var out = {};
+    for (var k in DEFAULT_SPEC) {
+      var v = o[k];
+      // sirf non-empty string colour
+      out[k] = (typeof v === 'string' && v.trim()) ? v : DEFAULT_SPEC[k];
+    }
+    // height: finite aur sane range
+    var h = o.h;
+    out.h = (typeof h === 'number' && isFinite(h) && h >= 0.3 && h <= 4) ? h : 1.7;
+    return out;
   }
 
   /**

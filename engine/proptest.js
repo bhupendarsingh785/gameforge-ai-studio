@@ -80,46 +80,72 @@
     return { ok: true, name: name, runs: runs, seed: seed };
   }
 
-  /** Input ko chhota karo — jab tak toota rahe. */
-  function shrink(input, prop, gen, r) {
-    if (typeof input === 'number') {
-      var cur = input;
-      for (var step = 0; step < 60; step++) {
-        var cand = cur / 2;
-        if (!isFinite(cand) || cand === cur) cand = cur > 0 ? cur - 1 : cur + 1;
-        if (cand === cur) break;
-        var res;
-        try { res = prop(cand); } catch (e) { res = false; }
-        if (res !== true) cur = cand; else break;
-      }
-      return cur;
+  /** Ek path par value set karke naya input banao (deep copy). */
+  function withAt(root, path, value) {
+    if (path.length === 0) return value;
+    var out = Array.isArray(root) ? root.slice() : Object.assign({}, root);
+    var k = path[0];
+    out[k] = withAt(root[k], path.slice(1), value);
+    return out;
+  }
+
+  /**
+   * Input ko chhota karo — jab tak toota rahe. NESTED bhi.
+   *
+   * Structure NAHI todta: sirf scalar values chhoti karta hai, object/array
+   * ke andar recurse karta hai. Pehle `{}` bhi try karta tha — usse nested
+   * structure mit jaata tha aur shrink bekaam ho jaata tha.
+   */
+  function shrink(input, prop, gen, r, depth) {
+    depth = depth || 0;
+    if (depth > 8) return input;
+    var cur = input;
+
+    function fails(v) {
+      try { return prop(v) !== true; } catch (e) { return true; }
     }
-    if (Array.isArray(input)) {
-      var arr = input.slice();
-      for (var i = arr.length - 1; i >= 0 && arr.length > 1; i--) {
-        var t = arr.slice(); t.splice(i, 1);
-        var rr; try { rr = prop(t); } catch (e) { rr = false; }
-        if (rr !== true) arr = t;
-      }
-      return arr;
-    }
-    if (input && typeof input === 'object') {
-      var out = {};
-      var keys = Object.keys(input);
-      for (var k = 0; k < keys.length; k++) {
-        out[keys[k]] = input[keys[k]];
-      }
-      // numeric fields ko 0 ki taraf kheenchо
-      for (var kk in out) {
-        if (typeof out[kk] === 'number' && isFinite(out[kk]) && out[kk] !== 0) {
-          var trial = Object.assign({}, out); trial[kk] = 0;
-          var r2; try { r2 = prop(trial); } catch (e) { r2 = false; }
-          if (r2 !== true) out = trial;
+
+    function walk(path) {
+      var node = cur;
+      for (var i = 0; i < path.length; i++) node = node[path[i]];
+
+      if (typeof node === 'number' && isFinite(node) && node !== 0) {
+        // aadha karo, phir 0 ki taraf
+        var steps = 0;
+        while (steps++ < 40) {
+          var nv = cur;
+          for (var i2 = 0; i2 < path.length; i2++) nv = nv[path[i2]];
+          var cand = nv / 2;
+          if (!isFinite(cand) || cand === nv) cand = nv > 0 ? nv - 1 : nv + 1;
+          if (cand === nv) break;
+          var t = withAt(cur, path, cand);
+          if (fails(t)) cur = t; else break;
         }
+        return;
       }
-      return out;
+      if (typeof node === 'string' && node.length > 0) {
+        var t2 = withAt(cur, path, '');
+        if (fails(t2)) cur = t2;
+        return;
+      }
+      if (Array.isArray(node)) {
+        // peeche se element hatao
+        for (var ai = node.length - 1; ai >= 0 && node.length > 1; ai--) {
+          var t3 = withAt(cur, path, node.slice(0, ai).concat(node.slice(ai + 1)));
+          if (fails(t3)) cur = t3;
+        }
+        // andar recurse
+        for (var aj = 0; aj < node.length; aj++) walk(path.concat([aj]));
+        return;
+      }
+      if (node && typeof node === 'object') {
+        var keys = Object.keys(node);
+        for (var ki = 0; ki < keys.length; ki++) walk(path.concat([keys[ki]]));
+      }
     }
-    return input;
+
+    walk([]);
+    return cur;
   }
 
   /** Sab property chalao, ek summary do. */

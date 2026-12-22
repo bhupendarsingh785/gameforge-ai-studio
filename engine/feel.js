@@ -193,15 +193,18 @@
     // ── gravity: asymmetric + apex hang ───────────────────────────────
     var g = b.vy > 0 ? c.fallGravity : c.riseGravity;
     if (jumpNow && Math.abs(b.vy) < c.apexThreshold) g *= c.apexHang;
-    // half-step: designed height exactly milti hai
-    b.vy += 0.5 * g * dt;
+
+    // ── HALF-STEP integration ────────────────────────────────────────
+    // "gravity jodo, phir move karo" v0*dt/2 se kam peak deta hai —
+    // 30 Hz par 10% kam. Half-step se height HAR tick rate par same:
+    //   vy += 0.5*g*dt  ->  move  ->  vy += 0.5*g*dt
+    var wasGround = b.onGround;
     var prevVy = b.vy;
     b.vy += 0.5 * g * dt;
     if (b.vy > c.maxFall) b.vy = c.maxFall;
-
-    // ── move + collide ────────────────────────────────────────────────
-    var wasGround = b.onGround;
-    b.step(dt, solids);
+    b.move(dt, solids);              // gravity NAHI — sirf move + collide
+    b.vy += 0.5 * g * dt;
+    if (b.vy > c.maxFall) b.vy = c.maxFall;
     // sar takraya — upward speed zero (already handled by Body.step)
 
     // ── level bounds — duniya se bahar na jaaye ──────────────────────

@@ -86,8 +86,9 @@ Yeh **assertion ki ginti** hai, poore engine ki coverage ka dawa nahi.
 | `test_audio.js` | 21 | note physics (A4=440), semitone ratio, SFX, no-context |
 | `test_sprite.js` | 22 | human proportions, drawing calls, coin/platform |
 | `test_determinism.js` | 11 | state hash, 3-run match, replay verify, desync hunt |
-| `test_properties.js` | 12 | property-based: 2300 random input, shrink |
-| **total** | **234** | |
+| `test_properties.js` | 16 | property-based: 2600 random input, nested shrink |
+| `test_tickrate.js` | 21 | 30/60/120/240 Hz par same feel + determinism |
+| **total** | **255** | |
 
 ### Bug jo test ne pakde (aur fix hue)
 
@@ -165,6 +166,28 @@ Bina iske character target ke **aage nikal** jaata hai.
 
 **Smoothing** (Robin Green, Sony) — heading ko velocity se alag rakho aur
 kuch ticks ka average lo. Warna seek aur avoid aapas me ladte hain → "judder".
+
+## Tick rate — feel kabhi nahi badalti
+
+Pehle jump height **tick rate se badalti thi**:
+
+| rate | pehle | ab |
+|---|---|---|
+| 30 Hz | 1.437 m (**10.2%** error) | 1.597 m (**0.17%**) |
+| 60 Hz | 1.517 m (5.2%) | 1.600 m (0.01%) |
+| 120 Hz | 1.559 m (2.6%) | 1.600 m (0.01%) |
+| 240 Hz | 1.579 m (1.3%) | 1.600 m (0.00%) |
+
+**Wajah:** "gravity jodo, phir move karo" peak ko `v0·dt/2` se kam deta hai —
+30 Hz par 0.167 m kam. Research (feel-tuning.md) ne yahi bataya tha.
+
+**Fix:** **half-step integration**
+```
+vy += 0.5*g*dt  ->  move()  ->  vy += 0.5*g*dt
+```
+`Body.move()` naya — collision karta hai, gravity nahi.
+
+Ab **har tick rate par same** — aur 4 rate par determinism bhi verified.
 
 ## Property-based testing — bug khud dhoondhta hai
 

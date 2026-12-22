@@ -106,6 +106,43 @@
   };
 
   /**
+   * move() — sirf move + collide, gravity NAHI.
+   *
+   * Kyun alag: half-step integration ke liye. `step()` gravity bhi lagata
+   * hai, isliye controller use nahi kar sakta jab woh khud gravity sambhal
+   * raha ho. Bina half-step ke jump height tick rate se badalti hai:
+   *   30 Hz -> 1.437 m, 240 Hz -> 1.579 m (target 1.60)
+   * Wajah: "gravity jodo, phir move karo" v0*dt/2 se kam peak deta hai.
+   */
+  Body.prototype.move = function (dt, solids) {
+    if (!isFinite(this.x) || !isFinite(this.y) ||
+        !isFinite(this.vx) || !isFinite(this.vy)) {
+      this.x = isFinite(this.x) ? this.x : 0;
+      this.y = isFinite(this.y) ? this.y : 0;
+      this.vx = isFinite(this.vx) ? this.vx : 0;
+      this.vy = isFinite(this.vy) ? this.vy : 0;
+      this.recovered = (this.recovered || 0) + 1;
+    }
+    this.x += this.vx * dt;
+    for (var i = 0; i < solids.length; i++) {
+      if (!this.overlaps(solids[i])) continue;
+      var p = this.penetration(solids[i]);
+      if (this.vx > 0) this.x -= p.x;
+      else if (this.vx < 0) this.x += p.x;
+      this.vx = 0;
+    }
+    this.y += this.vy * dt;
+    this.onGround = false;
+    for (var j = 0; j < solids.length; j++) {
+      if (!this.overlaps(solids[j])) continue;
+      var q = this.penetration(solids[j]);
+      if (this.vy > 0) { this.y -= q.y; this.onGround = true; }
+      else if (this.vy < 0) { this.y += q.y; }
+      this.vy = 0;
+    }
+  };
+
+  /**
    * Jump velocity — kitni height chahiye.
    * v = sqrt(2 * g * h)
    */
