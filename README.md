@@ -83,7 +83,9 @@ Yeh **assertion ki ginti** hai, poore engine ki coverage ka dawa nahi.
 | `test_platform_nav.js` | 25 | jump range, khaai, deewar, path quality |
 | `test_feel.js` | 21 | coyote, buffer, variable height, hang, air control |
 | `test_loop.js` | 7 | bounded catch-up, overload accounting, RAF lifecycle |
-| **total** | **168** | |
+| `test_audio.js` | 21 | note physics (A4=440), semitone ratio, SFX, no-context |
+| `test_sprite.js` | 22 | human proportions, drawing calls, coin/platform |
+| **total** | **211** | |
 
 ### Bug jo test ne pakde (aur fix hue)
 

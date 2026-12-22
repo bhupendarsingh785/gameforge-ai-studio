@@ -3,7 +3,7 @@
   "version": "0.9.0",
   "description": "AI-assisted game creation: 2D browser engine + typed project schema, safe agent tools, Godot generation, build planning",
   "scripts": {
-    "test": "node tests/test_game.js && node tests/test_forge.js && node tests/test_advanced.js && node tests/test_anim_steer.js && node tests/test_regressions.js && node tests/test_input.js && node tests/test_platform_nav.js && node tests/test_feel.js && node tests/test_loop.js",
+    "test": "node tests/test_game.js && node tests/test_forge.js && node tests/test_advanced.js && node tests/test_anim_steer.js && node tests/test_regressions.js && node tests/test_input.js && node tests/test_platform_nav.js && node tests/test_feel.js && node tests/test_loop.js && node tests/test_audio.js && node tests/test_sprite.js",
     "serve": "python3 -m http.server 8000",
     "verify": "python3 tools/manifest.py --check",
     "test:python": "python3 -m unittest tests.test_project_pipeline tests.test_extended_pipeline -v",
