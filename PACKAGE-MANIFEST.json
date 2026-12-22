@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
   "version": "0.9.0",
-  "file_count": 68,
+  "file_count": 70,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -34,6 +34,7 @@
     "engine/ecs/ecs.js",
     "engine/feel.js",
     "engine/physics.js",
+    "engine/proptest.js",
     "engine/replay.js",
     "engine/spatial.js",
     "engine/sprite.js",
@@ -66,6 +67,7 @@
     "tests/test_loop.js",
     "tests/test_platform_nav.js",
     "tests/test_project_pipeline.py",
+    "tests/test_properties.js",
     "tests/test_regressions.js",
     "tests/test_sprite.js",
     "tools/audit.py",

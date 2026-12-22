@@ -45,6 +45,20 @@
     this.tickRate = o.tickRate || 120;
     var h = o.jumpHeight !== undefined ? o.jumpHeight : 1.6;   // meter
     var t = o.timeToApex !== undefined ? o.timeToApex : 0.32;  // second
+    // BUG tha: t=0 par g = 2h/t² -> Infinity, v0 = 2h/t -> Infinity,
+    // phir physics me NaN. Fuzz test ne pakda. Ab guard.
+    // HADD — property test ne 1e15 jaisa nonsense input bheja to gravity
+    // ~0 ho gayi aur jump hi nahi hui. Sirf finite check kaafi nahi;
+    // sane range me clamp karo.
+    if (!isFinite(h) || h <= 0) h = 1.6;
+    if (h < 0.2) h = 0.2;              // 0.2 m se neeche bekaar
+    if (h > 12) h = 12;                // 12 m se upar absurd
+    if (!isFinite(t) || t <= 0) t = 0.32;
+    if (t < 0.08) t = 0.08;            // 0.08 s se tez = teleport
+    if (t > 1.2) t = 1.2;              // 1.2 s se dheema = floaty
+    this.clamped = (h !== o.jumpHeight || t !== o.timeToApex);
+    this.jumpHeight = h;
+    this.timeToApex = t;
 
     // Kinematics: g = 2h/t², v0 = 2h/t
     this.riseGravity = 2 * h / (t * t);

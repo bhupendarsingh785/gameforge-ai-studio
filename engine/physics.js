@@ -65,6 +65,17 @@
    * @param {Box[]} solids  jamin/deewar
    */
   Body.prototype.step = function (dt, solids) {
+    // NON-FINITE GUARD — agar kisi bug se x/y/v NaN ya Infinity ho jaye to
+    // physics use hamesha ke liye propagate kar deta hai (fuzz test me
+    // Infinity y kabhi theek nahi hua). Reset kar do, chup-chaap na chalo.
+    if (!isFinite(this.x) || !isFinite(this.y) ||
+        !isFinite(this.vx) || !isFinite(this.vy)) {
+      this.x = isFinite(this.x) ? this.x : 0;
+      this.y = isFinite(this.y) ? this.y : 0;
+      this.vx = isFinite(this.vx) ? this.vx : 0;
+      this.vy = isFinite(this.vy) ? this.vy : 0;
+      this.recovered = (this.recovered || 0) + 1;
+    }
     // gravity
     if (this.gravity) this.vy += G * this.gravity * dt;
 

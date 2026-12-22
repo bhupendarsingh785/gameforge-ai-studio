@@ -20,8 +20,23 @@
 
   SpatialHash.prototype._cells = function (b) {
     var c = this.cell;
+    // NON-FINITE GUARD — Infinity par `x <= Infinity` hamesha sach rehta hai
+    // (Infinity + 1 === Infinity), isliye loop KABHI khatam nahi hota ->
+    // OOM crash. Property test ne pakda.
+    if (!isFinite(b.x) || !isFinite(b.y) ||
+        !isFinite(b.w) || !isFinite(b.h)) {
+      return [];                       // aisi cheez grid me nahi rakhte
+    }
     var x0 = Math.floor(b.x / c), x1 = Math.floor((b.x + b.w) / c);
     var y0 = Math.floor(b.y / c), y1 = Math.floor((b.y + b.h) / c);
+    // hadd — ek cheez bahut badi ho to poora grid na bhar de
+    var MAX_CELLS = 4096;
+    if ((x1 - x0 + 1) * (y1 - y0 + 1) > MAX_CELLS) {
+      // bahut badi — sirf centre cell
+      var cx = Math.floor((b.x + b.w / 2) / c);
+      var cy = Math.floor((b.y + b.h / 2) / c);
+      return [cx + ',' + cy];
+    }
     var out = [];
     for (var y = y0; y <= y1; y++)
       for (var x = x0; x <= x1; x++)

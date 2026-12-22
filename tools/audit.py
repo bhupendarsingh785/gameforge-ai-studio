@@ -73,16 +73,16 @@ const win={addEventListener(){},console}; win.window=win;
 const ctx=vm.createContext(win);
 const files=['engine/physics.js','engine/core.js','engine/audio.js','engine/sprite.js',
 'engine/ai/brain.js','engine/ai/pathfind.js','engine/ai/steer.js',
-'engine/ai/platform_nav.js','engine/replay.js','engine/anim.js','engine/feel.js','engine/determinism.js'];
+'engine/ai/platform_nav.js','engine/replay.js','engine/anim.js','engine/feel.js','engine/determinism.js','engine/proptest.js'];
 let bad=[];
 for(const f of files){ try{ vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f}); }catch(e){ bad.push(f); } }
 const g=Object.keys(win).filter(k=>k.startsWith('GF'));
 console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
 """], 60)
     if rc == 0 and "OK:" in o:
-        out.append(("12 module browser me", PASS, o.strip().split("OK:")[-1] + " globals"))
+        out.append(("13 module browser me", PASS, o.strip().split("OK:")[-1] + " globals"))
     else:
-        out.append(("12 module browser me", FAIL, o.strip()[:50]))
+        out.append(("13 module browser me", FAIL, o.strip()[:50]))
 
     # demo ke saare script paths hain?
     demo = ROOT / "games" / "demo" / "index.html"

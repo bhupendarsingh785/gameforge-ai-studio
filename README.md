@@ -86,7 +86,8 @@ Yeh **assertion ki ginti** hai, poore engine ki coverage ka dawa nahi.
 | `test_audio.js` | 21 | note physics (A4=440), semitone ratio, SFX, no-context |
 | `test_sprite.js` | 22 | human proportions, drawing calls, coin/platform |
 | `test_determinism.js` | 11 | state hash, 3-run match, replay verify, desync hunt |
-| **total** | **222** | |
+| `test_properties.js` | 12 | property-based: 2300 random input, shrink |
+| **total** | **234** | |
 
 ### Bug jo test ne pakde (aur fix hue)
 
@@ -164,6 +165,26 @@ Bina iske character target ke **aage nikal** jaata hai.
 
 **Smoothing** (Robin Green, Sony) — heading ko velocity se alag rakho aur
 kuch ticks ka average lo. Warna seek aur avoid aapas me ladte hain → "judder".
+
+## Property-based testing — bug khud dhoondhta hai
+
+Example test kehta hai "yeh input -> yeh output". **Property test** kehta hai
+"HAR input par yeh hamesha sach ho" — aur hazaron random input khud banata hai.
+
+Jab fail ho to input ko **chhota** karta hai (shrink), taaki asli wajah mile.
+`x=1e15 par toota` bekaar hai; `x=121 par toota` se bug turant samajh aata hai.
+
+**4 asli bug mile — jo example test nahi pakad sakte the:**
+
+| bug | kya hua | kaise pakda |
+|---|---|---|
+| **spatial infinite loop** | `Infinity` coordinate par `x <= Infinity` hamesha sach → loop kabhi khatam nahi → **OOM crash** | property ne Infinity bheja |
+| **physics Infinity propagate** | `y=Infinity` hamesha Infinity rehta, theek nahi hota | extreme value |
+| **feel divide-by-zero** | `timeToApex: 0` → `g = 2h/0²` → NaN | edge value |
+| **feel absurd clamp** | `timeToApex: 1e15` → gravity ~0 → jump hi nahi hui | shrink ne `1e15` dikhaya |
+
+Sabse khatarnak **pehla**: `spatial.js` ka infinite loop. Ek `Infinity`
+coordinate se poora browser tab crash ho jaata.
 
 ## Determinism — replay sach me kaam karta hai?
 
