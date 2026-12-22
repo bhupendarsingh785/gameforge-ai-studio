@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>GameForge — Demo</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#1a202c;
+    font-family:system-ui,-apple-system,sans-serif;touch-action:none}
+  canvas{display:block;width:100%;height:100%}
+  #hud{position:fixed;top:12px;left:12px;color:#fff;font-size:15px;
+    font-weight:600;text-shadow:0 2px 6px #000;pointer-events:none;line-height:1.5}
+  #msg{position:fixed;inset:0;display:none;align-items:center;justify-content:center;
+    flex-direction:column;color:#fff;text-align:center;background:rgba(10,14,20,.82)}
+  #msg.on{display:flex}
+  #msg h1{font-size:34px;margin:0 0 8px}
+  #msg p{margin:0 0 20px;opacity:.8}
+  #msg button{padding:12px 28px;font-size:17px;font-weight:600;border:0;
+    border-radius:10px;background:#4299e1;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"></div>
+<div id="msg"><h1 id="mt"></h1><p id="mp"></p><button id="mb">Phir khelo</button></div>
+
+<script src="../../engine/physics.js"></script>
+<script src="../../engine/core.js"></script>
+<script src="../../engine/audio.js"></script>
+<script src="../../engine/sprite.js"></script>
+<script>
+(function () {
+  'use strict';
+  var P = GFPhysics, C = GFCore, A = GFAudio, S = GFSprite;
+
+  var cv = document.getElementById('c');
+  var g = cv.getContext('2d');
+  var hud = document.getElementById('hud');
+  var msg = document.getElementById('msg');
+  var mt = document.getElementById('mt'), mp = document.getElementById('mp');
+  var mb = document.getElementById('mb');
+
+  var PPM = 64;                     // pixels per meter
+  var VW = 16, VH = 9;              // viewport meters
+  var cam = new C.Camera(VW, VH);
+  var input = new C.Input();
+
+  // ── level — text se, hardcoded nahi ────────────────────────────
+  // '#' = platform, 'o' = coin, 'E' = dushman, 'G' = goal
+  var MAP = [
+    '................................',
+    '................................',
+    '..........o.o.o.................',
+    '.........########...............',
+    '....................o..o........',
+    '...................######.......',
+    '........o.......................',
+    '......#####....................E',
+    '.............................G..',
+    '..P......................o..o...',
+    '################....############',
+    '################################'
+  ];
+
+  var solids = [], coins = [], enemies = [], goal = null;
+  var player, score, won, dead, tick;
+
+  function buildLevel() {
+    solids = []; coins = []; enemies = []; goal = null;
+    score = 0; won = false; dead = false; tick = 0;
+    for (var r = 0; r < MAP.length; r++) {
+      for (var c = 0; c < MAP[r].length; c++) {
+        var ch = MAP[r][c];
+        var x = c, y = r;
+        if (ch === '#') solids.push(new P.Box(x, y, 1, 1));
+        else if (ch === 'o') coins.push({ x: x, y: y, taken: false, ph: Math.random() * 6 });
+        else if (ch === 'E') enemies.push(new P.Body({ x: x, y: y - 0.5, w: 0.7, h: 0.7, vx: 1.4 }));
+        else if (ch === 'G') goal = { x: x, y: y - 1, w: 1, h: 2 };
+        else if (ch === 'P') {
+          player = new P.Body({ x: x, y: y - 1.7, w: 0.55, h: 1.7 });
+          player.spec = S.humanSpec({ shirt: '#4299e1', hair: '#1a202c' });
+        }
+      }
+    }
+  }
+
+  var JUMP_V = P.jumpVelocity(1.6);   // 1.6 m unchai
+  var SPEED = 4.2;                    // m/s — tez insan
+  var wasOnGround = false;
+  var walkPhase = 0;
+
+  function update(dt) {
+    if (won || dead) return;
+    tick += dt;
+
+    // input -> velocity
+    if (input.left)  { player.vx = -SPEED; player.facing = -1; }
+    else if (input.right) { player.vx = SPEED; player.facing = 1; }
+    else player.vx = 0;
+
+    if (input.jumpPressed && player.onGround) {
+      player.vy = -JUMP_V;
+      A.SFX.jump();
+    }
+
+    player.step(dt, solids);
+
+    // walk animation
+    if (player.vx !== 0 && player.onGround) walkPhase += dt * 9;
+    else walkPhase = 0;
+
+    // land sound
+    if (player.onGround && !wasOnGround) A.SFX.land();
+    wasOnGround = player.onGround;
+
+    // dushman — deewar se takra kar palat jayein
+    for (var i = 0; i < enemies.length; i++) {
+      var e = enemies[i];
+      e.step(dt, solids);
+      if (e.vx === 0) e.vx = (e.facing = -e.facing || 1) * 1.4;
+      e.facing = e.vx > 0 ? 1 : -1;
+      if (player.overlaps(e)) { dead = true; A.SFX.lose(); show('Haar gaye', 'Dushman se bachke chalo'); }
+    }
+
+    // coin
+    for (var j = 0; j < coins.length; j++) {
+      var co = coins[j];
+      if (co.taken) continue;
+      var cb = new P.Box(co.x + 0.35, co.y + 0.35, 0.3, 0.3);
+      if (player.overlaps(cb)) { co.taken = true; score += 10; A.SFX.coin(); }
+    }
+
+    // goal
+    if (goal) {
+      var gb = new P.Box(goal.x, goal.y, goal.w, goal.h);
+      if (player.overlaps(gb)) {
+        won = true; A.SFX.win();
+        show('Jeet gaye!', score + ' points — sab coin mil gaye?');
+      }
+    }
+
+    // gir gaya
+    if (player.y > 20) { dead = true; A.SFX.lose(); show('Gir gaye', 'Neeche khaai hai'); }
+
+    cam.follow(player, dt);
+    input.endFrame();
+
+    hud.textContent = 'Score ' + score + '  ·  Coin ' +
+      coins.filter(function (c) { return c.taken; }).length + '/' + coins.length +
+      '  ·  ' + (loop.fps || 0) + ' fps';
+  }
+
+  function draw() {
+    var w = cv.width, h = cv.height;
+    // aasman — gradient
+    var sky = g.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, '#2c5282');
+    sky.addColorStop(1, '#90cdf4');
+    g.fillStyle = sky;
+    g.fillRect(0, 0, w, h);
+
+    g.save();
+    g.translate(-cam.x * PPM, -cam.y * PPM);
+
+    // platform
+    for (var i = 0; i < solids.length; i++) S.drawPlatform(g, PPM, solids[i]);
+
+    // coin
+    for (var j = 0; j < coins.length; j++) {
+      if (coins[j].taken) continue;
+      S.drawCoin(g, PPM, coins[j].x * PPM, coins[j].y * PPM, tick * 4 + coins[j].ph);
+    }
+
+    // goal — jhanda
+    if (goal) {
+      g.fillStyle = '#48bb78';
+      g.fillRect(goal.x * PPM + PPM * 0.42, goal.y * PPM, PPM * 0.12, goal.h * PPM);
+      g.beginPath();
+      g.moveTo(goal.x * PPM + PPM * 0.54, goal.y * PPM);
+      g.lineTo(goal.x * PPM + PPM * 1.0, goal.y * PPM + PPM * 0.3);
+      g.lineTo(goal.x * PPM + PPM * 0.54, goal.y * PPM + PPM * 0.6);
+      g.closePath(); g.fill();
+    }
+
+    // dushman — laal
+    for (var k = 0; k < enemies.length; k++) {
+      var e = enemies[k];
+      g.fillStyle = '#e53e3e';
+      g.beginPath();
+      g.ellipse((e.x + e.w / 2) * PPM, (e.y + e.h / 2) * PPM,
+                e.w / 2 * PPM, e.h / 2 * PPM, 0, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = '#fff';
+      g.beginPath();
+      g.arc((e.x + e.w / 2 + e.facing * 0.12) * PPM, (e.y + e.h * 0.4) * PPM,
+            e.w * 0.11 * PPM, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    // player
+    if (player) {
+      S.drawHuman(g, player.spec, PPM, player.x * PPM, player.y * PPM,
+        { facing: player.facing, walkPhase: walkPhase, onGround: player.onGround });
+    }
+
+    g.restore();
+  }
+
+  function show(title, text) {
+    mt.textContent = title;
+    mp.textContent = text + '  ·  Score ' + score;
+    msg.classList.add('on');
+  }
+
+  mb.addEventListener('click', function () {
+    msg.classList.remove('on');
+    buildLevel();
+  });
+
+  function resize() {
+    cv.width = window.innerWidth;
+    cv.height = window.innerHeight;
+    PPM = Math.max(40, Math.min(cv.width / VW, cv.height / VH));
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  buildLevel();
+  var loop = new C.Loop(update, draw);
+  loop.start();
+
+  // test ke liye expose
+  window.__gf = { get player() { return player; }, get score() { return score; },
+                  get coins() { return coins; }, get won() { return won; },
+                  get loop() { return loop; } };
+})();
+</script>
+</body>
+</html>

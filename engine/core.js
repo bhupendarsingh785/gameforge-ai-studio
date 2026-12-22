@@ -1,0 +1,136 @@
+/**
+ * core.js — game loop, input, camera.
+ *
+ * Fixed timestep: physics hamesha 1/120 s ke step me chalta hai, chahe
+ * screen 30fps ho ya 144fps. Isse jump height har phone par same rehti hai.
+ * (Variable timestep se dheere phone par jump neechi ho jaati hai.)
+ */
+(function (root) {
+  'use strict';
+
+  var STEP = 1 / 120;          // physics step, seconds
+  var MAX_FRAME = 0.25;        // ek frame me max itna time (tab switch se bachao)
+
+  /** Input — keyboard + touch, dono ek jagah */
+  function Input() {
+    this.left = false;
+    this.right = false;
+    this.jump = false;
+    this.jumpPressed = false;   // ek frame ka edge
+    this._keys = {};
+    this._bind();
+  }
+
+  Input.prototype._bind = function () {
+    var self = this;
+    if (typeof window === 'undefined') return;
+
+    window.addEventListener('keydown', function (e) {
+      var k = e.key.toLowerCase();
+      if (self._keys[k]) return;      // repeat ignore
+      self._keys[k] = true;
+      if (k === 'arrowleft' || k === 'a') self.left = true;
+      if (k === 'arrowright' || k === 'd') self.right = true;
+      if (k === ' ' || k === 'arrowup' || k === 'w') {
+        self.jump = true; self.jumpPressed = true;
+        e.preventDefault();
+      }
+    });
+
+    window.addEventListener('keyup', function (e) {
+      var k = e.key.toLowerCase();
+      self._keys[k] = false;
+      if (k === 'arrowleft' || k === 'a') self.left = false;
+      if (k === 'arrowright' || k === 'd') self.right = false;
+      if (k === ' ' || k === 'arrowup' || k === 'w') self.jump = false;
+    });
+
+    // touch — phone par
+    function touch(e, on) {
+      e.preventDefault();
+      var t = e.touches && e.touches[0];
+      if (!t) return;
+      var w = window.innerWidth;
+      if (t.clientX < w / 3) { self.left = on; if (!on) self.right = false; }
+      else if (t.clientX > w * 2 / 3) { self.right = on; if (!on) self.left = false; }
+      else { self.jump = on; if (on) self.jumpPressed = true; }
+    }
+    window.addEventListener('touchstart', function (e) { touch(e, true); }, { passive: false });
+    window.addEventListener('touchend', function (e) { touch(e, false); }, { passive: false });
+  };
+
+  /** Frame ke baad edge clear karo */
+  Input.prototype.endFrame = function () { this.jumpPressed = false; };
+
+  /** Camera — player ko follow karta hai, thoda aage dekhta hai */
+  function Camera(vw, vh) {
+    this.x = 0; this.y = 0;
+    this.vw = vw; this.vh = vh;     // viewport, meters
+    this.lead = 0.25;               // player se kitna aage
+  }
+
+  Camera.prototype.follow = function (body, dt) {
+    var tx = body.x + body.w / 2 + body.facing * this.lead - this.vw / 2;
+    var ty = body.y + body.h / 2 - this.vh * 0.55;
+    // smooth — jerk nahi
+    var k = 1 - Math.pow(0.001, dt);
+    this.x += (tx - this.x) * k;
+    this.y += (ty - this.y) * k;
+  };
+
+  /**
+   * Loop — fixed timestep + interpolated render.
+   * @param {function} update  (dt) physics
+   * @param {function} draw    (alpha) render
+   */
+  function Loop(update, draw) {
+    this.update = update;
+    this.draw = draw;
+    this.acc = 0;
+    this.last = 0;
+    this.running = false;
+    this.fps = 0;
+    this._frames = 0;
+    this._fpsT = 0;
+  }
+
+  Loop.prototype.start = function () {
+    this.running = true;
+    this.last = now();
+    var self = this;
+    function frame() {
+      if (!self.running) return;
+      var t = now();
+      var dt = Math.min((t - self.last) / 1000, MAX_FRAME);
+      self.last = t;
+      self.acc += dt;
+      var steps = 0;
+      while (self.acc >= STEP && steps < 8) {
+        self.update(STEP);
+        self.acc -= STEP;
+        steps++;
+      }
+      self.draw(self.acc / STEP);
+      self._frames++;
+      self._fpsT += dt;
+      if (self._fpsT >= 0.5) {
+        self.fps = Math.round(self._frames / self._fpsT);
+        self._frames = 0; self._fpsT = 0;
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  };
+
+  Loop.prototype.stop = function () { this.running = false; };
+
+  function now() {
+    return (typeof performance !== 'undefined' && performance.now)
+      ? performance.now() : Date.now();
+  }
+
+  var api = { STEP: STEP, Input: Input, Camera: Camera, Loop: Loop };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.GFCore = api;
+
+})(typeof window !== 'undefined' ? window : this);
