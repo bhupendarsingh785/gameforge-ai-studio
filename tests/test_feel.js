@@ -179,6 +179,24 @@ console.log('\n=== air control ===');
      a.b.vx.toFixed(2) + ' < ' + groundFast.toFixed(2));
 }
 
+console.log('\n=== level bounds ===');
+{
+  // bina bounds — CHHOTI zameen par player kinare se gir jaata hai
+  const SMALL = [new P.Box(0, 1.7, 8, 1)];      // sirf x=0..8
+  const noB = mk({ apexHang: 1 });
+  for (let i = 0; i < 300; i++) noB.ctl.step({ jump: false }, SMALL, DT);
+  for (let i = 0; i < 3000; i++) noB.ctl.step({ left: true, jump: false }, SMALL, DT);
+  ok('bina bounds kinare se gir sakta', noB.b.y > 3, 'y=' + noB.b.y.toFixed(1));
+
+  // bounds ke saath — andar rehta hai
+  const c = mk({ apexHang: 1 }); settle(c);
+  c.ctl.bounds = { minX: 0, maxX: 20, maxY: 8 };
+  for (let i = 0; i < 3000; i++) c.ctl.step({ left: true, jump: false }, GROUND, DT);
+  ok('bounds ke saath andar', c.b.x >= 0 && c.b.y <= 8,
+     'x=' + c.b.x.toFixed(2) + ' y=' + c.b.y.toFixed(2));
+  ok('left edge par ruka', c.b.x === 0, c.b.x);
+}
+
 console.log('\n' + '='.repeat(44));
 console.log(`${pass}/${pass + fail} pass`);
 process.exit(fail ? 1 : 0);

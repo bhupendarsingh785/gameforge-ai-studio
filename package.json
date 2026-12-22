@@ -7,9 +7,10 @@
     "serve": "python3 -m http.server 8000",
     "verify": "python3 tools/manifest.py --check",
     "test:python": "python3 -m unittest tests.test_project_pipeline tests.test_extended_pipeline -v",
-    "test:all": "npm test && npm run test:python",
+    "test:all": "npm test && npm run test:python && npm run audit",
     "validate:2d": "python3 -m gameforge.cli validate examples/spec-2d.json",
-    "generate:2d": "python3 -m gameforge.cli generate examples/spec-2d.json --out /tmp/gameforge-2d-demo"
+    "generate:2d": "python3 -m gameforge.cli generate examples/spec-2d.json --out /tmp/gameforge-2d-demo",
+    "audit": "python3 tools/audit.py"
   },
   "license": "MIT",
   "private": true

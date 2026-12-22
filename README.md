@@ -162,6 +162,27 @@ Bina iske character target ke **aage nikal** jaata hai.
 **Smoothing** (Robin Green, Sony) — heading ko velocity se alag rakho aur
 kuch ticks ka average lo. Warna seek aur avoid aapas me ladte hain → "judder".
 
+## Audit — 4 status, 2 nahi
+
+```bash
+python3 tools/audit.py
+```
+
+```
+✅ 9 JS test file        PASS
+✅ python pipeline       PASS  (23 test)
+✅ 11 module browser me  PASS  (11 globals)
+✅ demo ke script paths  PASS  (11 script)
+✅ manifest + SHA256     PASS
+⬜ Godot install         NOT TESTED  (install nahi)
+⬜ Unity install         NOT TESTED
+⬜ Unreal install        NOT TESTED
+```
+
+**Kyun "NOT TESTED" alag hai:** jo maine kabhi chalaya hi nahi, woh "fail"
+nahi hai. Dono ko ek ginna **dono taraf jhooth** — "not tested" ko "pass"
+ginna jhootha bharosa deta hai, "fail" ginna jhootha alarm.
+
 ## SafeAgent — kya AI khud nahi kar sakta
 
 Model **shell command nahi de sakta**. Sirf 3 named actions:

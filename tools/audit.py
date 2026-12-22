@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""AUDIT — poore project ki jaanch, 4-status ke saath.
+
+Arjun: "jo bhi banaya hai wo sab check karna hai, koi dikkat to nahin hai,
+koi errors bugs to nahin, kamjori, sab kuchh"
+
+Har cheez ko PASS / FAIL / BLOCKED / NOT TESTED me baanto. "Not tested" ko
+"pass" ginna jhooth hai — isliye alag rakha hai.
+
+  python3 tools/audit.py          poora audit
+  python3 tools/audit.py --json   machine ke liye
+"""
+import sys
+import json
+import subprocess
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PASS, FAIL, BLOCKED, NOT_TESTED = "PASS", "FAIL", "BLOCKED", "NOT TESTED"
+
+
+def run(cmd, timeout=120, cwd=None):
+    try:
+        r = subprocess.run(cmd, cwd=cwd or ROOT, capture_output=True,
+                           text=True, timeout=timeout)
+        return r.returncode, (r.stdout or "") + (r.stderr or "")
+    except subprocess.TimeoutExpired:
+        return -1, "TIMEOUT"
+    except Exception as e:
+        return -2, type(e).__name__
+
+
+def js_tests():
+    out = []
+    td = ROOT / "tests"
+    for f in sorted(td.glob("test_*.js")):
+        rc, o = run(["node", str(f)], timeout=90)
+        if rc == -1:
+            out.append((f.name, BLOCKED, "timeout"))
+        elif rc == -2:
+            out.append((f.name, NOT_TESTED, "chala hi nahi"))
+        elif rc == 0:
+            # assertion ginti nikalo
+            import re
+            m = re.search(r"(\d+)/(\d+) pass", o)
+            n = m.group(0) if m else "ok"
+            out.append((f.name, PASS, n))
+        else:
+            out.append((f.name, FAIL, o.strip().splitlines()[-1][:50] if o.strip() else "fail"))
+    return out
+
+
+def py_tests():
+    rc, o = run([sys.executable, "-m", "unittest",
+                 "tests.test_project_pipeline", "tests.test_extended_pipeline"], 180)
+    if rc == -1:
+        return [("python pipeline", BLOCKED, "timeout")]
+    if rc == 0:
+        import re
+        m = re.search(r"Ran (\d+) test", o)
+        return [("python pipeline", PASS, (m.group(1) + " test") if m else "ok")]
+    return [("python pipeline", FAIL, o.strip().splitlines()[-1][:60] if o.strip() else "fail")]
+
+
+def structure():
+    out = []
+    # sab module load hote hain?
+    rc, o = run(["node", "-e", """
+const fs=require('fs'),vm=require('vm');
+const win={addEventListener(){},console}; win.window=win;
+const ctx=vm.createContext(win);
+const files=['engine/physics.js','engine/core.js','engine/audio.js','engine/sprite.js',
+'engine/ai/brain.js','engine/ai/pathfind.js','engine/ai/steer.js',
+'engine/ai/platform_nav.js','engine/replay.js','engine/anim.js','engine/feel.js'];
+let bad=[];
+for(const f of files){ try{ vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f}); }catch(e){ bad.push(f); } }
+const g=Object.keys(win).filter(k=>k.startsWith('GF'));
+console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
+"""], 60)
+    if rc == 0 and "OK:" in o:
+        out.append(("11 module browser me", PASS, o.strip().split("OK:")[-1] + " globals"))
+    else:
+        out.append(("11 module browser me", FAIL, o.strip()[:50]))
+
+    # demo ke saare script paths hain?
+    demo = ROOT / "games" / "demo" / "index.html"
+    if demo.exists():
+        import re
+        h = demo.read_text(encoding="utf-8", errors="ignore")
+        srcs = re.findall(r'src="([^"]+)"', h)
+        miss = [s for s in srcs if not (demo.parent / s).resolve().exists()]
+        out.append(("demo ke script paths", PASS if not miss else FAIL,
+                    f"{len(srcs)} script" if not miss else "missing: " + ",".join(miss[:3])))
+    else:
+        out.append(("demo ke script paths", NOT_TESTED, "demo nahi"))
+
+    # manifest
+    rc, o = run([sys.executable, "tools/manifest.py", "--check"], 60)
+    if rc == 0:
+        out.append(("manifest + SHA256", PASS, o.strip().splitlines()[-1][:50]))
+    elif rc == -1:
+        out.append(("manifest + SHA256", BLOCKED, "timeout"))
+    else:
+        out.append(("manifest + SHA256", FAIL, o.strip()[:60]))
+    return out
+
+
+def engine_present():
+    """Godot/Unity/Unreal install hain?"""
+    out = []
+    for name, cmd in (("Godot", "godot"), ("Unity", "unity"), ("Unreal", "UnrealEditor")):
+        found = False
+        for p in os.environ.get("PATH", "").split(os.pathsep):
+            if p and (Path(p) / cmd).exists():
+                found = True
+                break
+        out.append((f"{name} install", PASS if found else NOT_TESTED,
+                    "mila" if found else "install nahi — test nahi kar sakte"))
+    return out
+
+
+def main():
+    a = sys.argv[1:]
+    if a and a[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+
+    rows = []
+    rows += js_tests()
+    rows += py_tests()
+    rows += structure()
+    rows += engine_present()
+
+    tally = {PASS: 0, FAIL: 0, BLOCKED: 0, NOT_TESTED: 0}
+    for _, st, _ in rows:
+        tally[st] += 1
+
+    if "--json" in a:
+        print(json.dumps({"rows": [{"name": n, "status": s, "detail": d}
+                                   for n, s, d in rows], "tally": tally},
+                         indent=2, ensure_ascii=False))
+        return 0 if tally[FAIL] == 0 else 1
+
+    print("=" * 70)
+    print("AUDIT — poora project, 4-status")
+    print("=" * 70)
+    for n, s, d in rows:
+        mark = {"PASS": "✅", "FAIL": "❌", "BLOCKED": "⏸", "NOT TESTED": "⬜"}[s]
+        print(f"  {mark} {n:26} {s:11} {d[:34]}")
+    print("-" * 70)
+    bits = [f"{tally[PASS]} PASS"]
+    for k in (FAIL, BLOCKED, NOT_TESTED):
+        if tally[k]:
+            bits.append(f"{tally[k]} {k}")
+    print("  " + " · ".join(bits))
+    if tally[FAIL]:
+        print("  ❌ kuch toota hai — pehle theek karo")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

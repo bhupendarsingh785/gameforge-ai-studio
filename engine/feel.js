@@ -97,9 +97,14 @@
    * @param {object} body  GFPhysics.Body (x, y, vx, vy, onGround)
    * @param {FeelConfig} cfg
    */
-  function Controller(body, cfg) {
+  function Controller(body, cfg, o) {
+    o = o || {};
     this.body = body;
     this.cfg = cfg;
+    // Level ki hadd — player duniya se bahar na jaaye.
+    // Bina iske player kinare se gir kar hamesha ke liye girta rehta hai
+    // (stress test me y=5392 tak gaya tha).
+    this.bounds = o.bounds || null;      // {minX, maxX, minY, maxY}
     // BUG tha: Body.step() apni gravity (9.81) bhi lagata hai, meri ke upar.
     // Double gravity -> jump 1.29 m (1.60 ki jagah). Controller khud gravity
     // lagata hai, isliye body ki band kar do.
@@ -184,6 +189,14 @@
     var wasGround = b.onGround;
     b.step(dt, solids);
     // sar takraya — upward speed zero (already handled by Body.step)
+
+    // ── level bounds — duniya se bahar na jaaye ──────────────────────
+    if (this.bounds) {
+      var bd = this.bounds;
+      if (bd.minX !== undefined && b.x < bd.minX) { b.x = bd.minX; if (b.vx < 0) b.vx = 0; }
+      if (bd.maxX !== undefined && b.x + b.w > bd.maxX) { b.x = bd.maxX - b.w; if (b.vx > 0) b.vx = 0; }
+      if (bd.maxY !== undefined && b.y > bd.maxY) { b.y = bd.maxY; b.vy = 0; }
+    }
 
     this._prevJump = jumpNow;
     this.justLanded = b.onGround && !wasGround;
