@@ -2,6 +2,7 @@
 from __future__ import annotations
 import json, re
 from pathlib import Path
+from .genres import get as get_genre
 from .spec import validate_spec
 
 GODOT_VERSION = "4.8"
@@ -153,6 +154,175 @@ func _draw() -> void:
         draw_string(ThemeDB.fallback_font, Vector2(470, 330), "LEVEL COMPLETE - press Enter to restart", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color("#a8f0a0"))
 '''
 
+
+def _main_top_down(spec: dict) -> str:
+    """Top-down — gravity nahi, 8-direction walk, chabi + darwaza."""
+    speed = float(spec.get("player", {}).get("speed", 260))
+    return f'''extends Node2D
+
+# TOP-DOWN — gravity nahi, 8-direction chalna
+const PLAYER_SPEED := {speed}
+
+var player_position := Vector2(160, 360)
+var keys_collected := 0
+var keys_needed := 3
+var key_positions := [Vector2(360, 180), Vector2(620, 420), Vector2(900, 240)]
+var exit_position := Vector2(1120, 360)
+var won := false
+
+func _ready() -> void:
+    queue_redraw()
+
+func _physics_process(delta: float) -> void:
+    if won:
+        if Input.is_action_just_pressed("ui_accept"):
+            get_tree().reload_current_scene()
+        return
+    var dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+    if dir.length() > 1.0:
+        dir = dir.normalized()
+    player_position += dir * PLAYER_SPEED * delta
+    player_position.x = clampf(player_position.x, 24.0, 1256.0)
+    player_position.y = clampf(player_position.y, 24.0, 696.0)
+
+    for i in range(key_positions.size() - 1, -1, -1):
+        if player_position.distance_to(key_positions[i]) < 30.0:
+            key_positions.remove_at(i)
+            keys_collected += 1
+
+    if keys_collected >= keys_needed and player_position.distance_to(exit_position) < 40.0:
+        won = true
+    queue_redraw()
+
+func _draw() -> void:
+    draw_rect(Rect2(Vector2.ZERO, Vector2(1280, 720)), Color("#1c2430"))
+    # grid — top-down ka ehsaas
+    for gx in range(0, 1280, 64):
+        draw_line(Vector2(gx, 0), Vector2(gx, 720), Color("#232d3b"), 1.0)
+    for gy in range(0, 720, 64):
+        draw_line(Vector2(0, gy), Vector2(1280, gy), Color("#232d3b"), 1.0)
+    # darwaza
+    var ec := Color("#5ee06a") if keys_collected >= keys_needed else Color("#6b4f2a")
+    draw_rect(Rect2(exit_position - Vector2(24, 32), Vector2(48, 64)), ec)
+    # chabiyan
+    for k in key_positions:
+        draw_circle(k, 12.0, Color("#ffd34e"))
+        draw_rect(Rect2(k + Vector2(-2, 10), Vector2(4, 14)), Color("#ffd34e"))
+    # player — 8-direction
+    draw_circle(player_position, 20.0, Color("#63c5ff"))
+    draw_string(ThemeDB.fallback_font, Vector2(24, 38), "{_safe_title(spec['title'])}", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color.WHITE)
+    draw_string(ThemeDB.fallback_font, Vector2(24, 70), "WASD / arrows: chalna   Chabiyan: %d/%d   Darwaza tak jao" % [keys_collected, keys_needed], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#d5e5ff"))
+    if won:
+        draw_string(ThemeDB.fallback_font, Vector2(470, 330), "NIKAL GAYE - Enter to restart", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color("#a8f0a0"))
+'''
+
+
+def _main_runner(spec: dict) -> str:
+    """Runner — khud chalta hai, sirf jump, raftaar badhti hai."""
+    jump = float(spec.get("player", {}).get("jump_velocity", 520))
+    return f'''extends Node2D
+
+# ENDLESS RUNNER — khud chalta hai, sirf jump, raftaar badhti hai
+const JUMP_VELOCITY := {jump}
+const GRAVITY := 1400.0
+const SPEED_START := 320.0
+const SPEED_GAIN := 6.0
+
+# GAME FEEL — runner me bhi (Celeste se)
+const COYOTE_TIME := 0.10
+const JUMP_BUFFER := 0.12
+const JUMP_CUT := 0.45
+const APEX_HANG := 0.5
+var buffer_timer := 0.0
+var jump_held := false
+var touch_jump := false
+
+var player_position := Vector2(200, 520)
+var player_velocity := Vector2.ZERO
+var ground_y := 610.0
+var speed := SPEED_START
+var distance := 0.0
+var obstacles := [Vector2(600, 580), Vector2(900, 580), Vector2(1300, 580)]
+var spawned := 0
+var game_over := false
+var coyote := 0.0
+
+func _input(event: InputEvent) -> void:
+    if event is InputEventScreenTouch and event.pressed:
+        touch_jump = true
+
+func _ready() -> void:
+    queue_redraw()
+
+func is_on_ground() -> bool:
+    return player_position.y >= ground_y - 0.01
+
+func _physics_process(delta: float) -> void:
+    if game_over:
+        if Input.is_action_just_pressed("ui_accept"):
+            get_tree().reload_current_scene()
+        return
+    speed = SPEED_START + distance * 0.02
+    distance += speed * delta
+
+    if is_on_ground():
+        coyote = COYOTE_TIME
+    else:
+        coyote = maxf(0.0, coyote - delta)
+
+    # buffer + coyote — dono chahiye
+    var want := Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up") or touch_jump
+    touch_jump = false
+    jump_held = Input.is_action_pressed("ui_accept") or Input.is_action_pressed("ui_up")
+    if want:
+        buffer_timer = JUMP_BUFFER
+    else:
+        buffer_timer = maxf(0.0, buffer_timer - delta)
+    if buffer_timer > 0.0 and coyote > 0.0:
+        player_velocity.y = -JUMP_VELOCITY
+        buffer_timer = 0.0
+        coyote = 0.0
+
+    # asymmetric gravity + apex hang
+    var g := GRAVITY * (1.7 if player_velocity.y > 0.0 else 1.0)
+    if absf(player_velocity.y) < JUMP_VELOCITY * 0.40:
+        g *= APEX_HANG
+    if not is_on_ground():
+        player_velocity.y += g * delta
+    # variable height
+    if not jump_held and player_velocity.y < 0.0:
+        player_velocity.y *= JUMP_CUT
+    player_position.y += player_velocity.y * delta
+    if player_position.y >= ground_y:
+        player_position.y = ground_y
+        player_velocity.y = 0.0
+    player_position.x = clampf(player_position.x, 40.0, 1200.0)
+    player_position.y = clampf(player_position.y, 40.0, ground_y)
+
+    # obstacles peeche sarakao — player aage badh raha hai
+    for i in range(obstacles.size()):
+        obstacles[i].x -= speed * delta
+        if obstacles[i].x < -60.0:
+            obstacles[i].x = 1300.0 + float(spawned % 3) * 180.0
+            spawned += 1
+        if absf(obstacles[i].x - player_position.x) < 30.0 and player_position.y > ground_y - 70.0:
+            game_over = true
+    queue_redraw()
+
+func _draw() -> void:
+    draw_rect(Rect2(Vector2.ZERO, Vector2(1280, 720)), Color("#101a2c"))
+    draw_rect(Rect2(0, ground_y + 24, 1280, 86), Color("#2f4a3a"))
+    draw_rect(Rect2(0, ground_y + 20, 1280, 8), Color("#6fbf63"))
+    for o in obstacles:
+        draw_rect(Rect2(o - Vector2(14, 60), Vector2(28, 60)), Color("#c0392b"))
+    draw_circle(player_position, 22.0, Color("#63c5ff"))
+    draw_string(ThemeDB.fallback_font, Vector2(24, 38), "{_safe_title(spec['title'])}", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color.WHITE)
+    draw_string(ThemeDB.fallback_font, Vector2(24, 70), "Space: jump   Raftaar: %d   Doori: %d m" % [int(speed), int(distance / 10.0)], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#d5e5ff"))
+    if game_over:
+        draw_string(ThemeDB.fallback_font, Vector2(440, 330), "TAKRAYE - Enter to restart", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color("#f0a0a0"))
+'''
+
+
 def _main_3d(spec: dict) -> str:
     return f'''extends Node3D
 
@@ -231,7 +401,16 @@ def generate_project(spec_data: dict, destination: str | Path, force: bool = Fal
     root_type = "Node2D" if spec["world_dimension"] == "2d" else "Node3D"
     scene = f'[gd_scene load_steps=2 format=3]\n\n[ext_resource type="Script" path="res://Main.gd" id="1"]\n\n[node name="Main" type="{root_type}"]\nscript = ExtResource("1")\n'
     (dest / "Main.tscn").write_text(scene, encoding="utf-8")
-    script = _main_2d(spec) if spec["world_dimension"] == "2d" else _main_3d(spec)
+    # GENRE DISPATCH — pehle hamesha _main_2d chalta tha, genre ignore hota.
+    g = get_genre(spec["genre"])
+    if spec["world_dimension"] == "3d":
+        script = _main_3d(spec)
+    elif g.id == "top_down":
+        script = _main_top_down(spec)
+    elif g.id == "runner":
+        script = _main_runner(spec)
+    else:
+        script = _main_2d(spec)
     (dest / "Main.gd").write_text(script, encoding="utf-8")
     if spec["world_dimension"] == "3d":
         (dest / "Player.gd").write_text("""extends CharacterBody3D
@@ -277,9 +456,22 @@ def verify_generated_project(directory: str | Path) -> list[str]:
         if 'path="res://Main.gd"' not in scene or 'run/main_scene="res://Main.tscn"' not in project:
             errors.append("main scene/script references are inconsistent")
         if spec["world_dimension"] == "2d":
-            for token in ("_physics_process", "_input", "coin_positions", "game_over"):
+            # GENRE-AWARE checks — pehle sirf platformer ke token dhoondhta tha,
+            # isliye top_down aur runner par jhootha error aata tha.
+            g = get_genre(spec["genre"])
+            common = ("_physics_process", "_draw")
+            per_genre = {
+                "platformer": ("_input", "coin_positions", "game_over", "JUMP_VELOCITY"),
+                "adventure": ("_input", "coin_positions", "game_over", "JUMP_VELOCITY"),
+                "prototype": ("_input", "coin_positions", "game_over", "JUMP_VELOCITY"),
+                "top_down": ("keys_collected", "exit_position", "PLAYER_SPEED"),
+                "runner": ("obstacles", "distance", "SPEED_START", "JUMP_VELOCITY"),
+                "sandbox": ("_input", "coin_positions", "game_over", "JUMP_VELOCITY"),
+            }
+            tokens = common + per_genre.get(g.id, per_genre["prototype"])
+            for token in tokens:
                 if token not in script:
-                    errors.append(f"2D starter is missing expected behavior: {token}")
+                    errors.append(f"{g.id} starter is missing expected behavior: {token}")
         else:
             player = root / "Player.gd"
             if not player.is_file():

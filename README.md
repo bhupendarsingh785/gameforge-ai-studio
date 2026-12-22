@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.9.0
+**Version:** 0.15.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -265,6 +265,55 @@ Poora game shaamil hai: physics + game feel + AI FSM + A* + ECS + spatial hash.
 | multithreading | ✅ nahi hai |
 | random numbers | ✅ seeded LCG (audio me `Math.random` — woh simulation nahi) |
 | floating point | ✅ same machine, same build |
+
+## 6 genre — har ek ka apna code
+
+Pehle spec me 6 genre the par generator **hamesha platformer** banata tha —
+genre validate hota tha aur phir ignore.
+
+Ab `gameforge/genres.py` — har genre ke apne mechanic:
+
+| genre | gravity | axes | goal | feel |
+|---|---|---|---|---|
+| platformer | ✅ | x | collect_all | ✅ |
+| top_down | ❌ | x,y | reach_exit | ❌ |
+| runner | ✅ | x | survive | ✅ |
+| sandbox | ❌ | x,y | none | ❌ |
+| adventure | ✅ | x | reach_exit | ✅ |
+| prototype | ✅ | x | score | ❌ |
+
+**Asli Godot 4.8 me saare 6 chale — 0 error.**
+
+Aur verifier bhi genre-aware hua (pehle sirf platformer ke token dhoondhta
+tha, isliye top_down/runner par **jhootha error** aata tha).
+
+## 8 critics — multiple intelligence
+
+Ek critic ek cheez dekhta hai. 8 mil kar woh karte hain jo ek model nahi
+kar sakta: **alag-alag lens se dekhna**.
+
+| critic | kya dekhta hai |
+|---|---|
+| **playability** | loop, input, draw, restart hai? |
+| **clarity** | player ko pata chalta hai kya karna hai? |
+| **balance** | jump bahut chhoti/badi? hazards zyada? |
+| **feel** | coyote, buffer, variable height? |
+| **scope** | jhootha dawa ("production-ready")? |
+| **robustness** | clamp, restart, end state? |
+| **originality** | genre ka apna mechanic hai? |
+| **accessibility** | touch? font padhne layak? |
+
+Har critic 0-10 **aur kaaran** deta hai. Bina kaaran score bekaar.
+
+```
+platformer  A  94%
+top_down    A  89%
+runner      A  94%   (pehle B 82% tha — feel + touch joda)
+```
+
+Ek test khaas: **`test_critic_catches_broken_game`** — khaali script aur
+"AAA production-ready" README deta hai, aur critic ko **pakadna padta hai**.
+Warna critic bekaar.
 
 ## Scope — hamara engine
 

@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
   "version": "0.9.0",
-  "file_count": 73,
+  "file_count": 76,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -46,7 +46,9 @@
     "gameforge/ai_provider.py",
     "gameforge/assets.py",
     "gameforge/cli.py",
+    "gameforge/critics.py",
     "gameforge/engine_cli.py",
+    "gameforge/genres.py",
     "gameforge/godot.py",
     "gameforge/project_store.py",
     "gameforge/qa.py",
@@ -63,6 +65,7 @@
     "tests/test_feel.js",
     "tests/test_forge.js",
     "tests/test_game.js",
+    "tests/test_genres.py",
     "tests/test_godot_gen.py",
     "tests/test_godot_runtime.py",
     "tests/test_input.js",
