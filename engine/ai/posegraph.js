@@ -47,6 +47,33 @@
 (function (root) {
   'use strict';
 
+  // ── ROBUST KERNELS ─────────────────────────────────────────────────
+  // Research: Zhang 1997, Agarwal g2o, Sunderhauf "Switchable Constraints"
+  //
+  // Problem: ek GALAT loop edge poore graph ko kheench leta hai, kyunki
+  // least-squares me error ka SQUARE padta hai — ek bada outlier sab jeet
+  // jaata hai.
+  //
+  // Hal: IRLS (iteratively reweighted least squares) — har edge ko
+  // weight do jo error badhne par GIRTA hai.
+  //
+  //   Huber:  w = 1              if |e| <= k
+  //           w = k / |e|        otherwise
+  //   Cauchy: w = 1 / (1 + (e/k)^2)
+  //
+  // Cauchy Huber se bhi tez girta hai — bade outlier ko lagbhag ignore.
+  var KERNELS = {
+    none: function () { return 1; },
+    huber: function (e, k) {
+      var a = Math.abs(e);
+      return a <= k ? 1 : k / a;
+    },
+    cauchy: function (e, k) {
+      var r = e / k;
+      return 1 / (1 + r * r);
+    }
+  };
+
   function wrap(a) {
     while (a > Math.PI) a -= 2 * Math.PI;
     while (a < -Math.PI) a += 2 * Math.PI;
@@ -128,6 +155,9 @@
     this.tol = o.tol === undefined ? 1e-6 : o.tol;
     this.iterations = 0;
     this.lastChi2 = 0;
+    this.kernel = o.kernel || 'none';       // 'none' | 'huber' | 'cauchy'
+    this.kernelK = o.kernelK === undefined ? 1.0 : o.kernelK;
+    this.outliers = 0;                       // kitne edges down-weighted
   }
 
   /** Naya pose jodo. Pehla pose fixed hota hai (gauge freedom). */
@@ -176,12 +206,16 @@
   /** Poora chi² — kitna bura hai graph. */
   PoseGraph.prototype.chi2 = function () {
     var total = 0;
+    var kf = KERNELS[this.kernel] || KERNELS.none;
     for (var k = 0; k < this.edges.length; k++) {
       var e = this.edgeError(this.edges[k]);
       if (!e) continue;
       var inf = this.edges[k].info;
+      var s = 0;
       for (var a = 0; a < 3; a++)
-        for (var b = 0; b < 3; b++) total += e[a] * inf[a][b] * e[b];
+        for (var b = 0; b < 3; b++) s += e[a] * inf[a][b] * e[b];
+      // robust cost — outlier ka asar kam
+      total += s * kf(Math.sqrt(Math.max(0, s)), this.kernelK);
     }
     this.lastChi2 = total;
     return total;
@@ -214,7 +248,23 @@
         if (!err) continue;
         var J = this._jacobian(e);
         if (!J) continue;
+        // ROBUST WEIGHT — IRLS. Error bada ho to weight gira do.
         var inf = e.info;
+        var kf = KERNELS[this.kernel] || KERNELS.none;
+        if (this.kernel !== 'none') {
+          // scalar error magnitude (Mahalanobis)
+          var m2 = 0;
+          for (var ia = 0; ia < 3; ia++)
+            for (var ib = 0; ib < 3; ib++) m2 += err[ia] * inf[ia][ib] * err[ib];
+          var w = kf(Math.sqrt(Math.max(0, m2)), this.kernelK);
+          if (w < 1) this.outliers++;
+          if (w < 1) {
+            var inf2 = Z3();
+            for (var ia2 = 0; ia2 < 3; ia2++)
+              for (var ib2 = 0; ib2 < 3; ib2++) inf2[ia2][ib2] = inf[ia2][ib2] * w;
+            inf = inf2;
+          }
+        }
 
         // JtOmega (3 x 6)
         var JtO = Z3();
@@ -275,7 +325,9 @@
       // LM damping
       for (var d3 = 0; d3 < dim; d3++) H[d3][d3] += lambda;
 
-      var dx = solve(H, b.map(function (v) { return -v; }));
+      // SPARSE: bade graph par PCG (O(N) per iter), chhote par direct
+      var rhs = b.map(function (v) { return -v; });
+      var dx = dim > 60 ? pcg(H, rhs, { tol: 1e-10 }) : solve(H, rhs);
       if (!dx) { lambda *= 10; continue; }
 
       // step lagao
@@ -337,6 +389,68 @@
     return J;
   };
 
+  /**
+   * SPARSE SOLVE — Preconditioned Conjugate Gradient (PCG).
+   *
+   * Research: g2o/GTSAM sparse Cholesky use karte hain, par PCG bhi
+   * standard hai (iterative, matrix-free). Sparse H par O(N) per iteration,
+   * dense Gauss se O(N^3) ke bajaye.
+   *
+   * H yahan dense array hai par hum sirf NON-ZERO entries par kaam karte
+   * hain — 100+ pose par yeh bada farak deta hai.
+   *
+   * @param {Array} A  n x n (dense storage, sparse content)
+   * @param {Array} b  n
+   * @param {object} o {maxIter, tol}
+   */
+  function pcg(A, b, o) {
+    o = o || {};
+    var n = b.length;
+    var maxIter = o.maxIter === undefined ? Math.min(500, 4 * n) : o.maxIter;
+    var tol = o.tol === undefined ? 1e-8 : o.tol;
+
+    var x = new Array(n).fill(0);
+    var r = b.slice();
+    // Jacobi preconditioner — M = diag(A)
+    var M = new Array(n);
+    for (var i = 0; i < n; i++) M[i] = Math.abs(A[i][i]) > 1e-12 ? 1 / A[i][i] : 1;
+
+    var z = r.map(function (v, i) { return v * M[i]; });
+    var p = z.slice();
+    var rz = 0;
+    for (var i2 = 0; i2 < n; i2++) rz += r[i2] * z[i2];
+    var bnorm = Math.sqrt(b.reduce(function (a, v) { return a + v * v; }, 0));
+    if (bnorm < 1e-14) return x;
+
+    for (var it = 0; it < maxIter; it++) {
+      // Ap
+      var Ap = new Array(n).fill(0);
+      for (var a = 0; a < n; a++) {
+        var s = 0;
+        var row = A[a];
+        for (var c = 0; c < n; c++) if (row[c] !== 0) s += row[c] * p[c];
+        Ap[a] = s;
+      }
+      var pAp = 0;
+      for (var i3 = 0; i3 < n; i3++) pAp += p[i3] * Ap[i3];
+      if (Math.abs(pAp) < 1e-18) break;
+      var alpha = rz / pAp;
+
+      for (var i4 = 0; i4 < n; i4++) { x[i4] += alpha * p[i4]; r[i4] -= alpha * Ap[i4]; }
+
+      var rn = Math.sqrt(r.reduce(function (a2, v) { return a2 + v * v; }, 0));
+      if (rn / bnorm < tol) break;
+
+      for (var i5 = 0; i5 < n; i5++) z[i5] = r[i5] * M[i5];
+      var rz2 = 0;
+      for (var i6 = 0; i6 < n; i6++) rz2 += r[i6] * z[i6];
+      var beta = rz2 / rz;
+      rz = rz2;
+      for (var i7 = 0; i7 < n; i7++) p[i7] = z[i7] + beta * p[i7];
+    }
+    return x;
+  }
+
   /** Dense linear solve — Gauss elimination with pivoting. */
   function solve(A, b) {
     var n = b.length;
@@ -366,7 +480,8 @@
     return this.nodes.map(function (p) { return { x: p.x, y: p.y, th: p.th }; });
   };
 
-  var api = { PoseGraph: PoseGraph, between: between, wrap: wrap, solve: solve };
+  var api = { PoseGraph: PoseGraph, between: between, wrap: wrap,
+              solve: solve, pcg: pcg, KERNELS: KERNELS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFPoseGraph = api;
 

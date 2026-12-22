@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
-  "version": "0.29.0",
-  "file_count": 125,
+  "version": "0.30.0",
+  "file_count": 128,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -46,6 +46,7 @@
     "engine/spatial.js",
     "engine/sprite.js",
     "engine/viseme.js",
+    "engine/vision/features.js",
     "examples/spec-2d.json",
     "examples/spec-3d.json",
     "forge/spec.js",
@@ -75,6 +76,7 @@
     "knowledge/github-synthesis.md",
     "knowledge/pose-graph.md",
     "knowledge/robot-intelligence.md",
+    "knowledge/robust-sparse-visual.md",
     "knowledge/slam-association.md",
     "knowledge/vistar-round1.md",
     "mapping/knowledge-graph.json",
@@ -110,6 +112,7 @@
     "tests/test_properties.js",
     "tests/test_regressions.js",
     "tests/test_robot.py",
+    "tests/test_robust_vision.js",
     "tests/test_selfguard.py",
     "tests/test_slam.js",
     "tests/test_sprite.js",

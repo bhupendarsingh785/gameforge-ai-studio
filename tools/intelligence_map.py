@@ -57,6 +57,7 @@ CHECKS = {
         (2, lambda: has("engine/ai/slam.js"), "EKF-SLAM (pose+map ek saath)"),
         (2, lambda: has("tests/test_association.js"), "data association + loop closure"),
         (2, lambda: has("engine/ai/posegraph.js"), "pose graph optimization (Gauss-Newton)"),
+        (2, lambda: has("engine/vision/features.js"), "visual features (Harris+BRIEF)"),
         (1, lambda: count("tests/test_*.py") >= 10, "10+ python test file"),
     ],
     "linguistic": [
@@ -166,8 +167,8 @@ def _has_test(name):
 # Yeh khud se imaandaari hai: "file hai" se "kaam karta hai" tak ka farak.
 # Har entry: (max_score, kaaran)
 CEILING = {
-    "spatial": (7, "3D nahi — Gaussian Splatting padha, implement nahi"),
-    "logical": (9, "visual SLAM nahi — landmark-based hai (association+loop closure hai), camera features nahi"),
+    "spatial": (8, "SE(3) pose graph nahi — SE(2) hai, 3D nahi"),
+    "logical": (9, "poora visual SLAM nahi — features hai, par triangulation/bundle-adjustment nahi"),
     "kinesthetic": (7, "walking/balance nahi — ZMP padha, implement nahi"),
     "musical": (9, "audio-viseme alignment nahi (viseme text se aata hai, audio se nahi)"),
     "linguistic": (8, "Hindi varnmala map hai (viseme me) par grammar nahi"),

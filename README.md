@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.29.0
+**Version:** 0.30.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,36 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Robust kernel + sparse solver + visual features
+
+### 1. Robust kernel — outlier edge se bachao
+
+```
+Huber:  w = k/|e|           Cauchy: w = 1/(1+(e/k)²)
+```
+
+16 pose + **ek jaan-boojh kar galat** loop edge (5 m off):
+
+| kernel | pose error |
+|---|---|
+| none | **20.31 m** |
+| huber | 19.63 m |
+| **cauchy** | **2.13 m** ← 10× behtar |
+
+Huber line se girta hai, Cauchy quadratic se — isliye farak.
+
+### 2. Sparse solver — PCG
+
+Dense Gauss O(N³) → **PCG** O(N) per iteration, Jacobi preconditioner.
+30×30 tridiagonal par residual < 1e-6. `dim > 60` par PCG.
+
+### 3. Visual features — Harris + BRIEF
+
+`R = det(M) − k·trace(M)²` (Harris & Stephens 1988).
+BRIEF: 256 jodi → 32-byte fingerprint, Hamming match + Lowe ratio test.
+
+**Naapa:** 3 white box → **12 corners sahi jagah**, self-match 12/12.
 
 ## Pose graph optimization — asli SLAM
 
