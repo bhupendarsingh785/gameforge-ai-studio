@@ -85,7 +85,8 @@ Yeh **assertion ki ginti** hai, poore engine ki coverage ka dawa nahi.
 | `test_loop.js` | 7 | bounded catch-up, overload accounting, RAF lifecycle |
 | `test_audio.js` | 21 | note physics (A4=440), semitone ratio, SFX, no-context |
 | `test_sprite.js` | 22 | human proportions, drawing calls, coin/platform |
-| **total** | **211** | |
+| `test_determinism.js` | 11 | state hash, 3-run match, replay verify, desync hunt |
+| **total** | **222** | |
 
 ### Bug jo test ne pakde (aur fix hue)
 
@@ -163,6 +164,42 @@ Bina iske character target ke **aage nikal** jaata hai.
 
 **Smoothing** (Robin Green, Sony) — heading ko velocity se alag rakho aur
 kuch ticks ka average lo. Warna seek aur avoid aapas me ladte hain → "judder".
+
+## Determinism — replay sach me kaam karta hai?
+
+Replay tabhi kaam karta jab simulation **deterministic** ho. Maine yeh kabhi
+verify nahi kiya tha — ab kiya.
+
+**Research** (Scientropic "Determinism and floating point in game physics"):
+
+> "The simplest test is to run the same scenario twice and compare a hash of
+>  all positions and velocities at every step; any difference shows the first
+>  step where divergence began."
+
+**`engine/determinism.js`** — FNV-1a state hash jo **float ke exact IEEE-754
+bits** se banta hai (toString nahi — woh precision kho deta hai).
+
+Naapa hua:
+
+```
+2 run, 1801 tick      -> sab hash same  ✅
+3 run, 1801 tick      -> teeno same      ✅
+replay exact match    -> firstDiff -1    ✅
+galat input (tick 500)-> firstDiff 501   ✅ (pakad liya)
+```
+
+Poora game shaamil hai: physics + game feel + AI FSM + A* + ECS + spatial hash.
+
+**Determinism ke 6 source** (research se) aur mera status:
+
+| source | status |
+|---|---|
+| variable timestep | ✅ fixed 120 Hz |
+| uninitialised data | ✅ explicit |
+| iteration order | ✅ JS Map/Set insertion order |
+| multithreading | ✅ nahi hai |
+| random numbers | ✅ seeded LCG (audio me `Math.random` — woh simulation nahi) |
+| floating point | ✅ same machine, same build |
 
 ## Scope — hamara engine
 
