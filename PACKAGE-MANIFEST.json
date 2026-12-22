@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
-  "version": "0.30.0",
-  "file_count": 128,
+  "version": "0.31.0",
+  "file_count": 131,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -47,6 +47,7 @@
     "engine/sprite.js",
     "engine/viseme.js",
     "engine/vision/features.js",
+    "engine/vision/triangulate.js",
     "examples/spec-2d.json",
     "examples/spec-3d.json",
     "forge/spec.js",
@@ -78,6 +79,7 @@
     "knowledge/robot-intelligence.md",
     "knowledge/robust-sparse-visual.md",
     "knowledge/slam-association.md",
+    "knowledge/triangulation.md",
     "knowledge/vistar-round1.md",
     "mapping/knowledge-graph.json",
     "mapping/selfguard.json",
@@ -118,6 +120,7 @@
     "tests/test_sprite.js",
     "tests/test_tickrate.js",
     "tests/test_tracking.js",
+    "tests/test_triangulate.js",
     "tests/test_upgrade.py",
     "tests/test_utility.js",
     "tests/test_wfc.py",

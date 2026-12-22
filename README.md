@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.30.0
+**Version:** 0.31.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,29 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Triangulation — 2D se 3D
+
+**Research:** Longuet-Higgins 1981 (8-point), Hartley & Zisserman ch.9/12,
+Nister 2004 (5-point).
+
+```
+x2ᵀ E x1 = 0          E = [t]× R          x × (P X) = 0
+```
+
+**Naapa hua — triangulation (sach pose) EXACT:**
+```
+(0,0,5)  → (0.0000, 0.0000, 5.0000)
+(1,2,6)  → (1.0000, 2.0000, 6.0000)
+ghoome camera (30°) se bhi exact
+```
+
+**ASLI BUG — SVD vector indexing:** `sv.V[3]` **row** 3 leta hai, par
+singular vector **column** me hai. Isliye `(0,0,5)` ki jagah
+`(-2.68, 0, -4.22)` aa raha tha. `V.map(row => row[3])` se fix.
+
+**8-point E approximate hai** — epipolar residual 0.17, 3D error 5.9 m.
+RANSAC + 5-point + bundle adjustment chahiye.
 
 ## Robust kernel + sparse solver + visual features
 
