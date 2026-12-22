@@ -45,6 +45,20 @@
     return a;
   }
 
+  // χ² table — 95% confidence. d = degrees of freedom.
+  // Research: Neira & Tardos 2001 (JCBB), Kaess 2009 (data association).
+  var CHI2_95 = { 1: 3.841, 2: 5.991, 3: 7.815, 4: 9.488, 5: 11.070,
+                  6: 12.592, 7: 14.067, 8: 15.507, 9: 16.919, 10: 18.307,
+                  12: 21.026, 14: 23.685, 16: 26.296, 20: 31.410 };
+
+  function chi2(d) {
+    if (CHI2_95[d]) return CHI2_95[d];
+    // bade d ke liye approximation (Wilson-Hilferty)
+    var z = 1.645;
+    var t = 1 - 2 / (9 * d) + z * Math.sqrt(2 / (9 * d));
+    return d * t * t * t;
+  }
+
   /**
    * @param {object} o {q(process noise), r(sensor noise), maxLandmarks}
    */
@@ -65,6 +79,10 @@
     this.nextId = 0;
     this.updates = 0;
     this.newLandmarks = 0;
+    this.step = 0;
+    this.lastSeen = {};        // id -> step jab aakhri baar dekha
+    this.loops = 0;            // loop closures detected
+    this.rejected = 0;         // galat association reject kiye
   }
 
   function identity(n) {
@@ -137,6 +155,10 @@
 
   /** PREDICT — robot chala. */
   EKFSLAM.prototype.predict = function (v, w, dt) {
+    // BUG tha: step sirf update() me badhta tha, predict() me nahi.
+    // Isliye loop-closure ka gap (step - lastSeen) kabhi 30 cross nahi
+    // karta tha aur loop closure KABHI trigger nahi hota tha.
+    this.step++;
     var th = this.mu[2];
     // motion model (differential drive)
     var nx = this.mu[0] + v * Math.cos(th) * dt;
@@ -164,6 +186,7 @@
    * @param {number} bearing
    */
   EKFSLAM.prototype.update = function (id, range, bearing) {
+    this.lastSeen[id] = this.step;
     var idx = this.observed[id];
 
     if (idx === undefined) {
@@ -245,6 +268,205 @@
     return { new: false, range: predRange, innovation: [y0, y1] };
   };
 
+  /**
+   * INDIVIDUAL COMPATIBILITY (IC) — Mahalanobis gating.
+   *
+   * Research (Kaess 2009 §3.2): "similar to NN, but with the Euclidean
+   * distance replaced by the Mahalanobis distance based on the projected
+   * estimation uncertainty."
+   *
+   *   ν = z - h(x)
+   *   S = H P H' + R
+   *   D² = ν' S⁻¹ ν   <   χ²(2, 0.95) = 5.991
+   *
+   * @returns {number|null} landmark id, ya null
+   */
+  EKFSLAM.prototype.associate = function (range, bearing) {
+    var best = null, bestD = Infinity;
+    for (var i = 0; i < this.landmarks.length; i++) {
+      var idx = this.observed[this.landmarks[i].id];
+      var mx = this.mu[idx], my = this.mu[idx + 1];
+      var dx = mx - this.mu[0], dy = my - this.mu[1];
+      var q = dx * dx + dy * dy;
+      if (q < 1e-9) continue;
+      var sq = Math.sqrt(q);
+      var pr = sq;
+      var pb = wrap(Math.atan2(dy, dx) - this.mu[2]);
+      var nu0 = range - pr;
+      var nu1 = wrap(bearing - pb);
+
+      // H (2 x n) — sirf robot aur yeh landmark
+      var n = this.mu.length;
+      var H = zeros(2, n);
+      H[0][0] = -dx / sq; H[0][1] = -dy / sq;
+      H[0][idx] = dx / sq; H[0][idx + 1] = dy / sq;
+      H[1][0] = dy / q; H[1][1] = -dx / q; H[1][2] = -1;
+      H[1][idx] = -dy / q; H[1][idx + 1] = dx / q;
+
+      var HP = matmul(H, this.P);
+      var S = matmul(HP, transpose(H));
+      S[0][0] += this.r * this.r;
+      S[1][1] += this.r * this.r;
+      var Si = inverse(S);
+      if (!Si) continue;
+
+      // D² = ν' S⁻¹ ν
+      var d2 = nu0 * (Si[0][0] * nu0 + Si[0][1] * nu1) +
+               nu1 * (Si[1][0] * nu0 + Si[1][1] * nu1);
+      if (d2 < bestD) { bestD = d2; best = this.landmarks[i].id; }
+    }
+    if (best === null) return null;
+    return bestD < chi2(2) ? best : null;
+  };
+
+  /**
+   * JCBB-LITE — joint compatibility (Neira & Tardos 2001).
+   *
+   * IC har measurement ko ALAG dekhta hai. JCBB sabko EK SAATH dekhta hai,
+   * isliye correlations bhi ginti hain. Ambiguous jagah me IC fail hota
+   * hai, JCBB chalta hai.
+   *
+   *   ν_joint = sab innovations ek vector
+   *   C_joint = joint covariance
+   *   D² = ν' C⁻¹ ν  <  χ²(2m, 0.95)
+   *
+   * Yeh "lite" hai — poora branch-and-bound nahi, sirf joint test.
+   * Poora JCBB exponential hai; yahan pehla consistent set lete hain.
+   *
+   * @param {Array} obs [{range, bearing}, ...]
+   * @returns {Array|null} ids (null = koi consistent set nahi mila)
+   */
+  EKFSLAM.prototype.associateJoint = function (obs) {
+    if (!obs || !obs.length) return [];
+    // pehle har observation ko IC se best candidate do
+    var cand = [];
+    for (var k = 0; k < obs.length; k++) {
+      var id = this.associate(obs[k].range, obs[k].bearing);
+      cand.push(id);
+    }
+    // jitne match mile, unka joint test
+    var idxs = [], meas = [];
+    for (var k2 = 0; k2 < cand.length; k2++) {
+      if (cand[k2] === null) continue;
+      idxs.push(this.observed[cand[k2]]);
+      meas.push(obs[k2]);
+    }
+    if (!idxs.length) return cand;
+
+    var m = idxs.length;
+    var n = this.mu.length;
+    var nu = [], Hrows = [];
+    for (var i = 0; i < m; i++) {
+      var idx = idxs[i];
+      var mx = this.mu[idx], my = this.mu[idx + 1];
+      var dx = mx - this.mu[0], dy = my - this.mu[1];
+      var q = dx * dx + dy * dy;
+      if (q < 1e-9) return cand;
+      var sq = Math.sqrt(q);
+      nu.push(meas[i].range - sq);
+      nu.push(wrap(meas[i].bearing - wrap(Math.atan2(dy, dx) - this.mu[2])));
+
+      var r1 = new Array(n).fill(0), r2 = new Array(n).fill(0);
+      r1[0] = -dx / sq; r1[1] = -dy / sq;
+      r1[idx] = dx / sq; r1[idx + 1] = dy / sq;
+      r2[0] = dy / q; r2[1] = -dx / q; r2[2] = -1;
+      r2[idx] = -dy / q; r2[idx + 1] = dx / q;
+      Hrows.push(r1); Hrows.push(r2);
+    }
+
+    // C = H P H' + R (2m x 2m)
+    var PHt = matmul(this.P, transpose(Hrows));
+    var C = matmul(Hrows, PHt);
+    for (var d = 0; d < 2 * m; d++) C[d][d] += this.r * this.r;
+    var Ci = inverse(C);
+    if (!Ci) return cand;
+
+    // D² = ν' C⁻¹ ν
+    var d2 = 0;
+    for (var a = 0; a < 2 * m; a++) {
+      var s2 = 0;
+      for (var b = 0; b < 2 * m; b++) s2 += Ci[a][b] * nu[b];
+      d2 += nu[a] * s2;
+    }
+    if (d2 < chi2(2 * m)) return cand;
+
+    // joint test fail — sabse kamzor match hatao aur dobara
+    // (poora JCBB branch-and-bound yahan nahi — exponential hai)
+    var worst = -1, worstD = -1;
+    for (var w = 0; w < m; w++) {
+      var dw = Math.abs(nu[2 * w]) + Math.abs(nu[2 * w + 1]);
+      if (dw > worstD) { worstD = dw; worst = w; }
+    }
+    if (worst >= 0) {
+      for (var k3 = 0, seen = 0; k3 < cand.length; k3++) {
+        if (cand[k3] === null) continue;
+        if (seen === worst) { cand[k3] = null; break; }
+        seen++;
+      }
+    }
+    return cand;
+  };
+
+  /**
+   * LOOP CLOSURE — purani jagah wapas pehchano.
+   *
+   * Research (Clemente 2007): loop closure = map matching. Jab robot
+   * wapas usi jagah aaye, landmarks dobara dikhne chahiye. Agar dikhein
+   * par association fail ho, to naya landmark ban jaata hai — map
+   * duplicate ho jaata hai.
+   *
+   * Yahan simple version: agar koi naya observation ek purane landmark
+   * se Mahalanobis me match kare jo bahut der se nahi dekha gaya, to
+   * woh LOOP CLOSURE hai.
+   */
+  EKFSLAM.prototype.detectLoop = function (range, bearing, currentStep) {
+    var id = this.associate(range, bearing);
+    if (id === null) return null;
+    var last = this.lastSeen[id];
+    if (last === undefined) return null;
+    var gap = (currentStep === undefined ? this.step : currentStep) - last;
+    if (gap > 30) {                       // 30+ step baad dobara dikha
+      this.loops++;
+      return { id: id, gap: gap };
+    }
+    return null;
+  };
+
+  /**
+   * LOOP CLOSURE CORRECTION — detect + SUDHAARO, sirf gino nahi.
+   *
+   * Pehle `detectLoop` sirf count karta tha. Woh kaafi nahi — loop closure
+   * ka **poora matlab** hai ki purana landmark dobara dikhe to usse
+   * CURRENT pose sudhre, aur poora map bhi.
+   *
+   * Kaise: observation ko thoda ZYADA bharoso (R chhota) — kyunki loop
+   * closure ka matlab hai "main yahan pehle aaya tha, yeh wahi cheez hai".
+   * Phir normal update chalao, jo pose AUR map dono sudharta hai.
+   *
+   * @returns {object|null} {id, gap, corrected} ya null
+   */
+  EKFSLAM.prototype.closeLoop = function (range, bearing) {
+    var id = this.associate(range, bearing);
+    if (id === null) return null;
+    var last = this.lastSeen[id];
+    var gap = this.step - (last === undefined ? this.step : last);
+    if (gap <= 30) return null;
+
+    // loop closure — sensor par ZYADA bharosa (R aadha)
+    var savedR = this.r;
+    this.r = this.r * 0.5;
+    var before = { x: this.mu[0], y: this.mu[1], th: this.mu[2] };
+    this.update(id, range, bearing);
+    this.r = savedR;
+    var after = { x: this.mu[0], y: this.mu[1], th: this.mu[2] };
+    this.loops++;
+    return {
+      id: id, gap: gap,
+      corrected: Math.hypot(after.x - before.x, after.y - before.y),
+      pose: after
+    };
+  };
+
   /** Abhi ka pose. */
   EKFSLAM.prototype.pose = function () {
     return { x: this.mu[0], y: this.mu[1], th: this.mu[2] };
@@ -265,7 +487,7 @@
     return this.P[0][0] + this.P[1][1];
   };
 
-  var api = { EKFSLAM: EKFSLAM, inverse: inverse, wrap: wrap };
+  var api = { EKFSLAM: EKFSLAM, inverse: inverse, wrap: wrap, chi2: chi2 };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFSLAM = api;
 

@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "4a68e2ee4b0c8a166f5e42fd501a74db253d28ba64929916faecec1196de5b24",
-  "size": 32874
+  "sha": "a93a287c88d2bdae7e9316ca8e452867d7d4c417d990c8ec5c057c142a95fe09",
+  "size": 33725
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -76,8 +76,8 @@
   "size": 7194
  },
  "engine/ai/slam.js": {
-  "sha": "f419d785cefec946befcd0e16807c3ba6058c52b9f6b43c605caaa4cde9f5ac3",
-  "size": 8649
+  "sha": "d4254cff76e127817b1929852ba6c37f9e61cbe33facfc88d55cf0ea41a9d545",
+  "size": 16666
  },
  "engine/ai/steer.js": {
   "sha": "2047a8050dd655a180e3cd91ec509eae67769a2708129bc72d08bf63d52690dd",
@@ -235,12 +235,16 @@
   "sha": "7983fecd8966d10cbdfec46bb0589c165e962a1507e13baccd1915aa14d3e17e",
   "size": 8427
  },
+ "knowledge/slam-association.md": {
+  "sha": "9a7726f370610d6f87423174b59e4c82d67b05b524f3f0e5990a3c9b04e28eac",
+  "size": 2976
+ },
  "knowledge/vistar-round1.md": {
   "sha": "5e0daeea9016f00a0634203e9ab3cd2f30ef625499097a4c02e2d8318d99be76",
   "size": 3297
  },
  "package.json": {
-  "sha": "e33cd29bd5c36717e1f7709e5b6c21d51dfa56bdc77858b27c5a8fbd1e02197e",
+  "sha": "54856a0ad4b758d83907cb9a2ca6c240a6a144fc50110052fcae4a072427f602",
   "size": 1924
  },
  "schemas/game-project.schema.json": {
@@ -254,6 +258,10 @@
  "tests/test_anim_steer.js": {
   "sha": "84bfed08df30d8255455155c369903373663c79abff146bf515a8528b383e687",
   "size": 3584
+ },
+ "tests/test_association.js": {
+  "sha": "49e719b3f71c1ba227aeb1271be62b5eb2072aa7d5cd9e265583c2c4b2ad863f",
+  "size": 4181
  },
  "tests/test_audio.js": {
   "sha": "72739f9f86e60533138560e1803c267b8960006e5c11e5cd8fe41d620454160a",
@@ -396,8 +404,8 @@
   "size": 2786
  },
  "tools/intelligence_map.py": {
-  "sha": "1a938ccc5b02bb1e0c2469ac7d8b3b6b2edf75928ddbd109fca45eedc3cf4842",
-  "size": 8984
+  "sha": "e7396b48c73d1ca5f8e853527cfdda44e12cb17cfb04c0c6776ad1228482b869",
+  "size": 9089
  },
  "tools/knowledge_graph.py": {
   "sha": "7b7ec71c5127376d2d941f26e4bf1eb60490c9af88ef263ad39064b35464775c",

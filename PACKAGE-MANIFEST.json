@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
-  "version": "0.27.0",
-  "file_count": 120,
+  "version": "0.28.0",
+  "file_count": 122,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -73,6 +73,7 @@
     "knowledge/github-collected/github-2026-12-22.json",
     "knowledge/github-synthesis.md",
     "knowledge/robot-intelligence.md",
+    "knowledge/slam-association.md",
     "knowledge/vistar-round1.md",
     "mapping/knowledge-graph.json",
     "mapping/selfguard.json",
@@ -81,6 +82,7 @@
     "schemas/game-project.schema.json",
     "tests/test_advanced.js",
     "tests/test_anim_steer.js",
+    "tests/test_association.js",
     "tests/test_audio.js",
     "tests/test_crossplatform.js",
     "tests/test_determinism.js",

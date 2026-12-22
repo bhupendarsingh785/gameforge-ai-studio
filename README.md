@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.27.0
+**Version:** 0.28.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,33 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Data association + loop closure
+
+**Kaess 2009:** *"Nearest neighbor ... will eventually fail once the
+uncertainties become too large, as is the case when closing large loops."*
+
+| level | kaise | kab fail |
+|---|---|---|
+| NN | Euclidean | uncertainty bade to |
+| **IC** | Mahalanobis `νᵀ S⁻¹ ν < χ²(2)` | ambiguous jagah |
+| **JCBB** | sab measurements ek saath | — (exponential) |
+
+**Naapa hua — ID diye bina** (robot khud pehchane):
+
+```
+pose error  0.17 m
+landmarks   4  (4 asli — koi duplicate nahi)
+```
+
+**Loop closure ab sudharta bhi hai**, sirf ginta nahi:
+`gap 40 → corrected 0.396 m`.
+
+**Do asli bug:**
+1. `step` sirf `update()` me badhta tha — loop closure **kabhi trigger
+   nahi hota**. Fix: `predict()` me bhi.
+2. Test galat tha — uncertainty zyada to gate **chaudi** hoti hai.
+   Yahi Mahalanobis ka point hai.
 
 ## EKF-SLAM — pose aur map dono ek saath
 
