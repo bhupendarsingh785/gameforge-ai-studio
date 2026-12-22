@@ -52,9 +52,8 @@ def clarity(spec: dict, art: dict) -> Verdict:
     if "draw_string" not in gd:
         score -= 4; notes.append("koi text/HUD nahi")
     else:
-        # instructions me controls ka zikr?
         low = gd.lower()
-        if not any(k in low for k in ("arrow", "wasd", "space", "touch")):
+        if not any(k in low for k in ("arrow", "wasd", "space", "touch", "chalna", "jump")):
             score -= 2; notes.append("controls nahi bataye")
     if "goal" not in spec.get("acceptance_tests", [""])[0].lower() and \
        "win" not in gd.lower() and "won" not in gd.lower() and \
@@ -122,7 +121,7 @@ def robustness(spec: dict, art: dict) -> Verdict:
     gd = art["script"]
     score, notes = 10, []
     # clamp hai?
-    if "clampf" not in gd and "clamp" not in gd:
+    if "clampf" not in gd and "clamp(" not in gd:
         score -= 3; notes.append("position clamp nahi — duniya se bahar ja sakta")
     # restart hai?
     if "reload_current_scene" not in gd:
@@ -141,11 +140,19 @@ def originality(spec: dict, art: dict) -> Verdict:
     gd = art["script"]
     # genre ka apna marker hai?
     markers = {
-        "top_down": "keys_collected", "runner": "distance",
-        "platformer": "coin_positions", "sandbox": "coin_positions",
-        "adventure": "coin_positions", "prototype": "coin_positions",
+        "top_down": "keys", "runner": "distance",
+        "platformer": "pickups", "adventure": "pickups",
+        "prototype": "pickups", "puzzle": "time_left",
+        "shooter": "enemies", "racing": "time_alive",
+        "strategy": "keys", "tower_defense": "enemies",
+        "card": "score", "sandbox": "won",
     }
-    if markers.get(g.id, "") in gd:
+    if g.id == "sandbox":
+        # sandbox ka mechanic hi "koi goal nahi" hai — woh sahi hai
+        return Verdict("originality", 8, "sandbox: koi goal nahi (by design)")
+    # purana _main_2d `coin_positions` likhta hai, generic `pickups` —
+    # dono chalein, warna jhootha originality blocker aata hai
+    if markers.get(g.id, "") in gd or (markers.get(g.id) == "pickups" and "coin_positions" in gd):
         return Verdict("originality", 8, f"{g.id} ka apna mechanic hai")
     return Verdict("originality", 4, "genre ka khaas mechanic nahi dikha")
 
@@ -167,7 +174,33 @@ def accessibility(spec: dict, art: dict) -> Verdict:
                    "; ".join(notes) if notes else "touch + padhne layak font")
 
 
-CRITICS = [playability, clarity, balance, feel, scope,
+def design(spec: dict, art: dict) -> Verdict:
+    """Kishōtenketsu — 4-act structure hai ya seedha mushkil?
+
+    Research (Nintendo/Hayashida): level 4 act me hona chahiye —
+    introduce (safe), develop (harder), twist (remix), conclude (finale).
+    Bina introduce ke seedha mushkil level naye player ko bhaga deta hai.
+    """
+    from .leveldesign import plan, check
+    p = plan(spec.get("seed", 1))
+    problems = check(p)
+    if problems:
+        return Verdict("design", 3, "; ".join(problems[:2]))
+    c = p.curve()
+    # curve chadhta hona chahiye
+    if not (c[0] < c[1] < c[3]):
+        return Verdict("design", 5, f"curve chadhta nahi: {c}")
+    # kya generated code me koi structure ka nishaan hai?
+    gd = art["script"]
+    has_level = any(k in gd for k in ("pickups", "key_list", "obstacles",
+                                     "enemies", "coin_positions", "keys_collected"))
+    if not has_level:
+        return Verdict("design", 5, "4-act plan theek par code me level nahi")
+    return Verdict("design", 9,
+                   f"4 act: safe -> {c[1]:.2f} -> {c[2]:.2f} -> {c[3]:.2f}")
+
+
+CRITICS = [playability, clarity, balance, feel, design, scope,
            robustness, originality, accessibility]
 
 

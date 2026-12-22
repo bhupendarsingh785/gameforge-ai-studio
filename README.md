@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.15.0
+**Version:** 0.16.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -266,6 +266,52 @@ Poora game shaamil hai: physics + game feel + AI FSM + A* + ECS + spatial hash.
 | random numbers | ✅ seeded LCG (audio me `Math.random` — woh simulation nahi) |
 | floating point | ✅ same machine, same build |
 
+## Level design — Kishōtenketsu (起承転結)
+
+**Research** (Nintendo / Koichi Hayashida, Super Mario 3D World; SMB 1-1;
+Celeste ch.1): level 4 act me hota hai, aur mechanic **bina text** sikhaya
+jaata hai.
+
+| act | kya | difficulty |
+|---|---|---|
+| **ki** 起 — Introduce | safe jagah, hazard **0** | 0.05 |
+| **shō** 承 — Develop | string of challenges | 0.35 |
+| **ten** 転 — Twist | mechanic ulta / naya constraint | 0.56 |
+| **ketsu** 結 — Conclude | finale, sab kuch ek saath | 0.82 |
+
+```
+  ki    |##......................................| safe
+  sho   |##############..........................| 2 hazard
+  ten   |######################..................| 3 hazard
+  ketsu |#################################.......| 4 hazard
+```
+
+**Difficulty sawtooth:** naya mechanic introduce karne se perceived
+difficulty **girti** hai (player phir se novice hai), phir ramp chadhta
+hai. Isliye seedha mushkil level bura lagta hai.
+
+`leveldesign.check()` 6 niyam lagata hai: ki safe ho, ki me hazard 0,
+sho > ki, ketsu >= sho, curve sawtooth ho, act ka kram sahi ho.
+
+## 12 genre — data-driven, 12 copy nahi
+
+Pehle har genre ke liye alag generator likhna padta. 12 genre = 12 copy =
+12 jagah bug.
+
+Ab **`gen2d.py`** ek generator hai jo `Genre` profile padhta hai:
+`gravity, axes, goal, hazard, camera, feel`. Naya genre jodna = registry
+me ek entry, generator chhuna nahi.
+
+**12/12 genre asli Godot 4.8 me 0 error.**
+
+3 asli bug jo Godot ne pakde (static test nahi pakad sakte the):
+
+| bug | kya hua |
+|---|---|
+| `var position` | Node2D ka native `position` shadow ho gaya — Parse Error |
+| `False` leak | Python bool f-string se GDScript me `False` gaya (chahiye `false`) |
+| duplicate `enemies` | goal block aur base dono declare kar rahe the |
+
 ## 6 genre — har ek ka apna code
 
 Pehle spec me 6 genre the par generator **hamesha platformer** banata tha —
@@ -302,6 +348,7 @@ kar sakta: **alag-alag lens se dekhna**.
 | **robustness** | clamp, restart, end state? |
 | **originality** | genre ka apna mechanic hai? |
 | **accessibility** | touch? font padhne layak? |
+| **design** | Kishōtenketsu 4-act? curve chadhta hai? |
 
 Har critic 0-10 **aur kaaran** deta hai. Bina kaaran score bekaar.
 

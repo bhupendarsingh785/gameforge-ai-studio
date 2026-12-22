@@ -55,6 +55,36 @@ GENRES: dict[str, Genre] = {
         axes=("x",), goal="reach_exit", hazard="enemy",
         camera="follow", feel=True,
         notes="Explore. Chabi lo, darwaza kholo."),
+    "puzzle": Genre(
+        "puzzle", "Puzzle", gravity=False, auto_run=False,
+        axes=("x", "y"), goal="score", hazard="timer",
+        camera="fixed", feel=False,
+        notes="Grid par socho. Chalne ka nahi, sochne ka khel."),
+    "shooter": Genre(
+        "shooter", "Top-down Shooter", gravity=False, auto_run=False,
+        axes=("x", "y"), goal="survive", hazard="enemy",
+        camera="follow", feel=False,
+        notes="8-direction + nishana. Dushman aate hain."),
+    "racing": Genre(
+        "racing", "Racing", gravity=False, auto_run=True,
+        axes=("x", "y"), goal="survive", hazard="pit",
+        camera="follow", feel=False,
+        notes="Tracks par tez. Mod par mudna."),
+    "strategy": Genre(
+        "strategy", "Strategy", gravity=False, auto_run=False,
+        axes=("x", "y"), goal="reach_exit", hazard="enemy",
+        camera="fixed", feel=False,
+        notes="Grid par soch kar chalna. Sab resources."),
+    "tower_defense": Genre(
+        "tower_defense", "Tower Defense", gravity=False, auto_run=False,
+        axes=("x", "y"), goal="survive", hazard="enemy",
+        camera="fixed", feel=False,
+        notes="Raaste par tower lagao, lehar roko."),
+    "card": Genre(
+        "card", "Card / Turn-based", gravity=False, auto_run=False,
+        axes=("x",), goal="score", hazard="timer",
+        camera="fixed", feel=False,
+        notes="Turn by turn. Deck, haath, khel."),
     "prototype": Genre(
         "prototype", "Prototype", gravity=True, auto_run=False,
         axes=("x",), goal="score", hazard="none",

@@ -100,16 +100,16 @@ class TestGenreGeneration(unittest.TestCase):
 
 
 class TestCritics(unittest.TestCase):
-    def test_8_critics(self):
-        """8 critic — 8 alag lens."""
-        self.assertEqual(len(CRITICS), 8)
+    def test_9_critics(self):
+        """9 critic — 9 alag lens (design baad me joda)."""
+        self.assertEqual(len(CRITICS), 9)
 
     def test_review_shape(self):
         """review() poora result deta hai."""
         with tempfile.TemporaryDirectory() as tmp:
             spec, _, art = make("platformer", tmp)
             r = review(spec, art)
-            self.assertEqual(len(r["verdicts"]), 8)
+            self.assertEqual(len(r["verdicts"]), 9)
             self.assertIn(r["grade"], "ABCDF")
             self.assertTrue(0 <= r["pct"] <= 100)
             self.assertIsInstance(r["blockers"], list)
@@ -141,7 +141,7 @@ class TestCritics(unittest.TestCase):
         spec = validate_spec(dict(BASE))
         art = {"script": None, "readme": ""}      # critic crash karega
         r = review(spec, art)
-        self.assertEqual(len(r["verdicts"]), 8)   # sab 8 phir bhi
+        self.assertEqual(len(r["verdicts"]), 9)   # sab 8 phir bhi
 
 
 if __name__ == "__main__":

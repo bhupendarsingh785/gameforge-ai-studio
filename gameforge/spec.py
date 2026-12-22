@@ -3,7 +3,9 @@ from __future__ import annotations
 import re
 
 PLATFORMS = {"android", "windows", "linux", "macos", "web"}
-GENRES = {"platformer", "top_down", "runner", "sandbox", "adventure", "prototype"}
+GENRES = {"platformer", "top_down", "runner", "sandbox", "adventure",
+          "prototype", "puzzle", "shooter", "racing", "strategy",
+          "tower_defense", "card"}
 
 class SpecError(ValueError):
     pass

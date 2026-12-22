@@ -3,6 +3,7 @@ from __future__ import annotations
 import json, re
 from pathlib import Path
 from .genres import get as get_genre
+from .gen2d import generate_generic
 from .spec import validate_spec
 
 GODOT_VERSION = "4.8"
@@ -409,8 +410,11 @@ def generate_project(spec_data: dict, destination: str | Path, force: bool = Fal
         script = _main_top_down(spec)
     elif g.id == "runner":
         script = _main_runner(spec)
-    else:
+    elif g.id in ("platformer", "adventure", "prototype"):
         script = _main_2d(spec)
+    else:
+        # baaki 9 genre — generic generator genre profile se code banata hai
+        script = generate_generic(spec, g)
     (dest / "Main.gd").write_text(script, encoding="utf-8")
     if spec["world_dimension"] == "3d":
         (dest / "Player.gd").write_text("""extends CharacterBody3D
@@ -468,7 +472,26 @@ def verify_generated_project(directory: str | Path) -> list[str]:
                 "runner": ("obstacles", "distance", "SPEED_START", "JUMP_VELOCITY"),
                 "sandbox": ("_input", "coin_positions", "game_over", "JUMP_VELOCITY"),
             }
-            tokens = common + per_genre.get(g.id, per_genre["prototype"])
+            # Verifier ko wahi niyam chalana chahiye jo dispatcher chalata
+            # hai — warna jhootha error aata hai (sandbox profile gravity=False
+            # kehta, par purana generator GRAVITY likhta hai).
+            legacy = ("platformer", "adventure", "prototype")
+            if g.id in legacy or g.id in ("top_down", "runner"):
+                tokens = common + per_genre[g.id]
+            else:
+                tokens = list(common)
+                if g.gravity:
+                    tokens.append("JUMP_VELOCITY")
+                goal_tok = {"collect_all": "pickups", "reach_exit": "keys",
+                            "survive": "time_alive", "score": "score",
+                            "none": "won"}
+                if g.goal in goal_tok:
+                    tokens.append(goal_tok[g.goal])
+                if g.hazard == "enemy":
+                    tokens.append("enemies")
+                elif g.hazard == "timer":
+                    tokens.append("time_left")
+                tokens.append("clampf")
             for token in tokens:
                 if token not in script:
                     errors.append(f"{g.id} starter is missing expected behavior: {token}")
