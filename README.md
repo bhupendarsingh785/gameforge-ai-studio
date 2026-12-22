@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.5.0
+**Version:** 0.6.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -27,6 +27,7 @@ audio file nahi. Isliye repo 100 KB ka hai aur offline chalta hai.
 | `engine/replay.js` | deterministic replay, RLE (89% compress) |
 | `engine/ai/steer.js` | seek / arrive / path-following radius ke saath |
 | `engine/ai/platform_nav.js` | **platformer-aware A*** — jump links ke saath |
+| `engine/feel.js` | **game feel core** — coyote, buffer, variable height, apex hang |
 | `engine/anim.js` | animation clips + state machine |
 | `forge/spec.js` | text se level, deterministic |
 | `games/demo/` | khelne layak demo |
@@ -75,7 +76,8 @@ Yeh **assertion ki ginti** hai, poore engine ki coverage ka dawa nahi.
 | `test_regressions.js` | 5 | khaali/null/bada input, seed, rectangular |
 | `test_input.js` | 9 | multi-touch, pointer cancel, keyboard edge |
 | `test_platform_nav.js` | 25 | jump range, khaai, deewar, path quality |
-| **total** | **140** | |
+| `test_feel.js` | 21 | coyote, buffer, variable height, hang, air control |
+| **total** | **161** | |
 
 ### Bug jo test ne pakde (aur fix hue)
 
@@ -153,6 +155,44 @@ Bina iske character target ke **aage nikal** jaata hai.
 
 **Smoothing** (Robin Green, Sony) — heading ko velocity se alag rakho aur
 kuch ticks ka average lo. Warna seek aur avoid aapas me ladte hain → "judder".
+
+## Game feel — 5 cheezein jo farak karti hain
+
+Asli gravity (9.81) game me **floaty** lagti hai — character chand par chalta
+lagta hai. Achhe platformer jaan-boojh kar alag gravity rakhte hain.
+
+**Celeste ka published source** (`Player.cs`, MIT, 2018) se numbers liye.
+
+| # | mechanic | kya karta |
+|---|---|---|
+| 1 | **Coyote time** | zameen chhodne ke baad 0.1s tak jump chalta hai |
+| 2 | **Jump buffer** | zameen par pahunchne se 0.12s pehle daba jump yaad rehta |
+| 3 | **Variable height** | button chhodo to jump chhota (45% speed) |
+| 4 | **Apex hang** | top par gravity aadhi — control ka waqt |
+| 5 | **Asymmetric gravity** | girna 1.7× tez, chadhna dheema |
+
+### Design se physics
+
+Do number do — baaki khud nikalti hai:
+
+$$g = \frac{2h}{t^2}, \quad v_0 = \frac{2h}{t}$$
+
+`jumpHeight: 1.6 m, timeToApex: 0.32 s` →
+`g = 31.3 m/s², v0 = 10.0 m/s`
+
+### Sabse zaroori sabak — TICK me gino, float me nahi
+
+`timer -= dt; if (timer > 0)` **ek tick chup-chaap kho deta hai** —
+0.1s at 50Hz = 4 tick, 5 nahi. Isliye har machine par feel alag hoti hai.
+Sab **tick stamp** me hai: `tick - lastGroundTick <= COYOTE_TICKS`.
+
+### 3 bug jo test ne pakde
+
+| bug | kya hua |
+|---|---|
+| **hold model + height formula** | research ne saaf kaha tha ki hold model par formula nahi lagta. Maine lagaya → jump **3.14 m** (1.60 ki jagah). Release-cut par aaya. |
+| **double gravity** | `Body.step()` apni 9.81 bhi laga raha tha, meri ke upar → jump 1.29 m |
+| **apex hang ignore** | hang height badhata hai (1.56 → 1.78) — by design, par test me likhna pada |
 
 ## Platformer A* — jump links
 

@@ -37,11 +37,13 @@
 <script src="../../engine/ai/platform_nav.js"></script>
 <script src="../../engine/replay.js"></script>
 <script src="../../engine/anim.js"></script>
+<script src="../../engine/feel.js"></script>
 <script>
 (function () {
   'use strict';
   var P = GFPhysics, C = GFCore, A = GFAudio, S = GFSprite, B = GFBrain;
   var PF = GFPath, ST = GFSteer, AN = GFAnim, PN = GFPlatformNav;
+  var FL = GFFeel;
 
   var cv = document.getElementById('c');
   var g = cv.getContext('2d');
@@ -114,6 +116,11 @@
           player = new P.Body({ x: x, y: y - 1.7, w: 0.55, h: 1.7 });
           player.spec = S.humanSpec({ shirt: '#4299e1', hair: '#1a202c' });
           player.anim = new AN.Animator(AN.playerClips(), 'idle');
+          // GAME FEEL controller — coyote, buffer, variable height, apex hang
+          player.feel = new FL.Controller(player, new FL.FeelConfig({
+            jumpHeight: 1.6, timeToApex: 0.32, tickRate: 120,
+            runSpeed: 4.2
+          }));
         }
       }
     }
@@ -142,17 +149,22 @@
       recorder.record({ left: input.left, right: input.right, jump: input.jump });
     }
 
-    // input -> velocity
-    if (input.left)  { player.vx = -SPEED; player.facing = -1; }
-    else if (input.right) { player.vx = SPEED; player.facing = 1; }
-    else player.vx = 0;
-
-    if (input.jumpPressed && player.onGround) {
-      player.vy = -JUMP_V;
-      A.SFX.jump();
+    // GAME FEEL — controller sab sambhalta hai (coyote, buffer, variable
+    // height, apex hang, asymmetric gravity, air control)
+    if (player.feel) {
+      var wasAir = !player.onGround;
+      player.feel.step({ left: input.left, right: input.right, jump: input.jump },
+                       solids, dt);
+      player.facing = player.feel.facing;
+      if (wasAir && player.onGround) A.SFX.land();
+      if (player.vy < -6 && player.feel.tick === player.feel.lastGroundTick + 1) A.SFX.jump();
+    } else {
+      if (input.left)  { player.vx = -SPEED; player.facing = -1; }
+      else if (input.right) { player.vx = SPEED; player.facing = 1; }
+      else player.vx = 0;
+      if (input.jumpPressed && player.onGround) { player.vy = -JUMP_V; A.SFX.jump(); }
+      player.step(dt, solids);
     }
-
-    player.step(dt, solids);
 
     // animation — state se clip, clip se frame
     if (player.anim) {
