@@ -55,7 +55,7 @@ def js_tests():
 def py_tests():
     rc, o = run([sys.executable, "-m", "unittest",
                  "tests.test_project_pipeline", "tests.test_extended_pipeline",
-                 "tests.test_godot_gen", "tests.test_godot_runtime", "tests.test_genres", "tests.test_leveldesign", "tests.test_playtest"], 280)
+                 "tests.test_godot_gen", "tests.test_godot_runtime", "tests.test_genres", "tests.test_leveldesign", "tests.test_playtest", "tests.test_wfc"], 280)
     if rc == -1:
         return [("python pipeline", BLOCKED, "timeout")]
     if rc == 0:
@@ -74,16 +74,16 @@ const win={addEventListener(){},console}; win.window=win;
 const ctx=vm.createContext(win);
 const files=['engine/physics.js','engine/core.js','engine/audio.js','engine/sprite.js',
 'engine/ai/brain.js','engine/ai/pathfind.js','engine/ai/steer.js',
-'engine/ai/platform_nav.js','engine/replay.js','engine/anim.js','engine/feel.js','engine/determinism.js','engine/proptest.js'];
+'engine/ai/platform_nav.js','engine/replay.js','engine/anim.js','engine/feel.js','engine/determinism.js','engine/proptest.js','engine/ai/utility.js'];
 let bad=[];
 for(const f of files){ try{ vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f}); }catch(e){ bad.push(f); } }
 const g=Object.keys(win).filter(k=>k.startsWith('GF'));
 console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
 """], 60)
     if rc == 0 and "OK:" in o:
-        out.append(("13 module browser me", PASS, o.strip().split("OK:")[-1] + " globals"))
+        out.append(("14 module browser me", PASS, o.strip().split("OK:")[-1] + " globals"))
     else:
-        out.append(("13 module browser me", FAIL, o.strip()[:50]))
+        out.append(("14 module browser me", FAIL, o.strip()[:50]))
 
     # demo ke saare script paths hain?
     demo = ROOT / "games" / "demo" / "index.html"

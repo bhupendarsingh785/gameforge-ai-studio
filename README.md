@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.17.0
+**Version:** 0.18.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -265,6 +265,56 @@ Poora game shaamil hai: physics + game feel + AI FSM + A* + ECS + spatial hash.
 | multithreading | ✅ nahi hai |
 | random numbers | ✅ seeded LCG (audio me `Math.random` — woh simulation nahi) |
 | floating point | ✅ same machine, same build |
+
+## WFC — example-driven level generation
+
+**Research:** `mxgmn/WaveFunctionCollapse` (**25,655★**) — canonical
+implementation. Ise Bad North, Caves of Qud, Townscaper, Matrix Awakens me
+use hua. Doosre implementations: DeBroglie (C#, 540★),
+godot-constraint-solving (471★), fast-wfc (441★).
+
+Algorithm (README se):
+
+1. **Superposition** — har cell me SAB tiles possible (weighted)
+2. **Observation** — jis cell ki **Shannon entropy sabse kam**, use
+   collapse karo (weight ke hisaab se)
+3. **Propagation** — nayi info padosi cells me failao
+4. **Contradiction** → **restart**
+
+```
+  ............................................................
+  ..................###.............##........................
+  .......####.................................................
+  .P..................................E.....................G.
+  ############################################################
+```
+
+`gameforge/wfc.py` — poora implementation, 13 test.
+
+**4 asli bug jo likhte waqt mile:**
+
+| bug | kya hua |
+|---|---|
+| **propagation adhoora** | sirf ek disha check hoti thi; reverse constraint nahi tha → asymmetry, baad me contradiction |
+| **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
+| **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
+| **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Utility AI — FSM se alag
+
+**Research:** `zkat/big-brain` (1,298★), `luxkun/ReGoap` (1,124★).
+
+Mera `brain.js` **FSM** hai — ek waqt me ek cheez. **Utility AI** har
+action ko **score** deta hai, sabse zyada wala chunta hai:
+
+```
+bhookh 0.9, dushman 10 door  ->  eat   (0.81)
+bhookh 0.1, dushman 2 door   ->  fight (0.30)
+health 0.1                    ->  flee  (1.50 x 0.81)
+```
+
+**Response curve** zaroori: linear se sab average lagta hai, `quad` se
+faisla tez hota hai (0.5 → 0.25). **Histeresis** flicker rokti hai.
 
 ## Asli level geometry — plan se tiles
 

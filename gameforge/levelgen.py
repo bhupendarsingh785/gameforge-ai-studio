@@ -200,8 +200,46 @@ def build(plan_: LevelPlan, *, floor_row: int = 9) -> Level:
 
 
 def build_from_seed(seed: int = 1, intensity: float = 1.0) -> Level:
-    """Seed se seedha level."""
+    """Seed se seedha level — hand-coded 4-act structure."""
     return build(make_plan(seed, intensity))
+
+
+def build_wfc(seed: int = 1, width: int = 60, height: int = 12) -> Level:
+    """
+    WFC se level banao — example-driven, hand-coded nahi.
+
+    Research: mxgmn/WaveFunctionCollapse (25,655★). Entropy-based
+    observation + constraint propagation. Coherent levels banate hain
+    kyunki adjacency rules se aate hain, hand-coded pattern se nahi.
+
+    Act structure WFC constraints se aata hai (ki me enemy nahi).
+    """
+    from .wfc import generate as wfc_generate
+    from .leveldesign import plan as make_plan
+
+    p = make_plan(seed)
+    # act boundaries — width ke hisaab se scale
+    acts = []
+    for name, a, b in _act_spans(p, width):
+        acts.append((name, a, b))
+
+    grid = wfc_generate(width, height, seed, acts=acts)
+    # acts ko dobara compute karo actual width se
+    spans = _act_spans(p, width)
+    return Level(grid=grid, acts=spans,
+                 pickups=sum(r.count(PICKUP) for r in grid),
+                 enemies=sum(r.count(ENEMY) for r in grid),
+                 seed=seed)
+
+
+def _act_spans(plan_, width: int) -> list:
+    """4 act ke column spans — width ke hisaab se."""
+    fracs = [(0.0, 0.28), (0.28, 0.52), (0.52, 0.78), (0.78, 1.0)]
+    names = ["ki", "sho", "ten", "ketsu"]
+    out = []
+    for n, (a, b) in zip(names, fracs):
+        out.append((n, int(a * width), int(b * width)))
+    return out
 
 
 def check(level: Level) -> list:
@@ -234,7 +272,13 @@ def check(level: Level) -> list:
 
     # player se goal tak raasta ho (floor continuous ya gap <= 4)
     if PLAYER in joined and GOAL in joined:
-        floor = level.grid[9]
+        # floor row dhundo — sabse neeche wali row jisme SOLID ho
+        # (pehle hardcoded 9 tha, WFC levels ka floor 10 par hota hai)
+        floor = level.grid[-1]
+        for row in reversed(level.grid):
+            if SOLID in row:
+                floor = row
+                break
         gaps = 0
         max_gap = 0
         for ch in floor:
