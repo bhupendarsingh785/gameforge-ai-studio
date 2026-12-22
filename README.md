@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.21.0
+**Version:** 0.22.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,32 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Path tracking — A* ka raasta FOLLOW karna
+
+**Kami jo thi:** mere paas `pathfind.js` (A*) tha — woh raasta **dhoondhta**
+hai. Par raasta milne ke baad use **follow** kaun kare? Platformer me main
+seedha "x ki taraf chalo" karta tha — woh tracking **nahi** hai. Character
+kataar me nahi chalta.
+
+**Research:** `AtsushiSakai/PythonRobotics` (31,171★) — PathTracking module,
+`pure_pursuit.py` se asli formula:
+
+```
+alpha = atan2(ty - rear_y, tx - rear_x) - yaw
+delta = atan2(2 * WB * sin(alpha) / Lf, 1.0)
+```
+
+Aage ek point pakdo (look-ahead), uski taraf steering nikalo.
+**Lf jitna bada, turn utna smooth** (par late).
+
+**DWA** (Fox et al. 1997, CMU) — velocity space me search. Sirf woh
+(v, omega) lo jo **ek tick me pahunch sakte hain** (dynamic window), phir
+unme se sabse achha: goal paas + obstacle door + speed zyada.
+
+```
+DWA obstacle ke chaaron taraf se nikla: x 0 -> 9.54 (goal 10), maxDev 1.63
+```
 
 ## Robot intelligence — asli engineering
 
