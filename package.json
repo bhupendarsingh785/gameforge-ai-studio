@@ -1,9 +1,9 @@
 {
   "name": "gameforge-ai-studio",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Text se chalta hua 2D game \u2014 browser me, bina GPU, bina paisa",
   "scripts": {
-    "test": "node tests/test_game.js && node tests/test_forge.js && node tests/test_advanced.js && node tests/test_anim_steer.js",
+    "test": "node tests/test_game.js && node tests/test_forge.js && node tests/test_advanced.js && node tests/test_anim_steer.js && node tests/test_regressions.js && node tests/test_input.js",
     "serve": "python3 -m http.server 8000",
     "verify": "python3 tools/manifest.py --check"
   },

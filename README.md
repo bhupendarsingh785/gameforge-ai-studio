@@ -1,5 +1,8 @@
 # GameForge AI Studio
 
+**Version:** 0.4.0
+**Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
+
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
 
 ```
@@ -57,15 +60,20 @@ Same text = same level. Seed se share ho sakta hai, test ho sakta hai.
 ## Test
 
 ```bash
-npm test    # 73 test, 3 file
+npm test    # 115 assertion, 6 file
 ```
 
-| file | kitne | kya |
+Yeh **assertion ki ginti** hai, poore engine ki coverage ka dawa nahi.
+
+| file | assertions | kya |
 |---|---|---|
 | `test_game.js` | 17 | physics, level, coin, goal |
 | `test_forge.js` | 20 | text se level, honesty, limits |
 | `test_advanced.js` | 36 | ECS, spatial, A*, FSM, replay |
 | `test_anim_steer.js` | 28 | clips, animator, seek/arrive, path radius |
+| `test_regressions.js` | 5 | khaali/null/bada input, seed, rectangular |
+| `test_input.js` | 9 | multi-touch, pointer cancel, keyboard edge |
+| **total** | **115** | |
 
 ### Bug jo test ne pakde (aur fix hue)
 

@@ -24,39 +24,69 @@
   Input.prototype._bind = function () {
     var self = this;
     if (typeof window === 'undefined') return;
+    this._touches = Object.create(null);
+    this._keyLeft = false;
+    this._keyRight = false;
+    this._keyJump = false;
+
+    function sync() {
+      var left = self._keyLeft, right = self._keyRight, jump = self._keyJump;
+      Object.keys(self._touches).forEach(function (id) {
+        var zone = self._touches[id];
+        if (zone === 'left') left = true;
+        else if (zone === 'right') right = true;
+        else if (zone === 'jump') jump = true;
+      });
+      if (jump && !self.jump) self.jumpPressed = true;
+      self.left = left;
+      self.right = right;
+      self.jump = jump;
+    }
 
     window.addEventListener('keydown', function (e) {
       var k = e.key.toLowerCase();
-      if (self._keys[k]) return;      // repeat ignore
+      if (self._keys[k]) return;
       self._keys[k] = true;
-      if (k === 'arrowleft' || k === 'a') self.left = true;
-      if (k === 'arrowright' || k === 'd') self.right = true;
-      if (k === ' ' || k === 'arrowup' || k === 'w') {
-        self.jump = true; self.jumpPressed = true;
-        e.preventDefault();
-      }
+      if (k === 'arrowleft' || k === 'a') self._keyLeft = true;
+      if (k === 'arrowright' || k === 'd') self._keyRight = true;
+      if (k === ' ' || k === 'arrowup' || k === 'w') self._keyJump = true;
+      if (k === ' ' || k === 'arrowup' || k === 'w' || k === 'arrowleft' || k === 'arrowright') e.preventDefault();
+      sync();
     });
 
     window.addEventListener('keyup', function (e) {
       var k = e.key.toLowerCase();
       self._keys[k] = false;
-      if (k === 'arrowleft' || k === 'a') self.left = false;
-      if (k === 'arrowright' || k === 'd') self.right = false;
-      if (k === ' ' || k === 'arrowup' || k === 'w') self.jump = false;
+      if (k === 'arrowleft' || k === 'a') self._keyLeft = false;
+      if (k === 'arrowright' || k === 'd') self._keyRight = false;
+      if (k === ' ' || k === 'arrowup' || k === 'w') self._keyJump = false;
+      sync();
     });
 
-    // touch — phone par
-    function touch(e, on) {
-      e.preventDefault();
-      var t = e.touches && e.touches[0];
-      if (!t) return;
-      var w = window.innerWidth;
-      if (t.clientX < w / 3) { self.left = on; if (!on) self.right = false; }
-      else if (t.clientX > w * 2 / 3) { self.right = on; if (!on) self.left = false; }
-      else { self.jump = on; if (on) self.jumpPressed = true; }
+    // Pointer events handle touch, pen and mouse consistently. Track every
+    // pointer independently so lifting one finger cannot leave a control stuck.
+    function pointerDown(e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var w = window.innerWidth || 1;
+      self._touches[e.pointerId] = e.clientX < w / 3 ? 'left'
+        : (e.clientX > w * 2 / 3 ? 'right' : 'jump');
+      if (e.cancelable) e.preventDefault();
+      sync();
     }
-    window.addEventListener('touchstart', function (e) { touch(e, true); }, { passive: false });
-    window.addEventListener('touchend', function (e) { touch(e, false); }, { passive: false });
+    function pointerEnd(e) {
+      delete self._touches[e.pointerId];
+      sync();
+    }
+    window.addEventListener('pointerdown', pointerDown, { passive: false });
+    window.addEventListener('pointerup', pointerEnd);
+    window.addEventListener('pointercancel', pointerEnd);
+    window.addEventListener('lostpointercapture', pointerEnd);
+    window.addEventListener('blur', function () {
+      self._keyLeft = self._keyRight = self._keyJump = false;
+      self._keys = Object.create(null);
+      self._touches = Object.create(null);
+      sync();
+    });
   };
 
   /** Frame ke baad edge clear karo */

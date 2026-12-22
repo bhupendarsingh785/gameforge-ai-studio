@@ -14,7 +14,12 @@ function ok(name, cond, detail) {
 // level ko HTML se nikalo — ek hi source of truth
 const html = fs.readFileSync(__dirname + '/../games/demo/index.html', 'utf8');
 const mapMatch = html.match(/var MAP = \[([\s\S]*?)\];/);
-const MAP = eval('[' + mapMatch[1] + ']');
+if (!mapMatch) throw new Error('Demo MAP declaration not found');
+const MAP = mapMatch[1].split('\n').map(line => line.trim()).filter(Boolean).map(line => {
+  const match = line.match(/^'([^']*)',?$/);
+  if (!match) throw new Error('Unexpected MAP row syntax: ' + line);
+  return match[1];
+});
 
 console.log('=== level ===');
 ok('12 row', MAP.length === 12, MAP.length);

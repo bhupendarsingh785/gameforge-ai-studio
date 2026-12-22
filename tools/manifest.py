@@ -15,6 +15,7 @@ import sys
 import json
 import hashlib
 import fnmatch
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -74,9 +75,10 @@ def sha(path):
 
 def cmd_build():
     files = collect()
+    package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
     data = {
         "project": "gameforge-ai-studio",
-        "version": "0.1.0",
+        "version": package.get("version", "0.0.0"),
         "file_count": len(files),
         "files": files,
     }
@@ -93,34 +95,58 @@ def cmd_check():
     if not MANIFEST.exists() or not SUMS.exists():
         print("manifest nahi — pehle banao")
         return 2
-    data = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    files = collect()
-    listed = set(data["files"])
-    actual = set(files)
-    missing = listed - actual
-    extra = actual - listed
-    bad = 0
-    for ln in SUMS.read_text(encoding="utf-8").splitlines():
-        if not ln.strip():
-            continue
-        want, rel = ln.split("  ", 1)
-        p = ROOT / rel
-        if not p.exists():
-            print(f"  GAYAB  {rel}")
+    try:
+        data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        files = collect()
+        if data.get("project") != "gameforge-ai-studio":
+            raise ValueError("wrong project name")
+        listed_list = data.get("files")
+        if not isinstance(listed_list, list) or len(listed_list) != len(set(listed_list)):
+            raise ValueError("manifest files must be a unique list")
+        listed = set(listed_list)
+        actual = set(files)
+        missing = listed - actual
+        extra = actual - listed
+        sums = {}
+        for line in SUMS.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            want, rel = line.split("  ", 1)
+            if not re.fullmatch(r"[0-9a-f]{64}", want):
+                raise ValueError(f"invalid SHA-256 for {rel}")
+            if rel in sums:
+                raise ValueError(f"duplicate checksum entry: {rel}")
+            candidate = (ROOT / rel).resolve()
+            if ROOT.resolve() not in candidate.parents:
+                raise ValueError(f"path escapes project root: {rel}")
+            sums[rel] = want
+        sum_paths = set(sums)
+        bad = 0
+        for rel in sorted(actual):
+            if rel not in sums:
+                print(f"  CHECKSUM GAYAB  {rel}")
+                bad += 1
+            elif sha(ROOT / rel) != sums[rel]:
+                print(f"  BADLA  {rel}")
+                bad += 1
+        for rel in sorted(sum_paths - actual):
+            print(f"  CHECKSUM EXTRA  {rel}")
             bad += 1
-        elif sha(p) != want:
-            print(f"  BADLA  {rel}")
-            bad += 1
-    if missing or extra or bad:
-        for m in list(missing)[:5]:
-            print(f"  manifest me hai, disk par nahi: {m}")
-        for e in list(extra)[:5]:
-            print(f"  disk par hai, manifest me nahi: {e}")
-        print(f"❌ manifest jhooth bol raha hai ({len(missing)} missing, "
-              f"{len(extra)} extra, {bad} badla)")
-        return 1
-    print(f"✅ {len(files)} file, SHA256 sab match, junk 0")
-    return 0
+        if missing or extra or bad:
+            for m in sorted(missing)[:10]:
+                print(f"  manifest me hai, disk par nahi: {m}")
+            for e in sorted(extra)[:10]:
+                print(f"  disk par hai, manifest me nahi: {e}")
+            print(f"❌ manifest mismatch ({len(missing)} missing, {len(extra)} extra, {bad} checksum issues)")
+            return 1
+        if data.get("file_count") != len(actual):
+            print(f"❌ file_count mismatch: {data.get('file_count')} != {len(actual)}")
+            return 1
+        print(f"✅ {len(files)} file, SHA256 sab match, junk 0")
+        return 0
+    except (ValueError, KeyError, json.JSONDecodeError) as exc:
+        print(f"❌ invalid manifest/checksum: {exc}")
+        return 2
 
 
 def main():
