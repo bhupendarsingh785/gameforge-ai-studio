@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.20.0
+**Version:** 0.21.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,44 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Robot intelligence — asli engineering
+
+**Research:** teen peer-reviewed female android papers.
+
+| robot | DOF | khaas |
+|---|---|---|
+| **EveR-2** (KITECH 2008) | **59** | 165 cm, 60 kg, 6 emotions, lip sync |
+| **ERICA** (ERATO 2016) | 44 (19 controllable) | pneumatic, **500+ speech tags** |
+| **Yui** (arXiv 2312.06310) | 28 actuation points | **wire-driven** face, differential neck |
+
+**DOF budget (EveR-2, verified sum = 59):**
+
+```
+face 22  neck 3  arm 6×2  hand 4×2
+torso 2  hip 3×2  knee 1×2  ankle 2×2
+```
+
+`tools/robot_budget.py` — DOF, torque, power, battery nikaltа hai:
+
+```
+hip 41.18 Nm (sabse strong)  shoulder 10.68  knee 14.82
+total 166 Nm | walk 64 W | 500 Wh -> 6.28 h
+```
+
+**Sabse zaroori sabak — actuation ke do tareeke:**
+
+- **Pneumatic** (ERICA) — chup, par slow. Servo valve, 20 Hz serial.
+- **Wire-driven** (Yui) — motor se taar kheencho, skin **elasticity se**
+  khud wapas aati hai. 21 motor se **28 actuation point** — ek motor
+  aage-peeche ghoom kar do taar kheenchta hai.
+
+**Differential linkage** (Yui ka neck): do actuator → 3 DOF.
+average = pitch, difference = roll. Zyada torque, kam jagah.
+
+**Safety — watchdog:** control loop me har 100 ms timer reset. Na ho to
+motors band. Bina iske ek software hang se robot insaan ko chot pahuncha
+sakta hai.
 
 ## GitHub se multi-domain collection
 

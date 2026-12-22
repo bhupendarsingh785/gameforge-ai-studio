@@ -3364,7 +3364,382 @@
   "error": "rate limit — 1 hour baad try karo"
  },
  "robotics": {
-  "error": "rate limit — 1 hour baad try karo"
+  "repos": [
+   {
+    "repo": "AtsushiSakai/PythonRobotics",
+    "stars": 31171,
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "desc": "Python sample codes and textbook for robotics algorithms.",
+    "url": "https://github.com/AtsushiSakai/PythonRobotics",
+    "topics": [
+     "algorithm",
+     "animation",
+     "autonomous-driving",
+     "autonomous-navigation",
+     "autonomous-vehicles",
+     "control"
+    ],
+    "query": "slam"
+   },
+   {
+    "repo": "Genesis-Embodied-AI/genesis-world",
+    "stars": 30508,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Simulation platform for general-purpose robotics & embodied AI learning.",
+    "url": "https://github.com/Genesis-Embodied-AI/genesis-world",
+    "topics": [],
+    "query": "robot simulation"
+   },
+   {
+    "repo": "Robbyant/lingbot-map",
+    "stars": 19704,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "[ECCV 2026 Best Paper Award Candidate] LingBot-Map: Geometric Context Transformer for Streaming 3D Reconstruction",
+    "url": "https://github.com/Robbyant/lingbot-map",
+    "topics": [
+     "3d-reconstruction",
+     "3d-vision",
+     "computer-vision",
+     "multi-view-stereo",
+     "reconstruction",
+     "slam"
+    ],
+    "query": "slam"
+   },
+   {
+    "repo": "bulletphysics/bullet3",
+    "stars": 15010,
+    "lang": "C++",
+    "license": "NOASSERTION",
+    "desc": "Bullet Physics SDK: real-time collision detection and multi-physics simulation for VR, games, visual effects, robotics, machine learning etc.",
+    "url": "https://github.com/bulletphysics/bullet3",
+    "topics": [
+     "computer-animation",
+     "game-development",
+     "kinematics",
+     "pybullet",
+     "reinforcement-learning",
+     "robotics"
+    ],
+    "query": "robot simulation"
+   },
+   {
+    "repo": "makerspet/oomwoo",
+    "stars": 13458,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Open-source vacuum robot cleaner",
+    "url": "https://github.com/makerspet/oomwoo",
+    "topics": [
+     "3d-printing",
+     "arduino",
+     "diy-electronics",
+     "diy-project",
+     "esp32",
+     "esp32-arduino"
+    ],
+    "query": "slam"
+   },
+   {
+    "repo": "raulmur/ORB_SLAM2",
+    "stars": 10285,
+    "lang": "C++",
+    "license": "NOASSERTION",
+    "desc": "Real-Time SLAM for Monocular, Stereo and RGB-D Cameras, with Loop Detection and Relocalization Capabilities",
+    "url": "https://github.com/raulmur/ORB_SLAM2",
+    "topics": [],
+    "query": "slam"
+   },
+   {
+    "repo": "UZ-SLAMLab/ORB_SLAM3",
+    "stars": 9327,
+    "lang": "C++",
+    "license": "GPL-3.0",
+    "desc": "ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial and Multi-Map SLAM",
+    "url": "https://github.com/UZ-SLAMLab/ORB_SLAM3",
+    "topics": [
+     "slam-algorithms"
+    ],
+    "query": "slam"
+   },
+   {
+    "repo": "amusi/Deep-Learning-Interview-Book",
+    "stars": 8972,
+    "lang": null,
+    "license": "NONE",
+    "desc": "深度学习面试宝典（含数学、机器学习、深度学习、计算机视觉、自然语言处理和SLAM等方向）",
+    "url": "https://github.com/amusi/Deep-Learning-Interview-Book",
+    "topics": [
+     "computer-vision",
+     "deep-learning",
+     "interview",
+     "machine-learning",
+     "natural-language-processing",
+     "recommendation-system"
+    ],
+    "query": "slam"
+   },
+   {
+    "repo": "Ewenwan/MVision",
+    "stars": 8807,
+    "lang": "C++",
+    "license": "NONE",
+    "desc": "机器人视觉 移动机器人 VS-SLAM ORB-SLAM2 深度学习目标检测 yolov3 行为检测 opencv  PCL 机器学习 无人驾驶",
+    "url": "https://github.com/Ewenwan/MVision",
+    "topics": [
+     "cnn",
+     "deep-learning",
+     "machine-vision",
+     "opencv",
+     "pcl",
+     "robot"
+    ],
+    "query": "slam"
+   },
+   {
+    "repo": "cartographer-project/cartographer",
+    "stars": 8039,
+    "lang": "C++",
+    "license": "Apache-2.0",
+    "desc": "Cartographer is a system that provides real-time simultaneous localization and mapping (SLAM) in 2D and 3D across multiple platforms and sensor configurations.",
+    "url": "https://github.com/cartographer-project/cartographer",
+    "topics": [
+     "localization",
+     "mapping",
+     "robotics",
+     "self-driving",
+     "slam"
+    ],
+    "query": "slam"
+   },
+   {
+    "repo": "NVIDIA/warp",
+    "stars": 7483,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "A Python framework for GPU-accelerated simulation, robotics, and machine learning.",
+    "url": "https://github.com/NVIDIA/warp",
+    "topics": [
+     "cuda",
+     "differentiable-programming",
+     "gpu",
+     "gpu-acceleration",
+     "nvidia",
+     "nvidia-warp"
+    ],
+    "query": "robot simulation"
+   },
+   {
+    "repo": "PetoiCamp/OpenCat-Quadruped-Robot",
+    "stars": 5667,
+    "lang": "C++",
+    "license": "MIT",
+    "desc": "An open source quadruped robot pet framework for developing Boston Dynamics-style four-legged robots that are perfect for STEM, coding & robotics education, IoT",
+    "url": "https://github.com/PetoiCamp/OpenCat-Quadruped-Robot",
+    "topics": [
+     "ai",
+     "arduino",
+     "block-coding",
+     "education",
+     "iot",
+     "legged-robot"
+    ],
+    "query": "robot simulation"
+   },
+   {
+    "repo": "dimensionalOS/dimos",
+    "stars": 4886,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Dimensional is the agentic operating system for physical space. Command humanoids, quadrupeds, drones, and other hardware platforms in natural language and buil",
+    "url": "https://github.com/dimensionalOS/dimos",
+    "topics": [
+     "ai-agents",
+     "embodied-ai",
+     "humanoid",
+     "llm",
+     "manipulation",
+     "mcp"
+    ],
+    "query": "robot simulation"
+   },
+   {
+    "repo": "cyberbotics/webots",
+    "stars": 4839,
+    "lang": "C++",
+    "license": "Apache-2.0",
+    "desc": "Webots Robot Simulator",
+    "url": "https://github.com/cyberbotics/webots",
+    "topics": [
+     "3d-engine",
+     "ai",
+     "autonomous-vehicles",
+     "computer-vision",
+     "fluid-dynamics",
+     "multi-platform"
+    ],
+    "query": "robot simulation"
+   },
+   {
+    "repo": "NVIDIA/skills",
+    "stars": 4584,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Agent Skills and plugins for NVIDIA products — install into Claude Code, Codex, and other coding agents to run Physical AI, robotics, simulation, CUDA, and RAG ",
+    "url": "https://github.com/NVIDIA/skills",
+    "topics": [
+     "agent-skills",
+     "agentic-ai",
+     "ai-agents",
+     "claude-code",
+     "codex",
+     "coding-agents"
+    ],
+    "query": "robot simulation"
+   },
+   {
+    "repo": "ai-winter/ros_motion_planning",
+    "stars": 3636,
+    "lang": "C++",
+    "license": "GPL-3.0",
+    "desc": "Motion planning and Navigation of AGV/AMR：ROS planner plugin implementation of A*, JPS, D*, LPA*, D* Lite, Theta*, RRT, RRT*, RRT-Connect, Informed RRT*, ACO, P",
+    "url": "https://github.com/ai-winter/ros_motion_planning",
+    "topics": [
+     "artificial-potential-field",
+     "astar",
+     "autonomous-vehicles",
+     "dstar-lite",
+     "jump-point-search",
+     "lpa-star"
+    ],
+    "query": "motion planning"
+   },
+   {
+    "repo": "mani-skill/ManiSkill",
+    "stars": 3611,
+    "lang": "Python",
+    "license": "Apache-2.0",
+    "desc": "Manipulation Skill Framework, an open source GPU parallelized robotics simulator and benchmark",
+    "url": "https://github.com/mani-skill/ManiSkill",
+    "topics": [
+     "embodied-ai",
+     "reinforcement-learning",
+     "robot-learning",
+     "robot-manipulation",
+     "robotics",
+     "simulation"
+    ],
+    "query": "robot simulation"
+   },
+   {
+    "repo": "zhm-real/MotionPlanning",
+    "stars": 2768,
+    "lang": "Python",
+    "license": "NONE",
+    "desc": "Motion planning algorithms commonly used on autonomous vehicles. (path planning + path tracking)",
+    "url": "https://github.com/zhm-real/MotionPlanning",
+    "topics": [
+     "autonomous-vehicles",
+     "frenet-frames",
+     "front-wheel-feedback",
+     "hybrid-astar",
+     "lqr",
+     "motion-planning-algorithms"
+    ],
+    "query": "motion planning"
+   },
+   {
+    "repo": "ompl/ompl",
+    "stars": 2234,
+    "lang": "C++",
+    "license": "NOASSERTION",
+    "desc": "The Open Motion Planning Library (OMPL)",
+    "url": "https://github.com/ompl/ompl",
+    "topics": [
+     "motion-planning",
+     "robotics"
+    ],
+    "query": "motion planning"
+   },
+   {
+    "repo": "moveit/moveit1",
+    "stars": 2099,
+    "lang": "C++",
+    "license": "BSD-3-Clause",
+    "desc": ":robot: The MoveIt motion planning framework",
+    "url": "https://github.com/moveit/moveit1",
+    "topics": [],
+    "query": "motion planning"
+   },
+   {
+    "repo": "roboticslibrary/rl",
+    "stars": 1222,
+    "lang": "C++",
+    "license": "BSD-2-Clause",
+    "desc": "The Robotics Library (RL) is a self-contained C++ library for rigid body kinematics and dynamics, motion planning, and control.",
+    "url": "https://github.com/roboticslibrary/rl",
+    "topics": [
+     "c-plus-plus",
+     "collision-detection",
+     "dynamics",
+     "hardware-abstraction",
+     "kinematics",
+     "motion-planning"
+    ],
+    "query": "motion planning"
+   },
+   {
+    "repo": "ai-winter/python_motion_planning",
+    "stars": 1119,
+    "lang": "Python",
+    "license": "GPL-3.0",
+    "desc": "Motion planning(Path Planning and Trajectory Planning/Tracking) of AGV/AMR：python implementation of Dijkstra, A*, JPS, D*, LPA*, D* Lite, (Lazy)Theta*, RRT, RRT",
+    "url": "https://github.com/ai-winter/python_motion_planning",
+    "topics": [
+     "a-star",
+     "artificial-potential-field",
+     "autonomous-vehicles",
+     "bezier-curve",
+     "d-star",
+     "d-star-lite"
+    ],
+    "query": "motion planning"
+   },
+   {
+    "repo": "eleurent/phd-bibliography",
+    "stars": 982,
+    "lang": null,
+    "license": "NONE",
+    "desc": "References on Optimal Control, Reinforcement Learning and Motion Planning",
+    "url": "https://github.com/eleurent/phd-bibliography",
+    "topics": [
+     "bibliography",
+     "motion-planning",
+     "optimal-control",
+     "reinforcement-learning",
+     "robust-control"
+    ],
+    "query": "motion planning"
+   },
+   {
+    "repo": "hungpham2511/toppra",
+    "stars": 956,
+    "lang": "Python",
+    "license": "MIT",
+    "desc": "robotic motion planning library",
+    "url": "https://github.com/hungpham2511/toppra",
+    "topics": [
+     "motion-planning",
+     "robotics",
+     "robotics-algorithms",
+     "topp"
+    ],
+    "query": "motion planning"
+   }
+  ]
  },
  "science": {
   "error": "rate limit — 1 hour baad try karo"

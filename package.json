@@ -1,18 +1,19 @@
 {
   "name": "gameforge-ai-studio",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "description": "AI-assisted game creation: 2D browser engine + typed project schema, safe agent tools, Godot generation, build planning",
   "scripts": {
     "test": "node tests/test_game.js && node tests/test_forge.js && node tests/test_advanced.js && node tests/test_anim_steer.js && node tests/test_regressions.js && node tests/test_input.js && node tests/test_platform_nav.js && node tests/test_feel.js && node tests/test_loop.js && node tests/test_audio.js && node tests/test_sprite.js && node tests/test_determinism.js && node tests/test_properties.js && node tests/test_tickrate.js && node tests/test_crossplatform.js",
     "serve": "python3 -m http.server 8000",
     "verify": "python3 tools/manifest.py --check",
-    "test:python": "python3 -m unittest tests.test_project_pipeline tests.test_extended_pipeline tests.test_godot_gen tests.test_godot_runtime tests.test_genres tests.test_leveldesign tests.test_playtest tests.test_wfc tests.test_ghcollect -v",
+    "test:python": "python3 -m unittest tests.test_project_pipeline tests.test_extended_pipeline tests.test_godot_gen tests.test_godot_runtime tests.test_genres tests.test_leveldesign tests.test_playtest tests.test_wfc tests.test_ghcollect tests.test_robot -v",
     "test:all": "npm test && npm run test:python && npm run audit",
     "validate:2d": "python3 -m gameforge.cli validate examples/spec-2d.json",
     "generate:2d": "python3 -m gameforge.cli generate examples/spec-2d.json --out /tmp/gameforge-2d-demo",
     "audit": "python3 tools/audit.py",
     "review": "python3 -m gameforge.cli review examples/spec-2d.json",
-    "collect": "python3 tools/ghcollect.py"
+    "collect": "python3 tools/ghcollect.py",
+    "robot": "python3 tools/robot_budget.py"
   },
   "license": "MIT",
   "private": true

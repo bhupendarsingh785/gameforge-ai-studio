@@ -1,7 +1,7 @@
 # GitHub collected — 2026-12-22
 
 Multi-domain collection. Har domain me top repos, stars ke hisaab se.
-**Total: 213 repos**
+**Total: 237 repos**
 
 
 ## 3d (24)
@@ -95,7 +95,21 @@ Multi-domain collection. Har domain me top repos, stars ke hisaab se.
 | 18,844 | `MemoriLabs/Memori` | Python | NOASSERTION | Memori is agent-native memory infrastructure. A LLM-agnostic layer tha |
 | 17,279 | `AgriciDaniel/claude-obsidian` | Python | MIT | Self-organizing AI second brain for Obsidian + Claude Code. Drop any s |
 
-## robotics — ❌ rate limit — 1 hour baad try karo
+## robotics (24)
+
+| stars | repo | lang | license | kya |
+|---|---|---|---|---|
+| 31,171 | `AtsushiSakai/PythonRobotics` | Python | NOASSERTION | Python sample codes and textbook for robotics algorithms. |
+| 30,508 | `Genesis-Embodied-AI/genesis-world` | Python | Apache-2.0 | Simulation platform for general-purpose robotics & embodied AI learnin |
+| 19,704 | `Robbyant/lingbot-map` | Python | Apache-2.0 | [ECCV 2026 Best Paper Award Candidate] LingBot-Map: Geometric Context  |
+| 15,010 | `bulletphysics/bullet3` | C++ | NOASSERTION | Bullet Physics SDK: real-time collision detection and multi-physics si |
+| 13,458 | `makerspet/oomwoo` | Python | Apache-2.0 | Open-source vacuum robot cleaner |
+| 10,285 | `raulmur/ORB_SLAM2` | C++ | NOASSERTION | Real-Time SLAM for Monocular, Stereo and RGB-D Cameras, with Loop Dete |
+| 9,327 | `UZ-SLAMLab/ORB_SLAM3` | C++ | GPL-3.0 | ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial |
+| 8,972 | `amusi/Deep-Learning-Interview-Book` | - | **NONE** | 深度学习面试宝典（含数学、机器学习、深度学习、计算机视觉、自然语言处理和SLAM等方向） |
+| 8,807 | `Ewenwan/MVision` | C++ | **NONE** | 机器人视觉 移动机器人 VS-SLAM ORB-SLAM2 深度学习目标检测 yolov3 行为检测 opencv  PCL 机器学习 无人 |
+| 8,039 | `cartographer-project/cartographer` | C++ | Apache-2.0 | Cartographer is a system that provides real-time simultaneous localiza |
+
 ## science — ❌ rate limit — 1 hour baad try karo
 ## training (24)
 
