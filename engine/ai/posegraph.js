@@ -1,0 +1,373 @@
+/**
+ * posegraph.js — pose graph optimization (g2o / GTSAM jaisa).
+ *
+ * ## Kyun yeh chahiye
+ *
+ * Mera loop closure abhi `R` aadha karke EKF update karta hai — woh **hack**
+ * hai. Asli SLAM poora **pose graph optimize** karta hai: saari poses aur
+ * saare constraints ek saath solve hote hain, taaki loop closure se poora
+ * raasta sudhre, sirf aakhri pose nahi.
+ *
+ * ## Research
+ *
+ * - `g2o` (Rainer Kümmerle) — general graph optimization, SLAM ka standard
+ * - `GTSAM` (Georgia Tech) — factor graphs
+ * - Grisetti et al. "A Tutorial on Graph-Based SLAM" (IEEE ITSC 2010)
+ *
+ * ## Model
+ *
+ * **Node** = robot ki pose (x, y, θ) ek waqt par
+ * **Edge** = do poses ke beech **relative measurement**
+ *   - odometry edge: "main 1 m aage chala" (par noise hai)
+ *   - loop edge:    "main yahan pehle aaya tha" (yeh drift theek karta hai)
+ *
+ * ## Error
+ *
+ * Har edge ka error:
+ *   e_ij = t_ij⁻¹ · (T_i⁻¹ · T_j)
+ *
+ * Matlab: "jo maine naapa" vs "jo graph kehta hai" ka farak.
+ *
+ * ## Solve
+ *
+ * Gauss-Newton:
+ *   H = Σ Jᵀ Ω J          (information matrix)
+ *   b = Σ Jᵀ Ω e
+ *   H dx = -b             (sparse linear solve)
+ *   x ← x ⊞ dx            (poses update)
+ *
+ * Levenberg-Marquardt: `H + λI` — jab step bura ho to λ badhao.
+ *
+ * ## Kyun yeh behtar hai EKF se
+ *
+ * EKF-SLAM O(N²) memory leta hai aur **linearization ek hi baar** karta hai.
+ * Pose graph **sparse** hai (O(N)) aur **dobara linearize** karta hai —
+ * isliye bade map par behtar.
+ */
+(function (root) {
+  'use strict';
+
+  function wrap(a) {
+    while (a > Math.PI) a -= 2 * Math.PI;
+    while (a < -Math.PI) a += 2 * Math.PI;
+    return a;
+  }
+
+  /** 3x3 identity / zero helpers */
+  function I3() {
+    return [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  }
+  function Z3() {
+    return [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+  }
+
+  function mul3(A, B) {
+    var C = Z3();
+    for (var i = 0; i < 3; i++)
+      for (var j = 0; j < 3; j++) {
+        var s = 0;
+        for (var k = 0; k < 3; k++) s += A[i][k] * B[k][j];
+        C[i][j] = s;
+      }
+    return C;
+  }
+
+  function add3(A, B, sign) {
+    var C = Z3();
+    for (var i = 0; i < 3; i++)
+      for (var j = 0; j < 3; j++) C[i][j] = A[i][j] + sign * B[i][j];
+    return C;
+  }
+
+  function inv3(M) {
+    var d = M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1])
+          - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0])
+          + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]);
+    if (Math.abs(d) < 1e-12) return null;
+    var R = Z3();
+    R[0][0] = (M[1][1] * M[2][2] - M[1][2] * M[2][1]) / d;
+    R[0][1] = (M[0][2] * M[2][1] - M[0][1] * M[2][2]) / d;
+    R[0][2] = (M[0][1] * M[1][2] - M[0][2] * M[1][1]) / d;
+    R[1][0] = (M[1][2] * M[2][0] - M[1][0] * M[2][2]) / d;
+    R[1][1] = (M[0][0] * M[2][2] - M[0][2] * M[2][0]) / d;
+    R[1][2] = (M[0][2] * M[1][0] - M[0][0] * M[1][2]) / d;
+    R[2][0] = (M[1][0] * M[2][1] - M[1][1] * M[2][0]) / d;
+    R[2][1] = (M[0][1] * M[2][0] - M[0][0] * M[2][1]) / d;
+    R[2][2] = (M[0][0] * M[1][1] - M[0][1] * M[1][0]) / d;
+    return R;
+  }
+
+  /** Pose (x,y,th) -> 3x3 homogeneous */
+  function toMat(p) {
+    var c = Math.cos(p.th), s = Math.sin(p.th);
+    return [[c, -s, p.x], [s, c, p.y], [0, 0, 1]];
+  }
+
+  /** 3x3 -> pose */
+  function toPose(M) {
+    return { x: M[0][2], y: M[1][2], th: wrap(Math.atan2(M[1][0], M[0][0])) };
+  }
+
+  /** Do poses ke beech relative transform: T_i^-1 * T_j */
+  function between(a, b) {
+    var Ma = toMat(a), Mb = toMat(b);
+    var Ia = inv3(Ma);
+    if (!Ia) return null;
+    return toPose(mul3(Ia, Mb));
+  }
+
+  /**
+   * @param {object} o {maxIter, lambda, tol}
+   */
+  function PoseGraph(o) {
+    o = o || {};
+    this.nodes = [];          // [{x,y,th,fixed}]
+    this.edges = [];          // [{i, j, dx, dy, dth, info(3x3), type}]
+    this.maxIter = o.maxIter === undefined ? 30 : o.maxIter;
+    this.lambda = o.lambda === undefined ? 1e-3 : o.lambda;
+    this.tol = o.tol === undefined ? 1e-6 : o.tol;
+    this.iterations = 0;
+    this.lastChi2 = 0;
+  }
+
+  /** Naya pose jodo. Pehla pose fixed hota hai (gauge freedom). */
+  PoseGraph.prototype.addNode = function (x, y, th, fixed) {
+    this.nodes.push({ x: x || 0, y: y || 0, th: th || 0,
+                      fixed: fixed === undefined ? this.nodes.length === 0 : fixed });
+    return this.nodes.length - 1;
+  };
+
+  /**
+   * Constraint jodo.
+   * @param {number} i, j   node indices
+   * @param {number} dx,dy,dth  relative measurement (i se j)
+   * @param {object} o      {info: [3x3] ya {sx,sy,sth}, type}
+   */
+  PoseGraph.prototype.addEdge = function (i, j, dx, dy, dth, o) {
+    o = o || {};
+    var info = o.info;
+    if (!info) {
+      var sx = o.sx === undefined ? 1 : o.sx;
+      var sy = o.sy === undefined ? 1 : o.sy;
+      var sth = o.sth === undefined ? 1 : o.sth;
+      info = [[1 / (sx * sx), 0, 0],
+              [0, 1 / (sy * sy), 0],
+              [0, 0, 1 / (sth * sth)]];
+    }
+    this.edges.push({ i: i, j: j, dx: dx, dy: dy, dth: dth,
+                      info: info, type: o.type || 'odom' });
+    return this.edges.length - 1;
+  };
+
+  /** Ek edge ka error vector. */
+  PoseGraph.prototype.edgeError = function (e) {
+    var a = this.nodes[e.i], b = this.nodes[e.j];
+    var pred = between(a, b);
+    if (!pred) return null;
+    var z = { x: e.dx, y: e.dy, th: e.dth };
+    // e = z^-1 * pred  (ya pred - z, chhote angle ke liye)
+    var Iz = inv3(toMat(z));
+    if (!Iz) return null;
+    var M = mul3(Iz, toMat(pred));
+    var err = toPose(M);
+    return [err.x, err.y, wrap(err.th)];
+  };
+
+  /** Poora chi² — kitna bura hai graph. */
+  PoseGraph.prototype.chi2 = function () {
+    var total = 0;
+    for (var k = 0; k < this.edges.length; k++) {
+      var e = this.edgeError(this.edges[k]);
+      if (!e) continue;
+      var inf = this.edges[k].info;
+      for (var a = 0; a < 3; a++)
+        for (var b = 0; b < 3; b++) total += e[a] * inf[a][b] * e[b];
+    }
+    this.lastChi2 = total;
+    return total;
+  };
+
+  /**
+   * Gauss-Newton / Levenberg-Marquardt se optimize.
+   *
+   * Sparse H ko dense rakh raha hoon (chhote graph ke liye theek).
+   * Bade graph ke liye sparse solver chahiye (Eigen/g2o).
+   */
+  PoseGraph.prototype.optimize = function () {
+    var n = this.nodes.length;
+    if (n < 2) return this.chi2();
+    var dim = 3 * n;
+    var lambda = this.lambda;
+
+    for (var it = 0; it < this.maxIter; it++) {
+      var H = [];
+      var b = [];
+      for (var r = 0; r < dim; r++) {
+        H.push(new Array(dim).fill(0));
+        b.push(0);
+      }
+
+      // har edge ka contribution
+      for (var k = 0; k < this.edges.length; k++) {
+        var e = this.edges[k];
+        var err = this.edgeError(e);
+        if (!err) continue;
+        var J = this._jacobian(e);
+        if (!J) continue;
+        var inf = e.info;
+
+        // JtOmega (3 x 6)
+        var JtO = Z3();
+        // pehle JtOmega = info * J  (3x6) -> hum alag karte hain
+        // JtOmega = info * J  (3 x 6)
+        // BUG tha: inner loop `c < 3` tha, par state 6 dimension ka hai.
+        // Isliye state ke aakhri 3 column (node j) kabhi bharte hi nahi the
+        // aur H[3][3] = 0 aa jaata tha — optimizer node j ko hilata hi nahi.
+        var JtOi = [];
+        for (var a = 0; a < 3; a++) {
+          var row = new Array(6).fill(0);
+          for (var c = 0; c < 6; c++) {
+            var s = 0;
+            for (var d = 0; d < 3; d++) s += inf[a][d] * J[d][c];
+            row[c] = s;
+          }
+          JtOi.push(row);
+        }
+
+        // b += JtOi * err  (6)
+        var bi = new Array(6).fill(0);
+        for (var a2 = 0; a2 < 6; a2++) {
+          var s2 = 0;
+          for (var c2 = 0; c2 < 3; c2++) s2 += JtOi[c2][a2] * err[c2];
+          bi[a2] = s2;
+        }
+
+        // H += JtOi * J  (6x6)
+        var Hi = [];
+        for (var a3 = 0; a3 < 6; a3++) {
+          var row3 = new Array(6).fill(0);
+          for (var b3 = 0; b3 < 6; b3++) {
+            var s3 = 0;
+            for (var c3 = 0; c3 < 3; c3++) s3 += JtOi[c3][a3] * J[c3][b3];
+            row3[b3] = s3;
+          }
+          Hi.push(row3);
+        }
+
+        // scatter 6x6 -> dim x dim
+        var idx = [3 * e.i, 3 * e.i + 1, 3 * e.i + 2,
+                   3 * e.j, 3 * e.j + 1, 3 * e.j + 2];
+        for (var a4 = 0; a4 < 6; a4++)
+          for (var b4 = 0; b4 < 6; b4++)
+            H[idx[a4]][idx[b4]] += Hi[a4][b4];
+        for (var a5 = 0; a5 < 6; a5++) b[idx[a5]] += bi[a5];
+      }
+
+      // fixed nodes — unke liye bada diagonal
+      for (var f = 0; f < n; f++) {
+        if (!this.nodes[f].fixed) continue;
+        for (var d2 = 0; d2 < 3; d2++) {
+          H[3 * f + d2][3 * f + d2] += 1e9;
+          b[3 * f + d2] = 0;
+        }
+      }
+
+      // LM damping
+      for (var d3 = 0; d3 < dim; d3++) H[d3][d3] += lambda;
+
+      var dx = solve(H, b.map(function (v) { return -v; }));
+      if (!dx) { lambda *= 10; continue; }
+
+      // step lagao
+      var old = this.nodes.map(function (p) { return { x: p.x, y: p.y, th: p.th }; });
+      var before = this.chi2();
+      for (var p2 = 0; p2 < n; p2++) {
+        if (this.nodes[p2].fixed) continue;
+        this.nodes[p2].x += dx[3 * p2];
+        this.nodes[p2].y += dx[3 * p2 + 1];
+        this.nodes[p2].th = wrap(this.nodes[p2].th + dx[3 * p2 + 2]);
+      }
+      var after = this.chi2();
+
+      if (after < before) {
+        lambda = Math.max(1e-9, lambda * 0.5);
+        this.iterations = it + 1;
+        if (before - after < this.tol) break;
+      } else {
+        // step bura — wapas, lambda badhao
+        for (var p3 = 0; p3 < n; p3++) {
+          this.nodes[p3].x = old[p3].x;
+          this.nodes[p3].y = old[p3].y;
+          this.nodes[p3].th = old[p3].th;
+        }
+        lambda *= 10;
+        if (lambda > 1e8) break;
+      }
+    }
+    return this.chi2();
+  };
+
+  /** Numerical Jacobian (3x6) — analytic se kam error-prone. */
+  PoseGraph.prototype._jacobian = function (e) {
+    var eps = 1e-6;
+    var J = [];
+    for (var a = 0; a < 3; a++) J.push(new Array(6).fill(0));
+    var base = this.edgeError(e);
+    if (!base) return null;
+
+    var savedI = { x: this.nodes[e.i].x, y: this.nodes[e.i].y, th: this.nodes[e.i].th };
+    var savedJ = { x: this.nodes[e.j].x, y: this.nodes[e.j].y, th: this.nodes[e.j].th };
+
+    for (var d = 0; d < 6; d++) {
+      var node = d < 3 ? e.i : e.j;
+      var comp = d % 3;
+      var key = comp === 0 ? 'x' : (comp === 1 ? 'y' : 'th');
+      this.nodes[node][key] += eps;
+      var pert = this.edgeError(e);
+      this.nodes[node][key] -= eps;
+      if (!pert) continue;
+      for (var a2 = 0; a2 < 3; a2++) {
+        var diff = pert[a2] - base[a2];
+        if (a2 === 2) diff = wrap(diff);
+        J[a2][d] = diff / eps;
+      }
+    }
+    this.nodes[e.i].x = savedI.x; this.nodes[e.i].y = savedI.y; this.nodes[e.i].th = savedI.th;
+    this.nodes[e.j].x = savedJ.x; this.nodes[e.j].y = savedJ.y; this.nodes[e.j].th = savedJ.th;
+    return J;
+  };
+
+  /** Dense linear solve — Gauss elimination with pivoting. */
+  function solve(A, b) {
+    var n = b.length;
+    var M = [];
+    for (var i = 0; i < n; i++) M.push(A[i].slice().concat([b[i]]));
+    for (var col = 0; col < n; col++) {
+      var piv = col;
+      for (var r = col + 1; r < n; r++)
+        if (Math.abs(M[r][col]) > Math.abs(M[piv][col])) piv = r;
+      if (Math.abs(M[piv][col]) < 1e-14) return null;
+      var t = M[col]; M[col] = M[piv]; M[piv] = t;
+      var d = M[col][col];
+      for (var j = col; j <= n; j++) M[col][j] /= d;
+      for (var r2 = 0; r2 < n; r2++) {
+        if (r2 === col) continue;
+        var f = M[r2][col];
+        if (f === 0) continue;
+        for (var j2 = col; j2 <= n; j2++) M[r2][j2] -= f * M[col][j2];
+      }
+    }
+    var x = [];
+    for (var i2 = 0; i2 < n; i2++) x.push(M[i2][n]);
+    return x;
+  }
+
+  PoseGraph.prototype.poses = function () {
+    return this.nodes.map(function (p) { return { x: p.x, y: p.y, th: p.th }; });
+  };
+
+  var api = { PoseGraph: PoseGraph, between: between, wrap: wrap, solve: solve };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.GFPoseGraph = api;
+
+})(typeof window !== 'undefined' ? window : this);

@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.28.0
+**Version:** 0.29.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,29 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Pose graph optimization — asli SLAM
+
+Loop closure ka `R/2` hack nahi — **Gauss-Newton** se poora graph solve.
+Research: `g2o` (Kümmerle), `GTSAM`, Grisetti "A Tutorial on Graph-Based SLAM".
+
+```
+e_ij = t_ij⁻¹ · (T_i⁻¹ · T_j)      H = Σ Jᵀ Ω J
+H dx = -b                           x ← x ⊞ dx   (LM: H + λI)
+```
+
+**Naapa hua** — 16 pose square, noisy odometry + loop edge:
+
+```
+chi²:        178.7  →  0.01     (17000× kam)
+pose error:  5.04 m →  1.10 m   (78% kam)
+```
+
+**ASLI BUG — ek character:** `JtOmega = info · J` ka inner loop `c < 3`
+tha, par state **6 dimension** ka hai. Node `j` ke columns **kabhi bharte
+hi nahi the** → `H[3][3] = 0` → optimizer node `j` ko **hilata hi nahi**.
+
+`3` → `6` kiya: chi² `0.21 → 0.01`, error `2.12 → 1.10 m`.
 
 ## Data association + loop closure
 

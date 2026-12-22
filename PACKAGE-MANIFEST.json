@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
-  "version": "0.28.0",
-  "file_count": 122,
+  "version": "0.29.0",
+  "file_count": 125,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -29,6 +29,7 @@
     "engine/ai/pathfind.js",
     "engine/ai/planner.js",
     "engine/ai/platform_nav.js",
+    "engine/ai/posegraph.js",
     "engine/ai/slam.js",
     "engine/ai/steer.js",
     "engine/ai/tracking.js",
@@ -72,6 +73,7 @@
     "knowledge/github-collected/INDEX.md",
     "knowledge/github-collected/github-2026-12-22.json",
     "knowledge/github-synthesis.md",
+    "knowledge/pose-graph.md",
     "knowledge/robot-intelligence.md",
     "knowledge/slam-association.md",
     "knowledge/vistar-round1.md",
@@ -103,6 +105,7 @@
     "tests/test_planner.js",
     "tests/test_platform_nav.js",
     "tests/test_playtest.py",
+    "tests/test_posegraph.js",
     "tests/test_project_pipeline.py",
     "tests/test_properties.js",
     "tests/test_regressions.js",

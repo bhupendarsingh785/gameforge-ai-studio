@@ -56,6 +56,7 @@ CHECKS = {
         (2, lambda: has("engine/ai/kalman.js"), "Kalman filter (position naapi)"),
         (2, lambda: has("engine/ai/slam.js"), "EKF-SLAM (pose+map ek saath)"),
         (2, lambda: has("tests/test_association.js"), "data association + loop closure"),
+        (2, lambda: has("engine/ai/posegraph.js"), "pose graph optimization (Gauss-Newton)"),
         (1, lambda: count("tests/test_*.py") >= 10, "10+ python test file"),
     ],
     "linguistic": [
