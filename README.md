@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.6.0
+**Version:** 0.7.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -77,7 +77,8 @@ Yeh **assertion ki ginti** hai, poore engine ki coverage ka dawa nahi.
 | `test_input.js` | 9 | multi-touch, pointer cancel, keyboard edge |
 | `test_platform_nav.js` | 25 | jump range, khaai, deewar, path quality |
 | `test_feel.js` | 21 | coyote, buffer, variable height, hang, air control |
-| **total** | **161** | |
+| `test_loop.js` | 7 | bounded catch-up, overload accounting, RAF lifecycle |
+| **total** | **168** | |
 
 ### Bug jo test ne pakde (aur fix hue)
 
@@ -155,6 +156,25 @@ Bina iske character target ke **aage nikal** jaata hai.
 
 **Smoothing** (Robin Green, Sony) — heading ko velocity se alag rakho aur
 kuch ticks ka average lo. Warna seek aur avoid aapas me ladte hain → "judder".
+
+## Loop hardening — 3 asli bug
+
+Ek audited package ne mere `engine/core.js` me 3 bug pakde (maine khud verify kiya):
+
+| bug | kya hota tha | fix |
+|---|---|---|
+| **double RAF chain** | `start()` do baar = 2 loop chalta, game 2× speed | `if (this.running) return` + `_generation` counter |
+| **stale callback** | `stop()` phir `start()` — purana callback zinda reh jaata | generation check: `generation !== self._generation` → return |
+| **spiral of death** | dheema device par `acc` **badhta hi jaata** — 10 slow frame me 220 tick backlog, kabhi catch-up nahi | `if (acc >= STEP) { drop excess; droppedTime += }` |
+
+**Naapa hua (mere version par):**
+```
+frame 0  acc 0.183   backlog  22 tick
+frame 5  acc 1.100   backlog 132 tick
+frame 9  acc 1.833   backlog 220 tick   ← badhta jaata hai
+```
+
+Fix ke baad: `acc` hamesha `< STEP` rehta hai, aur `droppedTime` batata hai kitna chhoda.
 
 ## Game feel — 5 cheezein jo farak karti hain
 

@@ -9,7 +9,8 @@
   'use strict';
 
   var STEP = 1 / 120;          // physics step, seconds
-  var MAX_FRAME = 0.25;        // ek frame me max itna time (tab switch se bachao)
+  var MAX_FRAME = 0.25;        // long stalls ko cap karo
+  var MAX_STEPS = 8;            // catch-up budget per rendered frame
 
   /** Input — keyboard + touch, dono ek jagah */
   function Input() {
@@ -122,23 +123,35 @@
     this.fps = 0;
     this._frames = 0;
     this._fpsT = 0;
+    this.droppedTime = 0;       // overload telemetry: simulation time intentionally discarded
+    this._generation = 0;       // invalidates stale RAF callbacks after stop/restart
   }
 
   Loop.prototype.start = function () {
+    if (this.running) return;   // never create a second RAF chain
     this.running = true;
     this.last = now();
     var self = this;
+    var generation = ++this._generation;
     function frame() {
-      if (!self.running) return;
+      if (!self.running || generation !== self._generation) return;
       var t = now();
-      var dt = Math.min((t - self.last) / 1000, MAX_FRAME);
+      var rawDt = Math.max(0, (t - self.last) / 1000);
+      var dt = Math.min(rawDt, MAX_FRAME);
       self.last = t;
       self.acc += dt;
       var steps = 0;
-      while (self.acc >= STEP && steps < 8) {
+      while (self.acc >= STEP && steps < MAX_STEPS) {
         self.update(STEP);
         self.acc -= STEP;
         steps++;
+      }
+      // Do not retain an ever-growing backlog (spiral of death). Keep only
+      // the sub-step remainder and account for discarded simulation time.
+      if (self.acc >= STEP) {
+        var remainder = self.acc % STEP;
+        self.droppedTime += self.acc - remainder;
+        self.acc = remainder;
       }
       self.draw(self.acc / STEP);
       self._frames++;
@@ -152,7 +165,10 @@
     requestAnimationFrame(frame);
   };
 
-  Loop.prototype.stop = function () { this.running = false; };
+  Loop.prototype.stop = function () {
+    this.running = false;
+    this._generation++;
+  };
 
   function now() {
     return (typeof performance !== 'undefined' && performance.now)
