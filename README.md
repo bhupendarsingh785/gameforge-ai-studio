@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.22.0
+**Version:** 0.23.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,37 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Apni intelligence ka naksha — imaandaar
+
+`tools/intelligence_map.py` — 8 intelligence (Gardner se), har ek ka score
+**file + test** se, dawa se nahi.
+
+| intelligence | score | ceiling ka kaaran |
+|---|---|---|
+| spatial | 7/10 | 3D nahi — Gaussian Splatting padha, implement nahi |
+| logical | 7/10 | localization/SLAM nahi — position **maan li**, naapi nahi |
+| kinesthetic | 7/10 | walking/balance nahi |
+| interpersonal | 7/10 | asli insan se seekhna nahi — sirf heuristic |
+| intrapersonal | 7/10 | apni galti ka **pattern-track** nahi |
+| naturalistic | 7/10 | knowledge graph nahi — 700+ note **flat** |
+| linguistic | 7/10 | Hindi varnmala ka formal model nahi |
+| musical | 6/10 | **viseme** nahi — audio bhav deta, mouth shape nahi |
+
+**औसत 6.8/10**
+
+**Sabse zaroori idea — CEILING:** pehle map **8.5/10** dikha raha tha.
+Woh udaar tha — checks *"file hai kya?"* poochte the, *"kaam karta hai
+kya?"* nahi. Ab har intelligence par ceiling hai: jo **bilkul nahi hai**
+uska score 7 se upar nahi ja sakta. **8.5 → 6.8**.
+
+**Vistar ke teen raaste:**
+1. **Gehrai** — ek me neeche (2D → 3D, maanna → naapna)
+2. **Chaudai** — nayi intelligence (ethical, existential, aesthetic)
+3. **Jodna** — do ko milana: spatial+logical=SLAM, musical+kinesthetic=lip-sync
+
+**Sabse bada fayda #3 me hai.** Akele sab 7 par atke hain; jodne se naya
+10 ban sakta hai.
 
 ## Path tracking — A* ka raasta FOLLOW karna
 

@@ -55,7 +55,7 @@ def js_tests():
 def py_tests():
     rc, o = run([sys.executable, "-m", "unittest",
                  "tests.test_project_pipeline", "tests.test_extended_pipeline",
-                 "tests.test_godot_gen", "tests.test_godot_runtime", "tests.test_genres", "tests.test_leveldesign", "tests.test_playtest", "tests.test_wfc", "tests.test_ghcollect", "tests.test_robot"], 280)
+                 "tests.test_godot_gen", "tests.test_godot_runtime", "tests.test_genres", "tests.test_leveldesign", "tests.test_playtest", "tests.test_wfc", "tests.test_ghcollect", "tests.test_robot", "tests.test_intelligence_map"], 280)
     if rc == -1:
         return [("python pipeline", BLOCKED, "timeout")]
     if rc == 0:
