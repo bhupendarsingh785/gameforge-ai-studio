@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "3bd0df5c88b3a9b1638b094b1240f335ffd70ce649c9f85a03c15150cddac6a5",
-  "size": 42641
+  "sha": "56b6cea1a68c5b5369871a6eba564978f4305f873474cc828a4c7f3be0c4d4c8",
+  "size": 43806
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -247,6 +247,10 @@
   "sha": "6e8b230cd7ab575903da8e6a94c06e97dbfbc31db6e23b416815a79ba7c5fddb",
   "size": 2301
  },
+ "knowledge/browser-matrix.md": {
+  "sha": "5688561854c21907358018987a397b243332b8ad889d03a70d5ccde6004887dc",
+  "size": 3476
+ },
  "knowledge/browser-suite.md": {
   "sha": "3e301fcf7ba205f5322879a3bdf3b2088037fdd3e320aacd0050f3785f5237ab",
   "size": 3105
@@ -460,8 +464,8 @@
   "size": 3875
  },
  "tools/audit.py": {
-  "sha": "e9c5c19772de1687723a395b84f62d5ccc3bbbc12e8907d9dbc0f326d1311d77",
-  "size": 10542
+  "sha": "8d04d5ec5c1bdd4e08972a88197ad7fa53fb45279a46b1b973e3e5946e209743",
+  "size": 11431
  },
  "tools/ghcollect.py": {
   "sha": "57016f36be751c247826f7e722d2f05351db97da91bfc6abdeb50f68f7c109aa",

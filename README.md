@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.38.0
+**Version:** 0.39.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,45 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## browser_matrix.js — cross-browser + slow net/CPU + audio
+
+### Cross-browser — sach
+
+```
+Firefox  -> GLIBC_2.38 chahiye, system par 2.36  → root ke bina nahi
+WebKit   -> poora GStreamer stack               → root ke bina nahi
+```
+
+Maine GTK3 deps manually extract kiye (55 .so, sysroot), Debian
+firefox-esr try kiya, WPE auto-chase chalaya — sab GLIBC/GTK4 par atak
+gaya. **Isliye `browser_matrix.js` auto-detect karta hai**: jo engine mile
+woh chalta hai, jo na mile woh **SKIP** (fail nahi — sach).
+
+### Slow network — HTTP server par (asli)
+
+| condition | load time |
+|---|---|
+| fast | **844 ms** |
+| 3G | **2910 ms** |
+| slow (50 kbps) | **16514 ms** |
+| **offline** | **load ruka ✅** |
+
+### Slow CPU — asli verify
+
+CPU-bound loop se: `10ms → 24ms (4x) → 41ms (6x)`. Throttle asli hai.
+Game 6x par bhi **58-61 fps** — genuinely halka.
+
+### Audio
+
+```
+audio API    44100 Hz, running
+GFAudio      ensure, noteHz, beep, noise, SFX
+SFX          jump, land, coin, hit, win, lose — koi crash nahi
+```
+
+**Sach:** GFAudio ka apna AudioContext hai — main SFX ki **asli awaaz
+naap nahi sakta**, sirf "call hua, crash nahi" keh sakta hoon.
 
 ## browser_suite.js — 3 viewport, touch, perf, video
 

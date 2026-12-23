@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
   "version": "0.37.0",
-  "file_count": 149,
+  "file_count": 151,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -75,6 +75,7 @@
     "knowledge/apni-suraksha.md",
     "knowledge/asli-browser-test.md",
     "knowledge/asli-photo-test.md",
+    "knowledge/browser-matrix.md",
     "knowledge/browser-suite.md",
     "knowledge/ekf-slam.md",
     "knowledge/github-collected/INDEX.md",
@@ -140,6 +141,7 @@
     "tests/test_wfc.py",
     "tools/audit.py",
     "tools/browser_check.js",
+    "tools/browser_matrix.js",
     "tools/browser_suite.js",
     "tools/browser_test.js",
     "tools/ghcollect.py",

@@ -114,6 +114,23 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     else:
         out.append(("asli browser me game", NOT_TESTED, "SKIP_BROWSER=1"))
 
+    # browser MATRIX — cross-browser + slow net/CPU + audio
+    if os.environ.get("SKIP_BROWSER") != "1":
+        rc, o = run(["node", "tools/browser_matrix.js", "--page", "games/demo/index.html",
+                     "--out", "/tmp/shots/audit-matrix"], 280)
+        if rc == 0:
+            n = o.count("✅") if o else 0
+            sk = o.count("⏭") if o else 0
+            out.append(("browser matrix (net/cpu/audio)", PASS,
+                        f"{n} pass, {sk} skip (engine nahi)"))
+        elif rc == 2:
+            out.append(("browser matrix (net/cpu/audio)", NOT_TESTED, "chromium nahi"))
+        else:
+            bad = [l.strip() for l in (o or "").splitlines() if "❌" in l]
+            out.append(("browser matrix (net/cpu/audio)", FAIL, bad[0][:44] if bad else "fail"))
+    else:
+        out.append(("browser matrix (net/cpu/audio)", NOT_TESTED, "SKIP_BROWSER=1"))
+
     # browser SUITE — 3 viewport, touch, perf, video, a11y
     if os.environ.get("SKIP_BROWSER") != "1":
         rc, o = run(["node", "tools/browser_suite.js", "--page", "games/demo/index.html",
