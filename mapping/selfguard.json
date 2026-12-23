@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "871d5eeed647be0825eec54f487f2dd0dfe1ee4dcabbfd5a6c952f856c682289",
-  "size": 39427
+  "sha": "777048520dbba75940f6d28007eca8f335b3eb83965e39852eaac6d9671a170b",
+  "size": 40607
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -239,6 +239,10 @@
   "sha": "6f27b44a42a2fe70e8cf6ca8e40ce46bdfb66a7bd4a91be436b83ab7a0461249",
   "size": 2528
  },
+ "knowledge/asli-browser-test.md": {
+  "sha": "9bb5da5e794f14b726c32d1197f766d122256c1650ddfdf6b76699036e8a7988",
+  "size": 3100
+ },
  "knowledge/asli-photo-test.md": {
   "sha": "6e8b230cd7ab575903da8e6a94c06e97dbfbc31db6e23b416815a79ba7c5fddb",
   "size": 2301
@@ -444,8 +448,8 @@
   "size": 3875
  },
  "tools/audit.py": {
-  "sha": "d71dfea6ec75e02679fb9b98fbb0aa75701798782847342bfd8aa056978970ac",
-  "size": 8330
+  "sha": "ff303e28c3e3be81d260bff1a742fbabba82d369bfb6a0f8181f8df932ed7f13",
+  "size": 9109
  },
  "tools/ghcollect.py": {
   "sha": "57016f36be751c247826f7e722d2f05351db97da91bfc6abdeb50f68f7c109aa",

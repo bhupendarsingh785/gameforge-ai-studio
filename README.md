@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.35.0
+**Version:** 0.36.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,34 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Asli browser me test — 4 bug jo unit test ne nahi pakde
+
+`tools/browser_check.js` — Puppeteer + asli Chromium. Audit me juda.
+
+```
+✅ game load hua          ✅ loop 60 fps
+✅ input (x 2.0→4.7)      ✅ jump (vy=-5.8)
+✅ dushman hile           ✅ GOAP hunter x=29.0, plan=shoot
+✅ coin collect 2/8       ✅ koi error nahi
+```
+
+**4 asli bug mile:**
+
+1. **Headless `--screenshot` = galat naap** — ek hi frame, rAF nahi
+   chalta. Screenshot me "0 fps" dikha, maine socha loop toota. Asli
+   browser me **60 fps**. **Naap galat tha, game nahi.**
+2. **`hunter.plan.map` crash** — `Brain.next()` Action deta hai, array nahi
+3. **`h.plan.length`** — Action me `.length` nahi, hunter **x=6 par
+   frozen** rehta tha
+4. **`walk_to_gun` precondition** — `{gunFar: true}` chahiye tha, warna
+   planner no-op samajh kar atak jaata. Ab `x=29.0, gun=true, plan=shoot`
+5. **Jeet galat waqt par** — screenshot me "Jeet gaye!" par **2/8 coin**.
+   Ab "Ruko! 6 coin baaki hain" dikhta hai
+
+**Sabse bada sabak:** test pass hona ≠ cheez chalna. Aur **screenshot
+dekhna zaroori hai** — "Jeet gaye" + "2/8 coin" ek nazar me pakad me
+aata hai, koi assertion nahi pakadta.
 
 ## Scale pyramid + RANSAC — asli photo ab kaam karta hai
 

@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
   "version": "0.35.0",
-  "file_count": 140,
+  "file_count": 143,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -73,6 +73,7 @@
     "games/robot-lab/index.html",
     "knowledge/apni-intelligence.md",
     "knowledge/apni-suraksha.md",
+    "knowledge/asli-browser-test.md",
     "knowledge/asli-photo-test.md",
     "knowledge/ekf-slam.md",
     "knowledge/github-collected/INDEX.md",
@@ -134,6 +135,8 @@
     "tests/test_utility.js",
     "tests/test_wfc.py",
     "tools/audit.py",
+    "tools/browser_check.js",
+    "tools/browser_test.js",
     "tools/ghcollect.py",
     "tools/hashcore.py",
     "tools/intelligence_map.py",

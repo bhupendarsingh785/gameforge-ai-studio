@@ -97,6 +97,23 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     else:
         out.append(("demo ke script paths", NOT_TESTED, "demo nahi"))
 
+    # ASLI BROWSER — game chalta hai ya nahi? (unit test se alag)
+    if os.environ.get("SKIP_BROWSER") != "1":
+        rc, o = run(["node", "tools/browser_check.js"], 240)
+        if rc == 0:
+            n = o.count("✅")
+            out.append(("asli browser me game", PASS, f"{n} check pass"))
+        elif rc == 2:
+            out.append(("asli browser me game", NOT_TESTED, "chromium nahi"))
+        elif rc == -1:
+            out.append(("asli browser me game", BLOCKED, "timeout"))
+        else:
+            bad = [l.strip() for l in (o or "").splitlines() if "❌" in l]
+            out.append(("asli browser me game", FAIL,
+                        bad[0][:44] if bad else "fail"))
+    else:
+        out.append(("asli browser me game", NOT_TESTED, "SKIP_BROWSER=1"))
+
     # robot-lab ke script paths
     rl = ROOT / "games" / "robot-lab" / "index.html"
     if rl.exists():

@@ -141,11 +141,24 @@
   //   "bandook uthao, phir maaro"  ya  "paas aao, ghoonsa maaro"
   // Agar bandook door hai to pehle usi ke paas jaata hai.
   var hunter = null;
+  var goalHintShown = false;
   function makeHunter(x, y) {
     if (!PL) return null;
+    // BUG tha: hunter x=6 par FROZEN tha, plan=null.
+    // Wajah: jab gun door ho aur player paas na ho, koi action applicable
+    // nahi tha — grab ke liye "gunFar: false" chahiye, shoot ke liye
+    // "hasGun: true", punch ke liye "playerNear: true". Teenon false.
+    // Planner null deta tha aur hunter kabhi hilta hi nahi.
+    // Fix: "walk_to_gun" — koi precondition nahi, bas gun ke paas le jaao.
     var acts = [
+      // `gunFar: true` precondition ZAROORI hai. Warna gun ke paas
+      // pahunchne par bhi yeh action "applicable" rehta hai (kyunki uska
+      // effect pehle se sach hai), planner use no-op samajh kar atak
+      // jaata hai, aur `grab` kabhi nahi chalta.
+      new PL.Action('walk_to_gun', { hasGun: false, gunFar: true },
+                    { gunFar: false }, { cost: 2 }),
       new PL.Action('grab', { gunFar: false, hasGun: false },
-                    { hasGun: true, gunFar: true }, { cost: 1 }),
+                    { hasGun: true }, { cost: 1 }),
       new PL.Action('shoot', { hasGun: true, playerAlive: true },
                     { playerAlive: false }, { cost: 1 }),
       new PL.Action('punch', { playerNear: true, playerAlive: true },
@@ -177,9 +190,15 @@
     }
 
     // plan ka pehla step chalao
-    if (h.plan && h.plan.length) {
-      var act = h.plan[0];
-      if (act === 'grab') {
+    // BUG: h.plan EK Action object hai (array nahi) — `.length` undefined
+    // tha, isliye poora movement block skip ho jaata tha aur hunter
+    // hamesha x=6 par khada rehta tha, chahe plan sahi ho.
+    if (h.plan) {
+      var act = h.plan.name ? h.plan.name : h.plan;
+      if (act === 'walk_to_gun') {
+        h.vx = (gunX > h.x) ? 3.5 : -3.5;
+        if (Math.abs(h.x - gunX) <= 2) { h.plan = null; }
+      } else if (act === 'grab') {
         // bandook ki taraf chalo
         h.vx = (gunX > h.x) ? 3.5 : -3.5;
         if (Math.abs(h.x - gunX) < 1) { h.hasGun = true; h.plan = null; }
@@ -295,11 +314,22 @@
     }
 
     // goal
+    // BUG tha: goal par pahunchte hi "Jeet gaye" aa jaata tha, chahe
+    // 2/8 coin hi mile hon. Genre spec `collect_all` kehta hai — sab coin
+    // zaroori hain. Asli browser test ne pakda (screenshot me 2/8 par jeet).
     if (goal) {
       var gb = new P.Box(goal.x, goal.y, goal.w, goal.h);
       if (player.overlaps(gb)) {
-        won = true; A.SFX.win();
-        show('Jeet gaye!', score + ' points — sab coin mil gaye?');
+        var left = coins.filter(function (c) { return !c.taken; }).length;
+        if (left === 0) {
+          won = true; A.SFX.win();
+          show('Jeet gaye!', score + ' points — sab ' + coins.length + ' coin mil gaye');
+        } else if (!goalHintShown) {
+          goalHintShown = true;
+          A.SFX.land();
+          show('Ruko!', left + ' coin abhi baaki hain — sab lo, phir aao');
+          setTimeout(function () { hide(); goalHintShown = false; }, 2200);
+        }
       }
     }
 
@@ -377,6 +407,11 @@
     msg.classList.add('on');
   }
 
+  // hide() — `show()` ka ulta. Hint message hatane ke liye chahiye.
+  // Pehle sirf `msg.classList.remove('on')` inline tha, function nahi —
+  // isliye hint ka setTimeout crash karta.
+  function hide() { msg.classList.remove('on'); }
+
   mb.addEventListener('click', function () {
     msg.classList.remove('on');
     buildLevel();
@@ -404,6 +439,23 @@
 
   buildLevel();
   hunter = makeHunter(6, 8);
+
+  // DEBUG HOOK — test ke liye state bahar kholo.
+  // Browser test bina iske andar dekh hi nahi sakta (IIFE hai).
+  window.__game = {
+    get player() { return { x: player.x, y: player.y, vx: player.vx, vy: player.vy,
+                            onGround: player.onGround }; },
+    get input() { return { left: input.left, right: input.right, jump: input.jump }; },
+    get hud() { return { score: score, coins: coins, dead: dead, won: won,
+                         fps: loop.fps }; },
+    get hunter() { return hunter ? {
+      x: hunter.x, hasGun: hunter.hasGun,
+      // plan EK Action hai (array nahi) — pehle .map() crash karta tha
+      plan: hunter.plan ? (hunter.plan.name || String(hunter.plan)) : null
+    } : null; },
+    get enemies() { return enemies.map(function(e){ return { x: e.x, state: e.brain.state }; }); },
+    get level() { return { w: MAP[0].length, h: MAP.length }; }
+  };
 
   var loop = new C.Loop(update, draw);
   loop.start();
