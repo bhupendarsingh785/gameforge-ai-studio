@@ -432,13 +432,23 @@
   function resize() {
     cv.width = window.innerWidth;
     cv.height = window.innerHeight;
-    PPM = Math.max(40, Math.min(cv.width / VW, cv.height / VH));
+    // camera ka viewport meters me — screen ke hisaab se
+    cam.vw = cv.width / Math.max(16, Math.min(cv.width / VW, cv.height / VH));
+    cam.vh = cv.height / Math.max(16, Math.min(cv.width / VW, cv.height / VH));
+    // BUG tha: `Math.max(40, ...)` — mobile (375x667) par min(375/16,
+    // 667/9) = 23.4 hota hai, par floor 40 use kar liya jaata tha.
+    // Isliye 16m ki jagah sirf 9.4m dikhta tha, player chhota aur neeche
+    // bada khaali area. Screenshot ne pakda.
+    // Floor 16 rakha — bahut chhoti screen par bhi khelne layak.
+    PPM = Math.max(16, Math.min(cv.width / VW, cv.height / VH));
   }
   window.addEventListener('resize', resize);
   resize();
 
   buildLevel();
   hunter = makeHunter(6, 8);
+  // camera ko world bounds do — bahar nahi jayega
+  if (cam.setBounds) cam.setBounds(MAP[0].length, MAP.length);
 
   // DEBUG HOOK — test ke liye state bahar kholo.
   // Browser test bina iske andar dekh hi nahi sakta (IIFE hai).

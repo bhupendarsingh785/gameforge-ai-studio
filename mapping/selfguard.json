@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "63ae6f1d4e1c282a87730ce8320e58b47b672086b16bdbddd4d263b1301ad486",
-  "size": 41539
+  "sha": "3bd0df5c88b3a9b1638b094b1240f335ffd70ce649c9f85a03c15150cddac6a5",
+  "size": 42641
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -104,8 +104,8 @@
   "size": 3925
  },
  "engine/core.js": {
-  "sha": "771e0e232490ab58f7c6be2c057fbf1fb78fc7671604869b94e92499f841e365",
-  "size": 6211
+  "sha": "5cdce38c3cb39f2d713f416b9e1e8ef4fd80c8cd2c09e7cc31e9b10a2f78ef57",
+  "size": 7104
  },
  "engine/determinism.js": {
   "sha": "a602b76b2f7c51712b1f560189ec33560c258e9eb9536bb6eb3d0a4b9a6633e1",
@@ -246,6 +246,10 @@
  "knowledge/asli-photo-test.md": {
   "sha": "6e8b230cd7ab575903da8e6a94c06e97dbfbc31db6e23b416815a79ba7c5fddb",
   "size": 2301
+ },
+ "knowledge/browser-suite.md": {
+  "sha": "3e301fcf7ba205f5322879a3bdf3b2088037fdd3e320aacd0050f3785f5237ab",
+  "size": 3105
  },
  "knowledge/ekf-slam.md": {
   "sha": "b35778c296bbcd54e5b568e16ff9ca99056a7a1d4729ce8c3b3e9d3241239f72",
@@ -456,8 +460,8 @@
   "size": 3875
  },
  "tools/audit.py": {
-  "sha": "8b5b0b231628c8881544548ccbe5c4b206ca672681be36a4e158f46523c1d722",
-  "size": 9759
+  "sha": "e9c5c19772de1687723a395b84f62d5ccc3bbbc12e8907d9dbc0f326d1311d77",
+  "size": 10542
  },
  "tools/ghcollect.py": {
   "sha": "57016f36be751c247826f7e722d2f05351db97da91bfc6abdeb50f68f7c109aa",

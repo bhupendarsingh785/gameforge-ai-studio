@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.37.0
+**Version:** 0.38.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,41 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## browser_suite.js — 3 viewport, touch, perf, video
+
+Pehla test ek viewport dekh raha tha. Ab poora:
+
+| check | kya |
+|---|---|
+| **3 viewport** | mobile 375×667 · tablet 768×1024 · desktop 1280×800 |
+| **touch** | touchStart/End, asli movement verify |
+| **performance** | fps, p50/p95 frame, long frames, JS heap |
+| **accessibility** | alt text, button label, html lang |
+| **video** | `--video` se poora session webm me |
+| **baseline diff** | `--baseline` se screenshot compare |
+
+```
+demo:          39/39 pass
+system-check:  33/33 pass
+```
+
+### 2 asli mobile bug mile (screenshot se)
+
+**1. Camera toota hua tha:**
+```js
+PPM = Math.max(40, Math.min(...));   // ❌ floor 40
+```
+375×667 par `min(375/16, 667/9) = 23.4`, par floor 40 use hota tha —
+16 m ki jagah sirf **9.4 m** dikhta tha. Fix: floor 16.
+
+**2. Camera world ke bahar jaata tha** — `setBounds()` + clamp joda.
+
+**3. Touch test khud weak tha** — `|| true` matlab hamesha pass.
+Ab asli verify: `x 2.0→5.1`.
+
+**4. ffmpeg PATH par nahi tha** — video banti hi nahi thi. Suite khud
+imageio-ffmpeg se symlink banata hai.
 
 ## system-check.html — poora system ek page me
 

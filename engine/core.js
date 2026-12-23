@@ -98,7 +98,13 @@
     this.x = 0; this.y = 0;
     this.vw = vw; this.vh = vh;     // viewport, meters
     this.lead = 0.25;               // player se kitna aage
+    this.bounds = null;             // {w, h} — world size, meters
   }
+
+  /** World bounds set karo — camera bahar nahi jayega. */
+  Camera.prototype.setBounds = function (w, h) {
+    this.bounds = { w: w, h: h };
+  };
 
   Camera.prototype.follow = function (body, dt) {
     var tx = body.x + body.w / 2 + body.facing * this.lead - this.vw / 2;
@@ -107,6 +113,21 @@
     var k = 1 - Math.pow(0.001, dt);
     this.x += (tx - this.x) * k;
     this.y += (ty - this.y) * k;
+
+    // CLAMP — camera world ke bahar nahi jaye.
+    // Bina iske portrait (mobile) par world ke neeche bada khaali area
+    // dikhta tha. Ab camera world ke andar rehta hai.
+    if (this.bounds) {
+      var maxX = Math.max(0, this.bounds.w - this.vw);
+      var maxY = Math.max(0, this.bounds.h - this.vh);
+      if (this.x < 0) this.x = 0;
+      if (this.x > maxX) this.x = maxX;
+      if (this.y < 0) this.y = 0;
+      if (this.y > maxY) this.y = maxY;
+      // agar world viewport se chhota hai, beech me rakho
+      if (this.bounds.w < this.vw) this.x = (this.bounds.w - this.vw) / 2;
+      if (this.bounds.h < this.vh) this.y = (this.bounds.h - this.vh) / 2;
+    }
   };
 
   /**

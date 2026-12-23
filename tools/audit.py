@@ -114,6 +114,21 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     else:
         out.append(("asli browser me game", NOT_TESTED, "SKIP_BROWSER=1"))
 
+    # browser SUITE — 3 viewport, touch, perf, video, a11y
+    if os.environ.get("SKIP_BROWSER") != "1":
+        rc, o = run(["node", "tools/browser_suite.js", "--page", "games/demo/index.html",
+                     "--out", "/tmp/shots/audit-suite"], 280)
+        if rc == 0:
+            n = o.count("✅") if o else 0
+            out.append(("browser suite (3 viewport)", PASS, f"{n} check pass"))
+        elif rc == 2:
+            out.append(("browser suite (3 viewport)", NOT_TESTED, "chromium nahi"))
+        else:
+            bad = [l.strip() for l in (o or "").splitlines() if "❌" in l]
+            out.append(("browser suite (3 viewport)", FAIL, bad[0][:44] if bad else "fail"))
+    else:
+        out.append(("browser suite (3 viewport)", NOT_TESTED, "SKIP_BROWSER=1"))
+
     # system-check.html — saare module asli browser me
     if os.environ.get("SKIP_BROWSER") != "1":
         rc, o = run(["node", "tools/page_check.js"], 200)
