@@ -47,14 +47,14 @@
 
   // χ² table — 95% confidence. d = degrees of freedom.
   // Research: Neira & Tardos 2001 (JCBB), Kaess 2009 (data association).
-  var CHI2_95 = { 1: 3.841, 2: 5.991, 3: 7.815, 4: 9.488, 5: 11.070,
+  const CHI2_95 = { 1: 3.841, 2: 5.991, 3: 7.815, 4: 9.488, 5: 11.070,
                   6: 12.592, 7: 14.067, 8: 15.507, 9: 16.919, 10: 18.307,
                   12: 21.026, 14: 23.685, 16: 26.296, 20: 31.410 };
 
   function chi2(d) {
     if (CHI2_95[d]) return CHI2_95[d];
     // bade d ke liye approximation (Wilson-Hilferty)
-    var z = 1.645;
+    const z = 1.645;
     var t = 1 - 2 / (9 * d) + z * Math.sqrt(2 / (9 * d));
     return d * t * t * t;
   }
@@ -118,7 +118,7 @@
   }
 
   function transpose(A) {
-    var R = zeros(A[0].length, A.length);
+    const R = zeros(A[0].length, A.length);
     for (var i = 0; i < A.length; i++)
       for (var j = 0; j < A[0].length; j++) R[j][i] = A[i][j];
     return R;
@@ -127,7 +127,7 @@
   /** Gauss-Jordan inverse — chhote matrix ke liye kaafi. */
   function inverse(M) {
     var n = M.length;
-    var A = [];
+    const A = [];
     for (var i = 0; i < n; i++) {
       A.push(M[i].slice());
       for (var j = 0; j < n; j++) A[i].push(i === j ? 1 : 0);
@@ -138,12 +138,12 @@
       for (var r = col + 1; r < n; r++)
         if (Math.abs(A[r][col]) > Math.abs(A[piv][col])) piv = r;
       if (Math.abs(A[piv][col]) < 1e-12) return null;
-      var tmp = A[col]; A[col] = A[piv]; A[piv] = tmp;
+      const tmp = A[col]; A[col] = A[piv]; A[piv] = tmp;
       var d = A[col][col];
       for (var j2 = 0; j2 < 2 * n; j2++) A[col][j2] /= d;
       for (var r2 = 0; r2 < n; r2++) {
         if (r2 === col) continue;
-        var f = A[r2][col];
+        const f = A[r2][col];
         if (f === 0) continue;
         for (var j3 = 0; j3 < 2 * n; j3++) A[r2][j3] -= f * A[col][j3];
       }
@@ -161,19 +161,19 @@
     this.step++;
     var th = this.mu[2];
     // motion model (differential drive)
-    var nx = this.mu[0] + v * Math.cos(th) * dt;
-    var ny = this.mu[1] + v * Math.sin(th) * dt;
-    var nth = wrap(th + w * dt);
+    const nx = this.mu[0] + v * Math.cos(th) * dt;
+    const ny = this.mu[1] + v * Math.sin(th) * dt;
+    const nth = wrap(th + w * dt);
     this.mu[0] = nx; this.mu[1] = ny; this.mu[2] = nth;
 
     // Jacobian G (3x3) — sirf robot part badalta hai
     var n = this.mu.length;
-    var G = identity(n);
+    const G = identity(n);
     G[0][2] = -v * Math.sin(th) * dt;
     G[1][2] = v * Math.cos(th) * dt;
     // P = G P G' + Q
-    var GP = matmul(G, this.P);
-    var GPGt = matmul(GP, transpose(G));
+    const GP = matmul(G, this.P);
+    const GPGt = matmul(GP, transpose(G));
     for (var i = 0; i < 3; i++) GPGt[i][i] += this.q * this.q;
     this.P = GPGt;
     return { x: this.mu[0], y: this.mu[1], th: this.mu[2] };
@@ -193,16 +193,16 @@
       // NAYA LANDMARK — pose se map me daalo
       if (this.landmarks.length >= this.maxLm) return null;
       var th = this.mu[2];
-      var lx = this.mu[0] + range * Math.cos(th + bearing);
-      var ly = this.mu[1] + range * Math.sin(th + bearing);
+      const lx = this.mu[0] + range * Math.cos(th + bearing);
+      const ly = this.mu[1] + range * Math.sin(th + bearing);
 
-      var n0 = this.mu.length;
+      const n0 = this.mu.length;
       this.mu.push(lx, ly);
       this.observed[id] = n0;
 
       // P ko bada karo — naya landmark pose se juda hai
       var n = this.mu.length;
-      var P2 = zeros(n, n);
+      const P2 = zeros(n, n);
       for (var i = 0; i < n0; i++)
         for (var j = 0; j < n0; j++) P2[i][j] = this.P[i][j];
       // naye landmark ka covariance — pose ka covariance + sensor noise
@@ -225,15 +225,15 @@
     var q = dx * dx + dy * dy;
     if (q < 1e-9) return null;
     var sq = Math.sqrt(q);
-    var predRange = sq;
-    var predBearing = wrap(Math.atan2(dy, dx) - this.mu[2]);
+    const predRange = sq;
+    const predBearing = wrap(Math.atan2(dy, dx) - this.mu[2]);
 
     // innovation
-    var y0 = range - predRange;
-    var y1 = wrap(bearing - predBearing);
+    const y0 = range - predRange;
+    const y1 = wrap(bearing - predBearing);
 
     // H (2 x n) — sirf robot aur yeh landmark par non-zero
-    var n2 = this.mu.length;
+    const n2 = this.mu.length;
     var H = zeros(2, n2);
     H[0][0] = -dx / sq; H[0][1] = -dy / sq; H[0][2] = 0;
     H[0][idx] = dx / sq; H[0][idx + 1] = dy / sq;
@@ -259,8 +259,8 @@
     this.mu[2] = wrap(this.mu[2]);
 
     // P = (I - K H) P
-    var KH = matmul(K, H);
-    var IKH = identity(n2);
+    const KH = matmul(K, H);
+    const IKH = identity(n2);
     for (var r3 = 0; r3 < n2; r3++)
       for (var c3 = 0; c3 < n2; c3++) IKH[r3][c3] -= KH[r3][c3];
     this.P = matmul(IKH, this.P);
@@ -291,8 +291,8 @@
       var q = dx * dx + dy * dy;
       if (q < 1e-9) continue;
       var sq = Math.sqrt(q);
-      var pr = sq;
-      var pb = wrap(Math.atan2(dy, dx) - this.mu[2]);
+      const pr = sq;
+      const pb = wrap(Math.atan2(dy, dx) - this.mu[2]);
       var nu0 = range - pr;
       var nu1 = wrap(bearing - pb);
 
@@ -357,15 +357,15 @@
   EKFSLAM.prototype.associateJoint = function (obs) {
     if (!obs || !obs.length) return [];
     // pehle har observation ko IC se best candidate do
-    var cand = [];
-    var taken = {};
+    const cand = [];
+    const taken = {};
     for (var k = 0; k < obs.length; k++) {
       var id = this.associate(obs[k].range, obs[k].bearing, taken);
       if (id !== null) taken[id] = true;
       cand.push(id);
     }
     // jitne match mile, unka joint test
-    var idxs = [], meas = [];
+    const idxs = [], meas = [];
     for (var k2 = 0; k2 < cand.length; k2++) {
       if (cand[k2] === null) continue;
       idxs.push(this.observed[cand[k2]]);
@@ -375,7 +375,7 @@
 
     var m = idxs.length;
     var n = this.mu.length;
-    var nu = [], Hrows = [];
+    const nu = [], Hrows = [];
     for (var i = 0; i < m; i++) {
       var idx = idxs[i];
       var mx = this.mu[idx], my = this.mu[idx + 1];
@@ -386,7 +386,7 @@
       nu.push(meas[i].range - sq);
       nu.push(wrap(meas[i].bearing - wrap(Math.atan2(dy, dx) - this.mu[2])));
 
-      var r1 = new Array(n).fill(0), r2 = new Array(n).fill(0);
+      const r1 = new Array(n).fill(0), r2 = new Array(n).fill(0);
       r1[0] = -dx / sq; r1[1] = -dy / sq;
       r1[idx] = dx / sq; r1[idx + 1] = dy / sq;
       r2[0] = dy / q; r2[1] = -dx / q; r2[2] = -1;
@@ -398,7 +398,7 @@
     var PHt = matmul(this.P, transpose(Hrows));
     var C = matmul(Hrows, PHt);
     for (var d = 0; d < 2 * m; d++) C[d][d] += this.r * this.r;
-    var Ci = inverse(C);
+    const Ci = inverse(C);
     if (!Ci) return cand;
 
     // D² = ν' C⁻¹ ν
@@ -414,7 +414,7 @@
     // (poora JCBB branch-and-bound yahan nahi — exponential hai)
     var worst = -1, worstD = -1;
     for (var w = 0; w < m; w++) {
-      var dw = Math.abs(nu[2 * w]) + Math.abs(nu[2 * w + 1]);
+      const dw = Math.abs(nu[2 * w]) + Math.abs(nu[2 * w + 1]);
       if (dw > worstD) { worstD = dw; worst = w; }
     }
     if (worst >= 0) {
@@ -473,12 +473,12 @@
     if (gap <= 30) return null;
 
     // loop closure — sensor par ZYADA bharosa (R aadha)
-    var savedR = this.r;
+    const savedR = this.r;
     this.r = this.r * 0.5;
-    var before = { x: this.mu[0], y: this.mu[1], th: this.mu[2] };
+    const before = { x: this.mu[0], y: this.mu[1], th: this.mu[2] };
     this.update(id, range, bearing);
     this.r = savedR;
-    var after = { x: this.mu[0], y: this.mu[1], th: this.mu[2] };
+    const after = { x: this.mu[0], y: this.mu[1], th: this.mu[2] };
     this.loops++;
     return {
       id: id, gap: gap,
@@ -542,7 +542,7 @@
     return this.P[0][0] + this.P[1][1];
   };
 
-  var api = { EKFSLAM: EKFSLAM, inverse: inverse, wrap: wrap, chi2: chi2 };
+  const api = { EKFSLAM: EKFSLAM, inverse: inverse, wrap: wrap, chi2: chi2 };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFSLAM = api;
 

@@ -48,9 +48,9 @@ function stateOf(b, goalX, solids) {
   // aage ka pehla obstacle dhoondo
   var gap = 1, obsH = 0;
   for (var i = 0; i < (solids || []).length; i++) {
-    var o = solids[i];
+    const o = solids[i];
     if (o.x > b.x + 0.1 && o.y < H - 1) {          // aage, floor ke upar
-      var d = o.x - b.x;
+      const d = o.x - b.x;
       if (d < gap || gap === 1) { gap = Math.min(d, 2); obsH = (H - 1 - o.y) / 3; }
     }
   }

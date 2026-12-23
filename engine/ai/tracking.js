@@ -63,13 +63,13 @@
     // sabse paas wala point dhoondo, phir usse aage look-ahead
     var best = 0, bestD = Infinity;
     for (var i = 0; i < path.length; i++) {
-      var dd = (path[i].x - x) * (path[i].x - x) + (path[i].y - y) * (path[i].y - y);
+      const dd = (path[i].x - x) * (path[i].x - x) + (path[i].y - y) * (path[i].y - y);
       if (dd < bestD) { bestD = dd; best = i; }
     }
     this.targetIndex = best;
     var acc = 0;
     for (var j = best; j < path.length - 1; j++) {
-      var seg = Math.hypot(path[j + 1].x - path[j].x, path[j + 1].y - path[j].y);
+      const seg = Math.hypot(path[j + 1].x - path[j].x, path[j + 1].y - path[j].y);
       acc += seg;
       if (acc >= d) return path[j + 1];
     }
@@ -84,7 +84,7 @@
     if (!target) return 0;
     var alpha = Math.atan2(target.y - y, target.x - x) - yaw;
     alpha = wrapAngle(alpha);
-    var ld = Math.max(0.1, Math.hypot(target.x - x, target.y - y));
+    const ld = Math.max(0.1, Math.hypot(target.x - x, target.y - y));
     var delta = Math.atan2(2 * this.wb * Math.sin(alpha) / ld, 1.0);
     if (delta > this.maxSteer) delta = this.maxSteer;
     if (delta < -this.maxSteer) delta = -this.maxSteer;
@@ -94,7 +94,7 @@
 
   /** Ek step — state update (bicycle model) + steering. */
   PurePursuit.prototype.step = function (state, path, speed, dt) {
-    var t = this.target(path, state.x, state.y);
+    const t = this.target(path, state.x, state.y);
     var delta = this.steerTo(state.x, state.y, state.yaw, t);
     state.x += speed * Math.cos(state.yaw) * dt;
     state.y += speed * Math.sin(state.yaw) * dt;
@@ -105,7 +105,7 @@
   /** Path khatam? */
   PurePursuit.prototype.atEnd = function (state, path, tol) {
     if (!path || !path.length) return true;
-    var last = path[path.length - 1];
+    const last = path[path.length - 1];
     return Math.hypot(last.x - state.x, last.y - state.y) < (tol || 0.5);
   };
 
@@ -135,19 +135,19 @@
   DWA.prototype.plan = function (state, goal, dt) {
     dt = dt || 0.1;
     // DYNAMIC WINDOW — ek tick me pahunch sakne wali velocity
-    var vMin = Math.max(0, this.lastV - this.accel * dt);
-    var vMax = Math.min(this.maxV, this.lastV + this.accel * dt);
-    var wMin = Math.max(-this.maxW, this.lastW - this.accel * dt);
-    var wMax = Math.min(this.maxW, this.lastW + this.accel * dt);
+    const vMin = Math.max(0, this.lastV - this.accel * dt);
+    const vMax = Math.min(this.maxV, this.lastV + this.accel * dt);
+    const wMin = Math.max(-this.maxW, this.lastW - this.accel * dt);
+    const wMax = Math.min(this.maxW, this.lastW + this.accel * dt);
 
-    var obs = this.obstacles();
+    const obs = this.obstacles();
     var best = { v: 0, w: 0, score: -Infinity };
 
     for (var i = 0; i <= this.vSamples; i++) {
-      var v = vMin + (vMax - vMin) * (i / this.vSamples);
+      const v = vMin + (vMax - vMin) * (i / this.vSamples);
       for (var j = 0; j <= this.wSamples; j++) {
-        var w = wMin + (wMax - wMin) * (j / this.wSamples);
-        var s = this._score(state, goal, v, w, obs, dt);
+        const w = wMin + (wMax - wMin) * (j / this.wSamples);
+        const s = this._score(state, goal, v, w, obs, dt);
         if (s > best.score) best = { v: v, w: w, score: s };
       }
     }
@@ -159,7 +159,7 @@
   DWA.prototype._score = function (state, goal, v, w, obs, dt) {
     // trajectory simulate
     var x = state.x, y = state.y, yaw = state.yaw || 0;
-    var steps = Math.max(1, Math.round(this.simTime / dt));
+    const steps = Math.max(1, Math.round(this.simTime / dt));
     var minObs = Infinity;
     for (var k = 0; k < steps; k++) {
       x += v * Math.cos(yaw) * dt;
@@ -171,16 +171,16 @@
       }
     }
     if (minObs < 0.2) return -1000;          // takra gaya
-    var distToGoal = Math.hypot(goal.x - x, goal.y - y);
-    var startDist = Math.hypot(goal.x - state.x, goal.y - state.y);
+    const distToGoal = Math.hypot(goal.x - x, goal.y - y);
+    const startDist = Math.hypot(goal.x - state.x, goal.y - state.y);
     // teen term: goal ki taraf, obstacle se door, speed zyada
-    var heading = (startDist - distToGoal) / Math.max(0.001, startDist);
-    var clearance = Math.min(1, minObs / 2);
-    var speed = v / this.maxV;
+    const heading = (startDist - distToGoal) / Math.max(0.001, startDist);
+    const clearance = Math.min(1, minObs / 2);
+    const speed = v / this.maxV;
     return this.alpha * heading + 0.3 * clearance + 0.2 * speed;
   };
 
-  var api = { PurePursuit: PurePursuit, DWA: DWA, wrapAngle: wrapAngle };
+  const api = { PurePursuit: PurePursuit, DWA: DWA, wrapAngle: wrapAngle };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFTracking = api;
 

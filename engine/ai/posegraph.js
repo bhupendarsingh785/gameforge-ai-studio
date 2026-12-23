@@ -62,7 +62,7 @@
   //   Cauchy: w = 1 / (1 + (e/k)^2)
   //
   // Cauchy Huber se bhi tez girta hai — bade outlier ko lagbhag ignore.
-  var KERNELS = {
+  const KERNELS = {
     none: function () { return 1; },
     huber: function (e, k) {
       var a = Math.abs(e);
@@ -111,7 +111,7 @@
           - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0])
           + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]);
     if (Math.abs(d) < 1e-12) return null;
-    var R = Z3();
+    const R = Z3();
     R[0][0] = (M[1][1] * M[2][2] - M[1][2] * M[2][1]) / d;
     R[0][1] = (M[0][2] * M[2][1] - M[0][1] * M[2][2]) / d;
     R[0][2] = (M[0][1] * M[1][2] - M[0][2] * M[1][1]) / d;
@@ -137,8 +137,8 @@
 
   /** Do poses ke beech relative transform: T_i^-1 * T_j */
   function between(a, b) {
-    var Ma = toMat(a), Mb = toMat(b);
-    var Ia = inv3(Ma);
+    const Ma = toMat(a), Mb = toMat(b);
+    const Ia = inv3(Ma);
     if (!Ia) return null;
     return toPose(mul3(Ia, Mb));
   }
@@ -178,9 +178,9 @@
     o = o || {};
     var info = o.info;
     if (!info) {
-      var sx = o.sx === undefined ? 1 : o.sx;
-      var sy = o.sy === undefined ? 1 : o.sy;
-      var sth = o.sth === undefined ? 1 : o.sth;
+      const sx = o.sx === undefined ? 1 : o.sx;
+      const sy = o.sy === undefined ? 1 : o.sy;
+      const sth = o.sth === undefined ? 1 : o.sth;
       info = [[1 / (sx * sx), 0, 0],
               [0, 1 / (sy * sy), 0],
               [0, 0, 1 / (sth * sth)]];
@@ -193,11 +193,11 @@
   /** Ek edge ka error vector. */
   PoseGraph.prototype.edgeError = function (e) {
     var a = this.nodes[e.i], b = this.nodes[e.j];
-    var pred = between(a, b);
+    const pred = between(a, b);
     if (!pred) return null;
     var z = { x: e.dx, y: e.dy, th: e.dth };
     // e = z^-1 * pred  (ya pred - z, chhote angle ke liye)
-    var Iz = inv3(toMat(z));
+    const Iz = inv3(toMat(z));
     if (!Iz) return null;
     var M = mul3(Iz, toMat(pred));
     var err = toPose(M);
@@ -231,7 +231,7 @@
   PoseGraph.prototype.optimize = function () {
     var n = this.nodes.length;
     if (n < 2) return this.chi2();
-    var dim = 3 * n;
+    const dim = 3 * n;
     var lambda = this.lambda;
 
     for (var it = 0; it < this.maxIter; it++) {
@@ -262,7 +262,7 @@
           var w = kf(Math.sqrt(Math.max(0, m2)), this.kernelK);
           if (w < 1) this.outliers++;
           if (w < 1) {
-            var inf2 = Z3();
+            const inf2 = Z3();
             for (var ia2 = 0; ia2 < 3; ia2++)
               for (var ib2 = 0; ib2 < 3; ib2++) inf2[ia2][ib2] = inf[ia2][ib2] * w;
             inf = inf2;
@@ -275,7 +275,7 @@
         // BUG tha: inner loop `c < 3` tha, par state 6 dimension ka hai.
         // Isliye state ke aakhri 3 column (node j) kabhi bharte hi nahi the
         // aur H[3][3] = 0 aa jaata tha — optimizer node j ko hilata hi nahi.
-        var JtOi = [];
+        const JtOi = [];
         for (var a = 0; a < 3; a++) {
           var row = new Array(6).fill(0);
           for (var c = 0; c < 6; c++) {
@@ -287,7 +287,7 @@
         }
 
         // b += JtOi * err  (6)
-        var bi = new Array(6).fill(0);
+        const bi = new Array(6).fill(0);
         for (var a2 = 0; a2 < 6; a2++) {
           var s2 = 0;
           for (var c2 = 0; c2 < 3; c2++) s2 += JtOi[c2][a2] * err[c2];
@@ -295,9 +295,9 @@
         }
 
         // H += JtOi * J  (6x6)
-        var Hi = [];
+        const Hi = [];
         for (var a3 = 0; a3 < 6; a3++) {
-          var row3 = new Array(6).fill(0);
+          const row3 = new Array(6).fill(0);
           for (var b3 = 0; b3 < 6; b3++) {
             var s3 = 0;
             for (var c3 = 0; c3 < 3; c3++) s3 += JtOi[c3][a3] * J[c3][b3];
@@ -307,7 +307,7 @@
         }
 
         // scatter 6x6 -> dim x dim
-        var idx = [3 * e.i, 3 * e.i + 1, 3 * e.i + 2,
+        const idx = [3 * e.i, 3 * e.i + 1, 3 * e.i + 2,
                    3 * e.j, 3 * e.j + 1, 3 * e.j + 2];
         for (var a4 = 0; a4 < 6; a4++)
           for (var b4 = 0; b4 < 6; b4++)
@@ -328,7 +328,7 @@
       for (var d3 = 0; d3 < dim; d3++) H[d3][d3] += lambda;
 
       // SPARSE: bade graph par PCG (O(N) per iter), chhote par direct
-      var rhs = b.map(function (v) { return -v; });
+      const rhs = b.map(function (v) { return -v; });
       // PCG tolerance — 1e-10 bahut tight tha, 500 iteration lagte the
       // aur posegraph 1.7s le raha tha. LM khud hi iterative hai, isliye
       // har inner solve ko perfect chahiye hi nahi. 1e-5 kaafi hai.
@@ -338,15 +338,15 @@
       if (!dx) { lambda *= 10; continue; }
 
       // step lagao
-      var old = this.nodes.map(function (p) { return { x: p.x, y: p.y, th: p.th }; });
-      var before = this.chi2();
+      const old = this.nodes.map(function (p) { return { x: p.x, y: p.y, th: p.th }; });
+      const before = this.chi2();
       for (var p2 = 0; p2 < n; p2++) {
         if (this.nodes[p2].fixed) continue;
         this.nodes[p2].x += dx[3 * p2];
         this.nodes[p2].y += dx[3 * p2 + 1];
         this.nodes[p2].th = wrap(this.nodes[p2].th + dx[3 * p2 + 2]);
       }
-      var after = this.chi2();
+      const after = this.chi2();
 
       if (after < before) {
         lambda = Math.max(1e-9, lambda * 0.5);
@@ -385,27 +385,27 @@
    */
   PoseGraph.prototype._jacobianAnalytic = function (e) {
     var a = this.nodes[e.i], b = this.nodes[e.j];
-    var ci = Math.cos(a.th), si = Math.sin(a.th);
-    var cz = Math.cos(e.dth), sz = Math.sin(e.dth);
-    var vx = b.x - a.x, vy = b.y - a.y;
+    const ci = Math.cos(a.th), si = Math.sin(a.th);
+    const cz = Math.cos(e.dth), sz = Math.sin(e.dth);
+    const vx = b.x - a.x, vy = b.y - a.y;
 
     // R_z^T * R_i^T   (2x2)
     // R_i^T = [[ci, si], [-si, ci]] ; R_z^T = [[cz, sz], [-sz, cz]]
     // matrix multiply: R_z^T (2x2) * R_i^T (2x2)
     // R_z^T = [[cz, sz], [-sz, cz]]
     // R_i^T = [[ci, si], [-si, ci]]
-    var m00 = cz * ci + sz * (-si);
-    var m01 = cz * si + sz * ci;
-    var m10 = -sz * ci + cz * (-si);
-    var m11 = -sz * si + cz * ci;
+    const m00 = cz * ci + sz * (-si);
+    const m01 = cz * si + sz * ci;
+    const m10 = -sz * ci + cz * (-si);
+    const m11 = -sz * si + cz * ci;
 
     // ∂d/∂θ_i = [[-si, ci], [-ci, -si]] * (vx, vy)
-    var ddx = -si * vx + ci * vy;
-    var ddy = -ci * vx - si * vy;
+    const ddx = -si * vx + ci * vy;
+    const ddy = -ci * vx - si * vy;
 
     // ∂e_t/∂θ_i = R_z^T * (ddx, ddy)
-    var etx = cz * ddx + sz * ddy;
-    var ety = -sz * ddx + cz * ddy;
+    const etx = cz * ddx + sz * ddy;
+    const ety = -sz * ddx + cz * ddy;
 
     var J = [];
     for (var r = 0; r < 3; r++) J.push(new Array(6).fill(0));
@@ -429,21 +429,21 @@
 
   /** Numerical Jacobian (3x6) — analytic se kam error-prone. */
   PoseGraph.prototype._jacobian = function (e) {
-    var eps = 1e-6;
+    const eps = 1e-6;
     var J = [];
     for (var a = 0; a < 3; a++) J.push(new Array(6).fill(0));
-    var base = this.edgeError(e);
+    const base = this.edgeError(e);
     if (!base) return null;
 
-    var savedI = { x: this.nodes[e.i].x, y: this.nodes[e.i].y, th: this.nodes[e.i].th };
-    var savedJ = { x: this.nodes[e.j].x, y: this.nodes[e.j].y, th: this.nodes[e.j].th };
+    const savedI = { x: this.nodes[e.i].x, y: this.nodes[e.i].y, th: this.nodes[e.i].th };
+    const savedJ = { x: this.nodes[e.j].x, y: this.nodes[e.j].y, th: this.nodes[e.j].th };
 
     for (var d = 0; d < 6; d++) {
-      var node = d < 3 ? e.i : e.j;
-      var comp = d % 3;
-      var key = comp === 0 ? 'x' : (comp === 1 ? 'y' : 'th');
+      const node = d < 3 ? e.i : e.j;
+      const comp = d % 3;
+      const key = comp === 0 ? 'x' : (comp === 1 ? 'y' : 'th');
       this.nodes[node][key] += eps;
-      var pert = this.edgeError(e);
+      const pert = this.edgeError(e);
       this.nodes[node][key] -= eps;
       if (!pert) continue;
       for (var a2 = 0; a2 < 3; a2++) {
@@ -474,8 +474,8 @@
   function pcg(A, b, o) {
     o = o || {};
     var n = b.length;
-    var maxIter = o.maxIter === undefined ? Math.min(500, 4 * n) : o.maxIter;
-    var tol = o.tol === undefined ? 1e-8 : o.tol;
+    const maxIter = o.maxIter === undefined ? Math.min(500, 4 * n) : o.maxIter;
+    const tol = o.tol === undefined ? 1e-8 : o.tol;
 
     var x = new Array(n).fill(0);
     var r = b.slice();
@@ -484,15 +484,15 @@
     for (var i = 0; i < n; i++) M[i] = Math.abs(A[i][i]) > 1e-12 ? 1 / A[i][i] : 1;
 
     var z = r.map(function (v, i) { return v * M[i]; });
-    var p = z.slice();
+    const p = z.slice();
     var rz = 0;
     for (var i2 = 0; i2 < n; i2++) rz += r[i2] * z[i2];
-    var bnorm = Math.sqrt(b.reduce(function (a, v) { return a + v * v; }, 0));
+    const bnorm = Math.sqrt(b.reduce(function (a, v) { return a + v * v; }, 0));
     if (bnorm < 1e-14) return x;
 
     for (var it = 0; it < maxIter; it++) {
       // Ap
-      var Ap = new Array(n).fill(0);
+      const Ap = new Array(n).fill(0);
       for (var a = 0; a < n; a++) {
         var s = 0;
         var row = A[a];
@@ -502,17 +502,17 @@
       var pAp = 0;
       for (var i3 = 0; i3 < n; i3++) pAp += p[i3] * Ap[i3];
       if (Math.abs(pAp) < 1e-18) break;
-      var alpha = rz / pAp;
+      const alpha = rz / pAp;
 
       for (var i4 = 0; i4 < n; i4++) { x[i4] += alpha * p[i4]; r[i4] -= alpha * Ap[i4]; }
 
-      var rn = Math.sqrt(r.reduce(function (a2, v) { return a2 + v * v; }, 0));
+      const rn = Math.sqrt(r.reduce(function (a2, v) { return a2 + v * v; }, 0));
       if (rn / bnorm < tol) break;
 
       for (var i5 = 0; i5 < n; i5++) z[i5] = r[i5] * M[i5];
       var rz2 = 0;
       for (var i6 = 0; i6 < n; i6++) rz2 += r[i6] * z[i6];
-      var beta = rz2 / rz;
+      const beta = rz2 / rz;
       rz = rz2;
       for (var i7 = 0; i7 < n; i7++) p[i7] = z[i7] + beta * p[i7];
     }
@@ -529,7 +529,7 @@
       for (var r = col + 1; r < n; r++)
         if (Math.abs(M[r][col]) > Math.abs(M[piv][col])) piv = r;
       if (Math.abs(M[piv][col]) < 1e-14) return null;
-      var t = M[col]; M[col] = M[piv]; M[piv] = t;
+      const t = M[col]; M[col] = M[piv]; M[piv] = t;
       var d = M[col][col];
       for (var j = col; j <= n; j++) M[col][j] /= d;
       for (var r2 = 0; r2 < n; r2++) {
@@ -548,7 +548,7 @@
     return this.nodes.map(function (p) { return { x: p.x, y: p.y, th: p.th }; });
   };
 
-  var api = { PoseGraph: PoseGraph, between: between, wrap: wrap,
+  const api = { PoseGraph: PoseGraph, between: between, wrap: wrap,
               solve: solve, pcg: pcg, KERNELS: KERNELS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFPoseGraph = api;

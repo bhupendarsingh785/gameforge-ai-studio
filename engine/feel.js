@@ -146,11 +146,11 @@
    * @param {number} dt  1/tickRate
    */
   Controller.prototype.step = function (input, solids, dt) {
-    var c = this.cfg, b = this.body;
+    const c = this.cfg, b = this.body;
     this.tick++;
 
-    var jumpNow = !!input.jump;
-    var pressed = jumpNow && !this._prevJump;
+    const jumpNow = !!input.jump;
+    const pressed = jumpNow && !this._prevJump;
 
     // ── coyote: sirf jab zameen par ho AUR upar na ja raha ho ──────────
     // (upar jaate waqt refresh karna double-jump de deta hai)
@@ -158,8 +158,8 @@
     if (pressed) this.lastPressTick = this.tick;
 
     // ── jump: buffer + coyote dono check ──────────────────────────────
-    var buffered = (this.tick - this.lastPressTick) <= c.bufferTicks;
-    var canCoyote = (this.tick - this.lastGroundTick) <= c.coyoteTicks;
+    const buffered = (this.tick - this.lastPressTick) <= c.bufferTicks;
+    const canCoyote = (this.tick - this.lastGroundTick) <= c.coyoteTicks;
     if (buffered && canCoyote) {
       b.vy = -c.launchSpeed;
       // DONO consume karo — warna coyote window me doosra jump mil jaata hai
@@ -185,11 +185,11 @@
         if (b.vy < 0) {
           // Half-tick tolerance — 30 Hz par 1 tick = 33 ms, isliye 60 ms ka
           // tap 66 ms ban jaata. Bina tolerance ke rate se farak aata hai.
-          var tol = 0.5 / c.tickRate;
-          var ht = Math.max(0, this.holdTime - tol);
-          var frac = Math.min(1, Math.max(0, (ht - c.tapWindow) /
+          const tol = 0.5 / c.tickRate;
+          const ht = Math.max(0, this.holdTime - tol);
+          const frac = Math.min(1, Math.max(0, (ht - c.tapWindow) /
                                              Math.max(1e-6, c.fullHold - c.tapWindow)));
-          var cut = c.jumpCut + (1 - c.jumpCut) * frac;
+          const cut = c.jumpCut + (1 - c.jumpCut) * frac;
           b.vy *= cut;
         }
         this.jumping = false;
@@ -198,11 +198,11 @@
     if (b.vy >= 0) this.jumping = false;
 
     // ── horizontal: accel/decel, air control ──────────────────────────
-    var want = (input.right ? 1 : 0) - (input.left ? 1 : 0);
-    var accel = b.onGround ? c.groundAccel : c.groundAccel * c.airControl;
+    const want = (input.right ? 1 : 0) - (input.left ? 1 : 0);
+    const accel = b.onGround ? c.groundAccel : c.groundAccel * c.airControl;
     if (want !== 0) {
       this.facing = want;
-      var target = want * c.runSpeed;
+      const target = want * c.runSpeed;
       if (Math.abs(b.vx) < Math.abs(target)) {
         b.vx += Math.sign(target) * accel * dt;
         if (Math.sign(b.vx) !== Math.sign(target)) b.vx = target * 0.1;
@@ -211,7 +211,7 @@
         b.vx = target;
       }
     } else {
-      var dec = b.onGround ? c.groundDecel : c.groundDecel * c.airControl;
+      const dec = b.onGround ? c.groundDecel : c.groundDecel * c.airControl;
       if (Math.abs(b.vx) <= dec * dt) b.vx = 0;
       else b.vx -= Math.sign(b.vx) * dec * dt;
     }
@@ -224,7 +224,7 @@
     // "gravity jodo, phir move karo" v0*dt/2 se kam peak deta hai —
     // 30 Hz par 10% kam. Half-step se height HAR tick rate par same:
     //   vy += 0.5*g*dt  ->  move  ->  vy += 0.5*g*dt
-    var wasGround = b.onGround;
+    const wasGround = b.onGround;
     b.vy += 0.5 * g * dt;
     if (b.vy > c.maxFall) b.vy = c.maxFall;
     b.move(dt, solids);              // gravity NAHI — sirf move + collide
@@ -234,7 +234,7 @@
 
     // ── level bounds — duniya se bahar na jaaye ──────────────────────
     if (this.bounds) {
-      var bd = this.bounds;
+      const bd = this.bounds;
       if (bd.minX !== undefined && b.x < bd.minX) { b.x = bd.minX; if (b.vx < 0) b.vx = 0; }
       if (bd.maxX !== undefined && b.x + b.w > bd.maxX) { b.x = bd.maxX - b.w; if (b.vx > 0) b.vx = 0; }
       if (bd.maxY !== undefined && b.y > bd.maxY) { b.y = bd.maxY; b.vy = 0; }
@@ -245,7 +245,7 @@
     return b;
   };
 
-  var api = { FeelConfig: FeelConfig, Controller: Controller };
+  const api = { FeelConfig: FeelConfig, Controller: Controller };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFFeel = api;
 

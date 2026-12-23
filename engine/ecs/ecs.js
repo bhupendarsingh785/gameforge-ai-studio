@@ -27,7 +27,7 @@
 
   /** Naya entity. @returns {number} id */
   World.prototype.create = function () {
-    var id = this._nextId++;
+    const id = this._nextId++;
     this.entities.add(id);
     return id;
   };
@@ -76,15 +76,15 @@
    * Cache: same query dobara -> wahi array (jab tak world badle na).
    */
   World.prototype.query = function (names) {
-    var key = names.join(',');
+    const key = names.join(',');
     if (this._qcache[key]) return this._qcache[key];
-    var sets = names.map(function (n) {
+    const sets = names.map(function (n) {
       return this.comp[n] || new Map();
     }, this);
     // sabse chhoti set se shuru — tez
     sets.sort(function (a, b) { return a.size - b.size; });
-    var out = [];
-    var base = sets[0];
+    const out = [];
+    const base = sets[0];
     if (!base || base.size === 0) { this._qcache[key] = out; return out; }
     base.forEach(function (_, id) {
       for (var i = 1; i < sets.length; i++) {
@@ -105,7 +105,7 @@
     }
   };
 
-  var api = { World: World };
+  const api = { World: World };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFECS = api;
 

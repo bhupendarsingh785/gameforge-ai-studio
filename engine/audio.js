@@ -17,7 +17,7 @@
   function ensure() {
     if (ctx) return ctx;
     if (typeof window === 'undefined') return null;
-    var AC = window.AudioContext || window.webkitAudioContext;
+    const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     ctx = new AC();
     return ctx;
@@ -25,13 +25,13 @@
 
   /** Note name se Hz — "A4" -> 440 */
   function noteHz(name) {
-    var m = /^([A-G])(#|b)?(-?\d)$/.exec(name);
+    const m = /^([A-G])(#|b)?(-?\d)$/.exec(name);
     if (!m) return 440;
     var base = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]];
     if (m[2] === '#') base += 1;
     if (m[2] === 'b') base -= 1;
-    var oct = parseInt(m[3], 10);
-    var midi = (oct + 1) * 12 + base;      // C4 = 60
+    const oct = parseInt(m[3], 10);
+    const midi = (oct + 1) * 12 + base;      // C4 = 60
     return 440 * Math.pow(2, (midi - 69) / 12);
   }
 
@@ -43,17 +43,17 @@
     var c = ensure();
     if (!c) return;
     o = o || {};
-    var t = c.currentTime;
+    const t = c.currentTime;
     var dur = o.dur || 0.1;
-    var osc = c.createOscillator();
+    const osc = c.createOscillator();
     var gain = c.createGain();
     osc.type = o.type || 'square';
-    var f = o.note ? noteHz(o.note) : (o.freq || 440);
+    const f = o.note ? noteHz(o.note) : (o.freq || 440);
     osc.frequency.setValueAtTime(f, t);
     if (o.slide) osc.frequency.exponentialRampToValueAtTime(
       Math.max(20, f * o.slide), t + dur);
     // envelope — click nahi
-    var vol = o.vol !== undefined ? o.vol : 0.15;
+    const vol = o.vol !== undefined ? o.vol : 0.15;
     gain.gain.setValueAtTime(0.0001, t);
     gain.gain.exponentialRampToValueAtTime(vol, t + 0.008);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -67,19 +67,19 @@
     if (!c) return;
     o = o || {};
     var dur = o.dur || 0.15;
-    var n = Math.floor(c.sampleRate * dur);
-    var buf = c.createBuffer(1, n, c.sampleRate);
-    var d = buf.getChannelData(0);
+    const n = Math.floor(c.sampleRate * dur);
+    const buf = c.createBuffer(1, n, c.sampleRate);
+    const d = buf.getChannelData(0);
     for (var i = 0; i < n; i++) {
       // decay — shuru me tez, phir dheemi
-      var env = Math.pow(1 - i / n, o.decay || 2);
+      const env = Math.pow(1 - i / n, o.decay || 2);
       d[i] = (Math.random() * 2 - 1) * env;
     }
-    var src = c.createBufferSource();
+    const src = c.createBufferSource();
     src.buffer = buf;
     var gain = c.createGain();
     gain.gain.value = o.vol !== undefined ? o.vol : 0.2;
-    var filter = c.createBiquadFilter();
+    const filter = c.createBiquadFilter();
     filter.type = 'lowpass';
     filter.frequency.value = o.cutoff || 1200;
     src.connect(filter); filter.connect(gain); gain.connect(c.destination);
@@ -87,7 +87,7 @@
   }
 
   /** Game ke bane hue sounds */
-  var SFX = {
+  const SFX = {
     jump:  function () { beep({ note: 'C5', dur: 0.09, type: 'square', vol: 0.10, slide: 1.5 }); },
     land:  function () { noise({ dur: 0.08, vol: 0.12, cutoff: 600 }); },
     coin:  function () { beep({ note: 'E6', dur: 0.06, type: 'sine', vol: 0.12 });
@@ -101,7 +101,7 @@
                         }); }
   };
 
-  var api = { ensure: ensure, noteHz: noteHz, beep: beep, noise: noise, SFX: SFX };
+  const api = { ensure: ensure, noteHz: noteHz, beep: beep, noise: noise, SFX: SFX };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFAudio = api;
 

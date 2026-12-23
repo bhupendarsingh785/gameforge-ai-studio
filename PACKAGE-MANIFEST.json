@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
-  "version": "0.55.0",
-  "file_count": 193,
+  "version": "0.56.0",
+  "file_count": 195,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -19,6 +19,7 @@
     "asei/decision.js",
     "asei/orchestrator.js",
     "asei/safety.js",
+    "asei/selfupgrade.js",
     "core/README.md",
     "docs/AI_GAME_CREATION_PIPELINE.md",
     "docs/ARCHITECTURE.md",
@@ -93,6 +94,7 @@
     "knowledge/asli-browser-test.md",
     "knowledge/asli-machine-learning.md",
     "knowledge/asli-photo-test.md",
+    "knowledge/asli-self-upgrade.md",
     "knowledge/broadphase-jps.md",
     "knowledge/browser-matrix.md",
     "knowledge/browser-suite.md",

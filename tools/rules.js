@@ -39,7 +39,7 @@ for (const d of ['engine', 'asei', 'forge', 'tools']) walk(path.join(ROOT, d), f
  */
 function stripComments(src) {
   return src.split('\n').map(function (l) {
-    var t = l.trim();
+    const t = l.trim();
     if (t.startsWith('//') || t.startsWith('*') || t.startsWith('/*')) return '';
     return l;
   });
@@ -48,7 +48,7 @@ function stripComments(src) {
 /** CLI entry point? (shebang wali file — top-level call theek hai) */
 function isCli(fp) {
   try {
-    var head = fs.readFileSync(fp, 'utf8').slice(0, 60);
+    const head = fs.readFileSync(fp, 'utf8').slice(0, 60);
     return /^#!/.test(head);
   } catch (e) { return false; }
 }

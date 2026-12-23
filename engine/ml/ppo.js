@@ -40,7 +40,7 @@ function PPO(nIn, nAct, o) {
   this.lambda = o.lambda === undefined ? 0.95 : o.lambda;
   this.clip = o.clip === undefined ? 0.2 : o.clip;
   this.entropyCoef = o.entropyCoef === undefined ? 0.01 : o.entropyCoef;
-  var h = o.hidden || [32, 32];
+  const h = o.hidden || [32, 32];
 
   // actor — policy (softmax over actions)
   this.actor = new neural.Net([nIn].concat(h).concat([nAct]),
@@ -79,7 +79,7 @@ PPO.prototype.greedy = function (s) {
 /** Transition yaad rakho (on-policy — trajectory). */
 PPO.prototype.remember = function (s, a, r, s2, done) {
   var p = this.probs(s);
-  var v = this.critic.forward(s)[0];
+  const v = this.critic.forward(s)[0];
   this.traj.push({ s: s, a: a, r: r, s2: s2, done: !!done,
                    logp: Math.log(Math.max(p[a], 1e-12)), v: v });
 };
@@ -94,8 +94,8 @@ PPO.prototype._gae = function () {
   var last = 0;
   for (var t = this.traj.length - 1; t >= 0; t--) {
     var tr = this.traj[t];
-    var vNext = tr.done ? 0 : this.critic.forward(tr.s2)[0];
-    var delta = tr.r + this.gamma * vNext - tr.v;
+    const vNext = tr.done ? 0 : this.critic.forward(tr.s2)[0];
+    const delta = tr.r + this.gamma * vNext - tr.v;
     last = delta + this.gamma * this.lambda * (tr.done ? 0 : last);
     adv[t] = last;
   }
@@ -111,8 +111,8 @@ PPO.prototype.update = function (epochs) {
   epochs = epochs || 4;
   var adv = this._gae();
   // normalize advantage (variance kam karo)
-  var mean = adv.reduce(function (a, b) { return a + b; }, 0) / adv.length;
-  var std = Math.sqrt(adv.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / adv.length) + 1e-8;
+  const mean = adv.reduce(function (a, b) { return a + b; }, 0) / adv.length;
+  const std = Math.sqrt(adv.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / adv.length) + 1e-8;
   for (var i = 0; i < adv.length; i++) adv[i] = (adv[i] - mean) / std;
 
   var totalLoss = 0, totalEnt = 0, n = 0;
@@ -121,20 +121,20 @@ PPO.prototype.update = function (epochs) {
     for (var t = 0; t < this.traj.length; t++) {
       var tr = this.traj[t];
       var p = this.probs(tr.s);
-      var logpNew = Math.log(Math.max(p[tr.a], 1e-12));
-      var ratio = Math.exp(logpNew - tr.logp);
+      const logpNew = Math.log(Math.max(p[tr.a], 1e-12));
+      const ratio = Math.exp(logpNew - tr.logp);
       var A = adv[t];
 
       // clipped surrogate: min(r*A, clip(r)*A)
-      var unclipped = ratio * A;
-      var clipped = Math.max(1 - this.clip, Math.min(1 + this.clip, ratio)) * A;
-      var surrogate = Math.min(unclipped, clipped);
+      const unclipped = ratio * A;
+      const clipped = Math.max(1 - this.clip, Math.min(1 + this.clip, ratio)) * A;
+      const surrogate = Math.min(unclipped, clipped);
 
       // policy gradient — agar clipped ne rok diya to gradient 0
-      var useRatio = (unclipped <= clipped) ? ratio : 0;
-      var dLogit = new Array(this.nA).fill(0);
+      const useRatio = (unclipped <= clipped) ? ratio : 0;
+      const dLogit = new Array(this.nA).fill(0);
       for (var a = 0; a < this.nA; a++) {
-        var onehot = (a === tr.a) ? 1 : 0;
+        const onehot = (a === tr.a) ? 1 : 0;
         dLogit[a] = -useRatio * A * (onehot - p[a]);   // d/dlogit of log π
       }
       // entropy bonus — exploration bachaye rakho
@@ -147,7 +147,7 @@ PPO.prototype.update = function (epochs) {
       this.actor.trainGrad(tr.s, dLogit);
 
       // critic — value ko return ki taraf (yeh MSE hai, sahi hai)
-      var ret = tr.v + A * std + mean;
+      const ret = tr.v + A * std + mean;
       this.critic.trainMSE(tr.s, [ret]);
 
       totalLoss += -surrogate;
@@ -156,7 +156,7 @@ PPO.prototype.update = function (epochs) {
     }
   }
 
-  var avgLoss = totalLoss / n;
+  const avgLoss = totalLoss / n;
   this.losses.push(avgLoss);
   this.entropy = totalEnt / n;
   this.steps++;

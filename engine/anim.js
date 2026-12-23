@@ -95,7 +95,7 @@
     return 'idle';
   }
 
-  var api = { Clip: Clip, Animator: Animator,
+  const api = { Clip: Clip, Animator: Animator,
               playerClips: playerClips, clipFor: clipFor };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFAnim = api;

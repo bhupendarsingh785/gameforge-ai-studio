@@ -12,7 +12,7 @@
 (function (root) {
   'use strict';
 
-  var G = 9.81;                 // m/s^2 — asli gravity
+  const G = 9.81;                 // m/s^2 — asli gravity
 
   /**
    * AABB — axis-aligned bounding box.
@@ -36,8 +36,8 @@
 
   /** Kitna andar ghusa — dono axis par. Resolution ke liye. */
   Box.prototype.penetration = function (o) {
-    var dx = Math.min(this.right() - o.x, o.right() - this.x);
-    var dy = Math.min(this.bottom() - o.y, o.bottom() - this.y);
+    const dx = Math.min(this.right() - o.x, o.right() - this.x);
+    const dy = Math.min(this.bottom() - o.y, o.bottom() - this.y);
     return { x: dx, y: dy };
   };
 
@@ -82,7 +82,7 @@
   Body.prototype.nearbySolids = function (hash) {
     if (!hash) return null;
     // body ke thoda bada box me dhoondo — velocity ke liye margin
-    var m = 2;
+    const m = 2;
     return hash.near({ x: this.x - m, y: this.y - m,
                        w: this.w + 2 * m, h: this.h + 2 * m });
   };
@@ -195,7 +195,7 @@
     return Math.abs(v) / G;
   }
 
-  var api = { G: G, Box: Box, Body: Body,
+  const api = { G: G, Box: Box, Body: Body,
               jumpVelocity: jumpVelocity, timeToApex: timeToApex };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

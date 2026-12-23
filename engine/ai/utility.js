@@ -28,7 +28,7 @@
   'use strict';
 
   /** Response curves — raw 0-1 ko tune karte hain. */
-  var CURVES = {
+  const CURVES = {
     linear: function (x) { return x; },
     quad: function (x) { return x * x; },
     cubic: function (x) { return x * x * x; },
@@ -57,12 +57,12 @@
   Action.prototype.score = function (world) {
     var s = this.weight;
     for (var i = 0; i < this.considerations.length; i++) {
-      var c = this.considerations[i];
+      const c = this.considerations[i];
       var raw;
       try { raw = c.score(world); } catch (e) { raw = 0; }
       if (!isFinite(raw)) raw = 0;
       raw = Math.max(0, Math.min(1, raw));
-      var curve = CURVES[c.curve] || CURVES.linear;
+      const curve = CURVES[c.curve] || CURVES.linear;
       s *= (c.threshold !== undefined) ? CURVES.step(raw, c.threshold) : curve(raw);
       if (s === 0) return 0;        // jaldi nikalo
     }
@@ -83,7 +83,7 @@
 
   Brain.prototype.pick = function (world) {
     var best = null, bestScore = -1;
-    var scores = {};
+    const scores = {};
     for (var i = 0; i < this.actions.length; i++) {
       var a = this.actions[i];
       var s = a.score(world);
@@ -107,7 +107,7 @@
     return a ? a.name : null;
   };
 
-  var api = { Action: Action, Brain: Brain, CURVES: CURVES };
+  const api = { Action: Action, Brain: Brain, CURVES: CURVES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFUtility = api;
 

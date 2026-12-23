@@ -47,7 +47,7 @@
   State.prototype.has = function (k) { return !!this.facts[k]; };
 
   State.prototype.key = function () {
-    var keys = Object.keys(this.facts).sort();
+    const keys = Object.keys(this.facts).sort();
     var out = '';
     // BUG: mutation '`<`' -> '`<=`' commit ho gaya tha (leftover .mutbak
     // se). keys[keys.length] undefined hai -> key me "undefined:0;" jud
@@ -62,7 +62,7 @@
 
   /** Effects lagao — naya state. */
   State.prototype.apply = function (effects) {
-    var s = this.clone();
+    const s = this.clone();
     for (var k in effects) s.facts[k] = !!effects[k];
     return s;
   };
@@ -115,7 +115,7 @@
     alpha = alpha === undefined ? 0.2 : alpha;
     this.tries++;
     if (success) this.successes++;
-    var r = success ? (reward === undefined ? 1 : reward) : 0;
+    const r = success ? (reward === undefined ? 1 : reward) : 0;
     // Q(a) = Q(a) + alpha * (return - Q(a))
     this.value = this.value + alpha * (r - this.value);
     if (this.value < 0.05) this.value = 0.05;
@@ -141,8 +141,8 @@
    */
   Planner.prototype.plan = function (start, goal) {
     if (start.goalMet(goal)) return [];
-    var open = [{ state: start, plan: [], cost: 0, h: heuristic(start, goal) }];
-    var seen = {};
+    const open = [{ state: start, plan: [], cost: 0, h: heuristic(start, goal) }];
+    const seen = {};
     seen[start.key()] = 0;
     var expanded = 0;
 
@@ -152,7 +152,7 @@
       for (var i = 1; i < open.length; i++) {
         if (open[i].cost + open[i].h < open[bi].cost + open[bi].h) bi = i;
       }
-      var node = open.splice(bi, 1)[0];
+      const node = open.splice(bi, 1)[0];
       expanded++;
 
       // GOAL CHECK POP PAR — push par nahi.
@@ -169,12 +169,12 @@
       for (var a = 0; a < this.actions.length; a++) {
         var act = this.actions[a];
         if (!node.state.satisfies(act.pre)) continue;
-        var next = node.state.apply(act.eff);
+        const next = node.state.apply(act.eff);
         // bekaar action (kuch nahi badla) — skip
         if (next.key() === node.state.key()) continue;
 
-        var ncost = node.cost + act.cost();
-        var k = next.key();
+        const ncost = node.cost + act.cost();
+        const k = next.key();
         if (seen[k] !== undefined && seen[k] <= ncost) continue;
         seen[k] = ncost;
 
@@ -188,11 +188,11 @@
 
   /** Goal tak nahi pahunch sakte to kya missing hai? */
   Planner.prototype.explain = function (start, goal) {
-    var missing = [];
+    const missing = [];
     for (var k in goal) {
       if (!!start.facts[k] !== !!goal[k]) missing.push(k);
     }
-    var unreachable = [];
+    const unreachable = [];
     for (var i = 0; i < missing.length; i++) {
       var f = missing[i];
       var can = false;
@@ -243,7 +243,7 @@
     // Bug tha: plan cache ho jaata tha aur duniya badalne par bhi purana
     // action chalta rehta tha (precondition meet na hone par bhi).
     if (this.plan_ && this.planIndex < this.plan_.length) {
-      var cur = this.plan_[this.planIndex];
+      const cur = this.plan_[this.planIndex];
       if (cur && !state.satisfies(cur.pre)) {
         this.plan_ = null;
         this.planIndex = 0;
@@ -290,7 +290,7 @@
     return out;
   };
 
-  var api = { State: State, Action: Action, Planner: Planner, Brain: Brain };
+  const api = { State: State, Action: Action, Planner: Planner, Brain: Brain };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFPlanner = api;
 

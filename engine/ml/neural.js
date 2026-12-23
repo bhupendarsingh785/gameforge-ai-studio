@@ -45,12 +45,12 @@
 
   /** Box-Muller — normal distribution (He init ke liye). */
   function gauss(rnd) {
-    var u = 1 - rnd(), v = rnd();
+    const u = 1 - rnd(), v = rnd();
     return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
   }
 
   // ── ACTIVATIONS ──────────────────────────────────────────────────
-  var ACT = {
+  const ACT = {
     relu: { f: function (z) { return z > 0 ? z : 0; },
             d: function (z) { return z > 0 ? 1 : 0; } },
     // Leaky ReLU — "dying ReLU" se bachata hai (Maas et al. 2013)
@@ -88,7 +88,7 @@
     this.actName = actName || 'relu';
 
     // He init (ReLU) / Xavier (tanh, sigmoid)
-    var scale = (this.actName === 'relu')
+    const scale = (this.actName === 'relu')
       ? Math.sqrt(2 / nIn)
       : Math.sqrt(1 / nIn);
 
@@ -127,7 +127,7 @@
     var dZ = new Array(this.nOut);
     for (var o = 0; o < this.nOut; o++) dZ[o] = dA[o] * this.act.d(this._z[o]);
 
-    var dX = new Array(this.nIn).fill(0);
+    const dX = new Array(this.nIn).fill(0);
     for (var o2 = 0; o2 < this.nOut; o2++) {
       var g = dZ[o2];
       var row = this.W[o2];
@@ -149,17 +149,17 @@
       // b
       this.mb[o] = beta1 * this.mb[o] + (1 - beta1) * g;
       this.vb[o] = beta2 * this.vb[o] + (1 - beta2) * g * g;
-      var mbh = this.mb[o] / (1 - Math.pow(beta1, t));
-      var vbh = this.vb[o] / (1 - Math.pow(beta2, t));
+      const mbh = this.mb[o] / (1 - Math.pow(beta1, t));
+      const vbh = this.vb[o] / (1 - Math.pow(beta2, t));
       this.b[o] -= lr * mbh / (Math.sqrt(vbh) + eps);
       // W
       var row = this.W[o], mw = this.mW[o], vw = this.vW[o];
       for (var i = 0; i < this.nIn; i++) {
-        var gw = g * x[i];
+        const gw = g * x[i];
         mw[i] = beta1 * mw[i] + (1 - beta1) * gw;
         vw[i] = beta2 * vw[i] + (1 - beta2) * gw * gw;
-        var mwh = mw[i] / (1 - Math.pow(beta1, t));
-        var vwh = vw[i] / (1 - Math.pow(beta2, t));
+        const mwh = mw[i] / (1 - Math.pow(beta1, t));
+        const vwh = vw[i] / (1 - Math.pow(beta2, t));
         row[i] -= lr * mwh / (Math.sqrt(vwh) + eps);
       }
     }
@@ -172,15 +172,15 @@
    */
   function Net(sizes, o) {
     o = o || {};
-    var rnd = makeRng(o.seed === undefined ? 42 : o.seed);
+    const rnd = makeRng(o.seed === undefined ? 42 : o.seed);
     this.layers = [];
     this.actName = o.act || 'relu';
     this.lr = o.lr === undefined ? 0.01 : o.lr;
     this.beta1 = 0.9; this.beta2 = 0.999; this.eps = 1e-8;
     this.t = 0;
     for (var i = 0; i < sizes.length - 1; i++) {
-      var isLast = i === sizes.length - 2;
-      var act = isLast ? (o.outAct || 'linear') : this.actName;
+      const isLast = i === sizes.length - 2;
+      const act = isLast ? (o.outAct || 'linear') : this.actName;
       this.layers.push(new Layer(sizes[i], sizes[i + 1], act, rnd));
     }
     this.lossHistory = [];
@@ -280,7 +280,7 @@
     return n;
   };
 
-  var api = { Net: Net, Layer: Layer, ACT: ACT, softmax: softmax, makeRng: makeRng };
+  const api = { Net: Net, Layer: Layer, ACT: ACT, softmax: softmax, makeRng: makeRng };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFNeural = api;
 })(typeof window !== 'undefined' ? window : globalThis);

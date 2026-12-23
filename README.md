@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.55.0
+**Version:** 0.56.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,54 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Asli SELF-UPGRADE — sandbox patch, test, promote/rollback
+
+Pehle system sirf **report** karta tha. Ab **khud theek karta hai**.
+
+```
+detect -> patch -> SANDBOX copy -> apply -> POORA test suite
+  -> pass? -> backup real -> promote -> verify -> log
+  -> fail? -> discard -> bisect -> log
+```
+
+### Kaun se fix khud lagte hain
+
+| fix | risk |
+|---|---|
+| trailing-ws | zero |
+| use-strict | low |
+| tabs | zero |
+| blank-lines | zero |
+| **var-to-const** | low |
+
+**Nahi lagta:** logic change, rename, refactor, delete — insaan ka
+faisla (spec §8 Human Approval).
+
+### Naapa
+
+```
+detect: 16 fix · 13 applied · 3 rejected
+```
+
+Safety ne kaam kiya:
+```
+var-to-const engine/core.js — real repo test fail — ROLLBACK
+```
+
+### ASLI BUG jo maine khud banaya
+
+**Pehla version 7 test tod diya.** `testSandbox()` sirf **5 core test**
+chalata tha — `var → const` ne 7 aur tode jo list me nahi the, aur woh
+**real repo me chale gaye**.
+
+**Fix:** (1) POORA suite sandbox me (30 files), (2) **batch + bisect** —
+saare fix ek saath, ek test run, fail ho to aadha-aadha karke culprit.
+
+**Sabak: adhoora verification jhooth bolta hai.** Spec §0 yahi kehta
+hai — *"Passing a small test suite is not proof of correctness."*
+
+Aur: **backup ke bina yeh disaster hota.**
 
 ## ASEI V2.0 — 20 engineering rules, automated
 

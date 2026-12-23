@@ -86,7 +86,7 @@
     this.vx = o.vx === undefined ? 0 : o.vx;
     this.vy = o.vy === undefined ? 0 : o.vy;
     // 4x4 covariance — diagonal se shuru
-    var p0 = o.p === undefined ? 1 : o.p;
+    const p0 = o.p === undefined ? 1 : o.p;
     this.P = [
       [p0, 0, 0, 0],
       [0, p0, 0, 0],
@@ -129,14 +129,14 @@
       [0, 0, 0, 1]
     ];
     // x = Fx
-    var nx = F[0][0] * this.x + F[0][2] * this.vx;
-    var ny = F[1][1] * this.y + F[1][3] * this.vy;
-    var nvx = this.vx;
-    var nvy = this.vy;
+    const nx = F[0][0] * this.x + F[0][2] * this.vx;
+    const ny = F[1][1] * this.y + F[1][3] * this.vy;
+    const nvx = this.vx;
+    const nvy = this.vy;
     this.x = nx; this.y = ny; this.vx = nvx; this.vy = nvy;
     // P = F P F' + Q
-    var FP = mm(F, this.P);
-    var FPFt = mm(FP, mt(F));
+    const FP = mm(F, this.P);
+    const FPFt = mm(FP, mt(F));
     for (var i = 0; i < 4; i++) FPFt[i][i] += this.q;
     this.P = FPFt;
     return { x: this.x, y: this.y };
@@ -148,22 +148,22 @@
    */
   Kalman2D.prototype.update = function (zx, zy) {
     // innovation y = z - Hx
-    var iy0 = zx - this.x;
-    var iy1 = zy - this.y;
+    const iy0 = zx - this.x;
+    const iy1 = zy - this.y;
     // S = H P H' + R  (2x2)
-    var s00 = this.P[0][0] + this.r;
-    var s01 = this.P[0][1];
-    var s10 = this.P[1][0];
-    var s11 = this.P[1][1] + this.r;
-    var det = s00 * s11 - s01 * s10;
+    const s00 = this.P[0][0] + this.r;
+    const s01 = this.P[0][1];
+    const s10 = this.P[1][0];
+    const s11 = this.P[1][1] + this.r;
+    const det = s00 * s11 - s01 * s10;
     if (Math.abs(det) < 1e-12) return { x: this.x, y: this.y };
-    var si00 = s11 / det, si01 = -s01 / det;
-    var si10 = -s10 / det, si11 = s00 / det;
+    const si00 = s11 / det, si01 = -s01 / det;
+    const si10 = -s10 / det, si11 = s00 / det;
     // K = P H' S^-1  ->  P H' = first two columns of P (4x2)
     var K = [[0, 0], [0, 0], [0, 0], [0, 0]];
     for (var i = 0; i < 4; i++) {
-      var ph0 = this.P[i][0];
-      var ph1 = this.P[i][1];
+      const ph0 = this.P[i][0];
+      const ph1 = this.P[i][1];
       K[i][0] = ph0 * si00 + ph1 * si10;
       K[i][1] = ph0 * si01 + ph1 * si11;
     }
@@ -173,7 +173,7 @@
     this.vx += K[2][0] * iy0 + K[2][1] * iy1;
     this.vy += K[3][0] * iy0 + K[3][1] * iy1;
     // P = (I - K H) P
-    var IKH = [
+    const IKH = [
       [1 - K[0][0], -K[0][1], 0, 0],
       [-K[1][0], 1 - K[1][1], 0, 0],
       [-K[2][0], -K[2][1], 1, 0],
@@ -188,7 +188,7 @@
     return this.P[0][0] + this.P[1][1] + this.P[2][2] + this.P[3][3];
   };
 
-  var api = { Kalman1D: Kalman1D, Kalman2D: Kalman2D };
+  const api = { Kalman1D: Kalman1D, Kalman2D: Kalman2D };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFKalman = api;
 

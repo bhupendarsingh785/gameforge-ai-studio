@@ -8,9 +8,9 @@
 (function (root) {
   'use strict';
 
-  var STEP = 1 / 120;          // physics step, seconds
-  var MAX_FRAME = 0.25;        // long stalls ko cap karo
-  var MAX_STEPS = 8;            // catch-up budget per rendered frame
+  const STEP = 1 / 120;          // physics step, seconds
+  const MAX_FRAME = 0.25;        // long stalls ko cap karo
+  const MAX_STEPS = 8;            // catch-up budget per rendered frame
 
   /** Input — keyboard + touch, dono ek jagah */
   function Input() {
@@ -33,7 +33,7 @@
     function sync() {
       var left = self._keyLeft, right = self._keyRight, jump = self._keyJump;
       Object.keys(self._touches).forEach(function (id) {
-        var zone = self._touches[id];
+        const zone = self._touches[id];
         if (zone === 'left') left = true;
         else if (zone === 'right') right = true;
         else if (zone === 'jump') jump = true;
@@ -68,7 +68,7 @@
     // pointer independently so lifting one finger cannot leave a control stuck.
     function pointerDown(e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      var w = window.innerWidth || 1;
+      const w = window.innerWidth || 1;
       self._touches[e.pointerId] = e.clientX < w / 3 ? 'left'
         : (e.clientX > w * 2 / 3 ? 'right' : 'jump');
       if (e.cancelable) e.preventDefault();
@@ -107,8 +107,8 @@
   };
 
   Camera.prototype.follow = function (body, dt) {
-    var tx = body.x + body.w / 2 + body.facing * this.lead - this.vw / 2;
-    var ty = body.y + body.h / 2 - this.vh * 0.55;
+    const tx = body.x + body.w / 2 + body.facing * this.lead - this.vw / 2;
+    const ty = body.y + body.h / 2 - this.vh * 0.55;
     // smooth — jerk nahi
     var k = 1 - Math.pow(0.001, dt);
     this.x += (tx - this.x) * k;
@@ -118,8 +118,8 @@
     // Bina iske portrait (mobile) par world ke neeche bada khaali area
     // dikhta tha. Ab camera world ke andar rehta hai.
     if (this.bounds) {
-      var maxX = Math.max(0, this.bounds.w - this.vw);
-      var maxY = Math.max(0, this.bounds.h - this.vh);
+      const maxX = Math.max(0, this.bounds.w - this.vw);
+      const maxY = Math.max(0, this.bounds.h - this.vh);
       if (this.x < 0) this.x = 0;
       if (this.x > maxX) this.x = maxX;
       if (this.y < 0) this.y = 0;
@@ -153,12 +153,12 @@
     this.running = true;
     this.last = now();
     var self = this;
-    var generation = ++this._generation;
+    const generation = ++this._generation;
     function frame() {
       if (!self.running || generation !== self._generation) return;
-      var t = now();
-      var rawDt = Math.max(0, (t - self.last) / 1000);
-      var dt = Math.min(rawDt, MAX_FRAME);
+      const t = now();
+      const rawDt = Math.max(0, (t - self.last) / 1000);
+      const dt = Math.min(rawDt, MAX_FRAME);
       self.last = t;
       self.acc += dt;
       var steps = 0;
@@ -170,7 +170,7 @@
       // Do not retain an ever-growing backlog (spiral of death). Keep only
       // the sub-step remainder and account for discarded simulation time.
       if (self.acc >= STEP) {
-        var remainder = self.acc % STEP;
+        const remainder = self.acc % STEP;
         self.droppedTime += self.acc - remainder;
         self.acc = remainder;
       }
@@ -196,7 +196,7 @@
       ? performance.now() : Date.now();
   }
 
-  var api = { STEP: STEP, Input: Input, Camera: Camera, Loop: Loop };
+  const api = { STEP: STEP, Input: Input, Camera: Camera, Loop: Loop };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFCore = api;
 

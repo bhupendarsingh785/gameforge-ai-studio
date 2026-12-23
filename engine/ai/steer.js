@@ -72,7 +72,7 @@
   /** Waypoint ke centre me badlo (grid cell -> meter). */
   PathFollower.prototype.current = function (cell) {
     if (this.done || this.i >= this.path.length) return null;
-    var c = this.path[this.i];
+    const c = this.path[this.i];
     return { x: (c.x + 0.5) * (cell || 1), y: (c.y + 0.5) * (cell || 1) };
   };
 
@@ -100,14 +100,14 @@
       if (d < 1e-9) return { vx: 0, vy: 0, done: false };
     }
 
-    var last = (this.i === this.path.length - 1);
+    const last = (this.i === this.path.length - 1);
     var speed = this.maxSpeed;
     if (last && d < this.slowRadius) speed = this.maxSpeed * (d / this.slowRadius);
 
-    var vx = (dx / d) * speed, vy = (dy / d) * speed;
+    const vx = (dx / d) * speed, vy = (dy / d) * speed;
 
     // SMOOTHING — heading ko average karo, warna judder
-    var h = Math.atan2(vy, vx);
+    const h = Math.atan2(vy, vx);
     this._hbuf.push(h);
     if (this._hbuf.length > this._hbufMax) this._hbuf.shift();
     var sx = 0, sy = 0;
@@ -116,12 +116,12 @@
       sy += Math.sin(this._hbuf[k]);
     }
     this.heading = Math.atan2(sy, sx);
-    var sp = len(vx, vy);
+    const sp = len(vx, vy);
     return { vx: Math.cos(this.heading) * sp, vy: Math.sin(this.heading) * sp,
              done: false };
   };
 
-  var api = { seek: seek, arrive: arrive, PathFollower: PathFollower, len: len };
+  const api = { seek: seek, arrive: arrive, PathFollower: PathFollower, len: len };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFSteer = api;
 

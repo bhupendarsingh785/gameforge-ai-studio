@@ -23,27 +23,27 @@
   /** State badlo — exit purana, enter naya. */
   Brain.prototype.change = function (name) {
     if (name === this.state) return false;
-    var cur = this.states[this.state];
+    const cur = this.states[this.state];
     if (cur && cur.exit) cur.exit(this);
     this.state = name;
     this.time = 0;
-    var nxt = this.states[name];
+    const nxt = this.states[name];
     if (nxt && nxt.enter) nxt.enter(this);
     return true;
   };
 
   Brain.prototype.update = function (dt) {
     this.time += dt;
-    var s = this.states[this.state];
+    const s = this.states[this.state];
     if (s && s.update) s.update(this, dt);
   };
 
   /** Dushman ka poora dimaag — ready-made. */
   function enemyBrain(opt) {
     opt = opt || {};
-    var sight = opt.sight || 6;        // meter
-    var reach = opt.reach || 1.2;      // attack range
-    var speed = opt.speed || 1.8;
+    const sight = opt.sight || 6;        // meter
+    const reach = opt.reach || 1.2;      // attack range
+    const speed = opt.speed || 1.8;
 
     // `seePlayer` flag par bharosa nahi — distance se khud nikalo.
     // Warna caller bhool jaye to dushman deewar ke paar bhi "dekh" lega.
@@ -53,7 +53,7 @@
       return d < sight;
     }
 
-    var brain = new Brain({
+    const brain = new Brain({
       idle: {
         update: function (b, dt) {
           b.blackboard.vx = 0;
@@ -120,7 +120,7 @@
     return brain;
   }
 
-  var api = { Brain: Brain, enemyBrain: enemyBrain };
+  const api = { Brain: Brain, enemyBrain: enemyBrain };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFBrain = api;
 

@@ -12,8 +12,8 @@
 
   /** Text se number nikalo — "5 coin" -> 5 */
   function num(text, word, dflt) {
-    var re = new RegExp('(\\d+)\\s*' + word, 'i');
-    var m = re.exec(text);
+    const re = new RegExp('(\\d+)\\s*' + word, 'i');
+    const m = re.exec(text);
     return m ? parseInt(m[1], 10) : dflt;
   }
 
@@ -44,7 +44,7 @@
   function forgeSpec(text, seed) {
     text = String(text || '');
     var width = num(text, '(chaudi|wide|width)', 32);
-    var height = 12;
+    const height = 12;
     var nPlat = num(text, '(platform|parchi|chabutra)', 4);
     var nCoin = num(text, '(coin|sikka)', 8);
     var nEnemy = num(text, '(dushman|enemy|shatru)', 1);
@@ -55,8 +55,8 @@
     nCoin = Math.max(0, Math.min(200, nCoin));
     nEnemy = Math.max(0, Math.min(30, nEnemy));
 
-    var rnd = rng(seed !== undefined ? seed : hash(text));
-    var grid = [];
+    const rnd = rng(seed !== undefined ? seed : hash(text));
+    const grid = [];
     for (var r = 0; r < height; r++) {
       grid.push(new Array(width).fill('.'));
     }
@@ -67,8 +67,8 @@
       grid[height - 2][c] = '#';
     }
     // beech me ek khaai
-    var gapStart = Math.floor(width * 0.55);
-    var gapW = Math.max(2, Math.floor(width * 0.08));
+    const gapStart = Math.floor(width * 0.55);
+    const gapW = Math.max(2, Math.floor(width * 0.08));
     for (var gc = gapStart; gc < gapStart + gapW && gc < width - 1; gc++) {
       grid[height - 1][gc] = '.';
       grid[height - 2][gc] = '.';
@@ -77,9 +77,9 @@
     // platform — hawa me
     var placed = 0, guard = 0;
     while (placed < nPlat && guard++ < 500) {
-      var pw = 3 + Math.floor(rnd() * 4);
-      var px = 3 + Math.floor(rnd() * (width - pw - 5));
-      var py = 4 + Math.floor(rnd() * (height - 7));
+      const pw = 3 + Math.floor(rnd() * 4);
+      const px = 3 + Math.floor(rnd() * (width - pw - 5));
+      const py = 4 + Math.floor(rnd() * (height - 7));
       var clear = true;
       for (var i = 0; i < pw; i++) {
         if (grid[py][px + i] === '#') { clear = false; break; }
@@ -98,8 +98,8 @@
     // coin — khaali jagah
     var coinN = 0; guard = 0;
     while (coinN < nCoin && guard++ < 2000) {
-      var cx = 3 + Math.floor(rnd() * (width - 6));
-      var cy = 1 + Math.floor(rnd() * (height - 4));
+      const cx = 3 + Math.floor(rnd() * (width - 6));
+      const cy = 1 + Math.floor(rnd() * (height - 4));
       if (grid[cy][cx] !== '.') continue;
       // zameen se chipka na ho — ek row upar khaali ho
       if (cy + 1 < height && grid[cy + 1][cx] === '.' && cy > height - 5) continue;
@@ -110,7 +110,7 @@
     // dushman — zameen par
     var enemyN = 0; guard = 0;
     while (enemyN < nEnemy && guard++ < 1000) {
-      var ex = 6 + Math.floor(rnd() * (width - 12));
+      const ex = 6 + Math.floor(rnd() * (width - 12));
       if (ex < 1 || ex >= width - 1) continue;
       if (grid[height - 3][ex] !== '.') continue;
       if (grid[height - 2][ex] !== '#') continue;   // zameen chahiye
@@ -135,7 +135,7 @@
     };
   }
 
-  var api = { forgeSpec: forgeSpec, hash: hash, rng: rng, num: num };
+  const api = { forgeSpec: forgeSpec, hash: hash, rng: rng, num: num };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFSpec = api;
 

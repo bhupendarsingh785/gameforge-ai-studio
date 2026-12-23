@@ -48,7 +48,10 @@ const AUTO_STEPS = [
   { id: 'ml',      cmd: 'node tests/test_ml.js', timeout: 150000 },
   { id: 'tests',   cmd: 'for t in test_advanced test_feel test_broadphase test_asei test_ml; do node tests/$t.js >/dev/null 2>&1 || echo "FAILED:$t"; done', timeout: 250000 },
   { id: 'bench',   cmd: 'node asei/bench.js', timeout: 60000 },
-  { id: 'accept',  cmd: 'node asei/accept.js', timeout: 290000 }
+  { id: 'accept',  cmd: 'node asei/accept.js', timeout: 290000 },
+  // SELF-UPGRADE — sandbox patch -> test -> promote/rollback.
+  // --max 6 rakha hai taaki auto loop 300s me rahe.
+  { id: 'upgrade', cmd: 'node asei/selfupgrade.js --max 6 --json', timeout: 280000 }
 ];
 
 function run(cmd, timeout) {
@@ -103,6 +106,12 @@ for (const step of AUTO_STEPS) {
     pass = r.ok;
     const m = r.out.match(/(\d+)\/(\d+) pass/);
     detail = m ? m[0] : (r.ok ? 'chala' : 'fail');
+  } else if (step.id === 'upgrade') {
+    try {
+      const d = JSON.parse(r.out.trim() || '{}');
+      pass = r.ok;
+      detail = `${d.applied || 0} applied, ${d.rejected || 0} rejected`;
+    } catch (e) { detail = 'parse fail'; }
   } else if (step.id === 'accept') {
     const m = r.out.match(/(\d+)\/(\d+) acceptance test pass/);
     pass = m && m[1] === m[2];

@@ -58,11 +58,11 @@ DoubleDQN.prototype.replay_step = function () {
       target = t.r;
     } else {
       // DOUBLE: online se action chuno
-      var qOnline = this.net.forward(t.s2);
+      const qOnline = this.net.forward(t.s2);
       var bestA = 0;
       for (var a = 1; a < qOnline.length; a++) if (qOnline[a] > qOnline[bestA]) bestA = a;
       // target net se value lo
-      var qTarget = this.targetNet.forward(t.s2);
+      const qTarget = this.targetNet.forward(t.s2);
       target = t.r + this.gamma * qTarget[bestA];
     }
     var q = this.net.forward(t.s);
@@ -119,7 +119,7 @@ function DuelingDQN(nIn, nAct, o) {
 /** Q value — V + (A − mean A) */
 DuelingDQN.prototype.values = function (s) {
   var h = this.trunk.forward(s);
-  var v = this.valueHead.forward(h)[0];
+  const v = this.valueHead.forward(h)[0];
   var a = this.advHead.forward(h);
   var mean = 0;
   for (var i = 0; i < a.length; i++) mean += a[i];
@@ -159,20 +159,20 @@ DuelingDQN.prototype.replay_step = function () {
     var target;
     if (t.done) target = t.r;
     else {
-      var q2 = this.values(t.s2);
+      const q2 = this.values(t.s2);
       var bestA = 0;
       for (var a = 1; a < q2.length; a++) if (q2[a] > q2[bestA]) bestA = a;
       target = t.r + this.gamma * q2[bestA];
     }
     var q = this.values(t.s);
-    var err = target - q[t.a];
+    const err = target - q[t.a];
     total += err * err;
 
     // V head ko target - advantage ki taraf le jao
     // A head ko err ki taraf
     var h = this._h;
     this.valueHead.trainMSE(h, [target]);
-    var advTarget = new Array(this.nA).fill(0);
+    const advTarget = new Array(this.nA).fill(0);
     advTarget[t.a] = err;
     this.advHead.trainMSE(h, advTarget);
     // trunk ko advantage gradient se

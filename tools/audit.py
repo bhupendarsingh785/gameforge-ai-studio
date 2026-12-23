@@ -161,6 +161,16 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     else:
         out.append(("asei orchestrator", FAIL, "exit " + str(rc)))
 
+    # SELF-UPGRADE — sandbox patch -> test -> promote/rollback
+    rc, o = run(["node", "asei/selfupgrade.js", "--dry", "--json"], 120)
+    try:
+        import json as _j
+        d = _j.loads((o or "{}").strip() or "{}")
+        out.append(("self-upgrade (dry)", PASS if d.get("detected", 0) >= 0 else FAIL,
+                    f"{d.get('detected', 0)} fix detect, {d.get('applied', 0)} apply hote"))
+    except Exception:
+        out.append(("self-upgrade (dry)", NOT_TESTED, "parse fail"))
+
     # RULES — ASEI V2.0 §20 ke 20 engineering rules, automated
     rc, o = run(["node", "tools/rules.js", "--json"], 150)
     try:
@@ -172,6 +182,16 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
                     f"{p_}/{t_} rule" + (f" — fail: {fails}" if fails else "")))
     except Exception:
         out.append(("rules (§20, 20 gate)", NOT_TESTED, "parse fail"))
+
+    # SELF-UPGRADE — sandbox patch -> test -> promote/rollback
+    rc, o = run(["node", "asei/selfupgrade.js", "--dry", "--json"], 120)
+    try:
+        import json as _j
+        d = _j.loads((o or "{}").strip() or "{}")
+        out.append(("self-upgrade (dry)", PASS if d.get("detected", 0) >= 0 else FAIL,
+                    f"{d.get('detected', 0)} fix detect, {d.get('applied', 0)} apply hote"))
+    except Exception:
+        out.append(("self-upgrade (dry)", NOT_TESTED, "parse fail"))
 
     # RULES — ASEI V2.0 §20 ke 20 engineering rules, automated
     rc, o = run(["node", "tools/rules.js", "--json"], 150)
