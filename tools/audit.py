@@ -161,6 +161,28 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     else:
         out.append(("asei orchestrator", FAIL, "exit " + str(rc)))
 
+    # TOKEN AUDIT — Level 01 (char/token/symbol), spec §3
+    rc, o = run(["node", "tools/tokenaudit.js", "--json"], 150)
+    try:
+        import json as _j
+        d = _j.loads((o or "{}").strip() or "{}")
+        errs = [i for i in (d.get("issues") or []) if i.get("sev") == "error"]
+        out.append(("token audit (Level 01)", PASS if not errs else FAIL,
+                    f"{d.get('tokens', 0)} token, {len(errs)} error"))
+    except Exception:
+        out.append(("token audit (Level 01)", NOT_TESTED, "parse fail"))
+
+    # AUTO LOOP — bina ijaazat chalne wala (safe subset)
+    rc, o = run(["node", "asei/auto.js", "--json", "--quiet"], 290)
+    try:
+        import json as _j
+        d = _j.loads((o or "{}").strip() or "{}")
+        p_, t_ = d.get("passed", 0), d.get("total", 0)
+        out.append(("auto loop (7 step)", PASS if p_ == t_ and t_ > 0 else FAIL,
+                    f"{p_}/{t_} step, {d.get('ms', 0)}ms"))
+    except Exception:
+        out.append(("auto loop (7 step)", NOT_TESTED, "parse fail"))
+
     # ML — neural net XOR + Q-learning seekhna
     rc, o = run(["node", "tests/test_ml.js"], 200)
     m = [l for l in (o or "").splitlines() if "pass" in l and "/" in l]

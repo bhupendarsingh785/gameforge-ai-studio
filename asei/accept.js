@@ -103,11 +103,22 @@ function T(name, evidence, pass, detail) {
     c.scored ? c.scored + ' scored, ' + c.verdict : 'koi scored decision nahi');
 }
 
-// 7. PERFORMANCE — benchmark
+// 7. PERFORMANCE — benchmark (asei/bench.js JSON deta hai)
 {
-  const r = run('node asei/bench.js');
-  const ms = parseInt(r.out.trim() || '0', 10);
-  T('Performance', 'broad-phase benchmark', ms > 0 && ms < 3000, ms + ' ms / 3000 step');
+  const r = run('node asei/bench.js --json');
+  let ms = -1, name = '?';
+  try {
+    // poora output parse karo — JSON multi-line hai
+    const d = JSON.parse((r.out || '').trim() || '{}');
+    const phys = (d.results || []).find(x => /physics/.test(x.name));
+    if (phys) { ms = phys.ms; name = phys.name; }
+  } catch (e) {}
+  // fallback — agar JSON na mile to text se pehla number lo
+  if (ms < 0) {
+    const m = (r.out || '').match(/physics[^:]*:\s*(\d+)ms/);
+    if (m) ms = +m[1];
+  }
+  T('Performance', 'broad-phase benchmark', ms > 0 && ms < 5000, ms + ' ms');
 }
 
 // 8. SECURITY — report

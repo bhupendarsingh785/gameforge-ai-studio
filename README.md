@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.53.0
+**Version:** 0.54.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -141,7 +141,7 @@ Har `forgeSpec()` ka output khud batata hai:
 ## Integrity
 
 ```bash
-python3 tools/manifest.py --check   # 190 file, SHA256 match, junk 0
+python3 tools/manifest.py --check   # 195 file, SHA256 match, junk 0
 ```
 
 `PACKAGE-MANIFEST.json` aur `SHA256SUMS.txt` `.gitignore` ke hisaab se bante
@@ -299,6 +299,56 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Level 01 token audit + AUTO loop
+
+Master Blueprint (paste-1-23) ke 68 section — sabse nichla star pehle.
+
+### `tools/tokenaudit.js` — asli tokenizer
+
+Regex nahi. Har token `{type, value, line, col, pos}`.
+
+**7 checks:** bracket balance · invisible Unicode · **homoglyph** ·
+number literal · operator confusion · unused identifier · invalid token.
+
+**Naapa: 50 file · 76,874 token · 0 error · 0 warn.**
+
+#### ASLI BUG jo isne pakda
+
+`engine/ml/train.js:4` me maine galti se **Cyrillic 'о'** (U+043E)
+type kar diya tha — "khilaо". Dikhta Latin 'o' jaisa hi hai. Agar code
+me `var` ki jagah Cyrillic `vаr` chala jaye, JS use identifier samajhta
+hai aur `ReferenceError` deta hai — par **dikhata kuch nahi**.
+
+#### 3 false positive jo fix karne pade
+
+1. **Regex literal** — `/.../ ` ke andar ke brackets. Heuristic: `/`
+   regex hai agar pichhla token operator/keyword/`(` hai. (57 → 20)
+2. **`x = -5`** — `pos` se gap naapo, 0 gap = suspicious. (76 → 14)
+3. **Template literal** — `${avgX}` ke andar ka expression
+   recursively tokenize karo. (14 → 0)
+
+**Sabak: tokenizer likhna regex se likhna nahi hai.**
+
+### `asei/auto.js` — AUTOMATIC loop
+
+Bina ijaazat, bina sawaal. 7 step, 43 second:
+
+```
+✅ token      78,463 token, 0 issue
+✅ deepscan   0 error
+✅ truth      3 sach, 0 jhooth
+✅ ml         43/43 pass
+✅ tests      sab pass
+✅ bench      chala
+✅ accept     11/11
+```
+
+**Niyam — khud karta hai:** audit, test, benchmark, report (safe,
+read-only). **Nahi karta:** code badalna, delete, push, secrets
+(khatarnak). **Fail-closed** — jo allowlist me nahi, woh nahi.
+
+**Chromium:** 36/36 browser test pass · `system-check.html` 18/18.
 
 ## ML upgrade — Double DQN, Dueling, PPO, GELU
 

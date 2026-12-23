@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "e8d2a7c2b86f4b2bb2b4cd83d926d4d4766a3cdd2b27de85df356a589dccd1de",
-  "size": 62119
+  "sha": "a46e160cf1105385fa1bee836fea2f56fb8b1ba78c65ede8b81be4377c0a0101",
+  "size": 63806
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -144,8 +144,8 @@
   "size": 5750
  },
  "engine/ml/train.js": {
-  "sha": "6351fe699b7c82f28826ac19cd0e6da83850e9e19871394dad453bac3d3de710",
-  "size": 4810
+  "sha": "a7f1d15a325fcc521d135bfcea21fe56a79f4fca818ac46870dfad8e6f71f4de",
+  "size": 4809
  },
  "engine/physics.js": {
   "sha": "8c2e5c1c12ff64a78563ac748b460da90e48fe6a2998eb029db8f83939f0de79",
@@ -363,6 +363,10 @@
   "sha": "6f2768f90477365a55bc558ca8f69d82ce75aebd985e0afd0bd77a3026b40b83",
   "size": 3099
  },
+ "knowledge/token-audit-level01.md": {
+  "sha": "7d38207829a1ee62ddccd4f00e580b9b93bb3178bfccbe74cc2be7ce825276cb",
+  "size": 3009
+ },
  "knowledge/triangulation.md": {
   "sha": "82f8486e0509020cf584a19430bcf070784de4260ee32ca2c73cfc7c61cbdec6",
   "size": 2691
@@ -372,8 +376,8 @@
   "size": 3297
  },
  "package.json": {
-  "sha": "55f76875ef96d3a84a868f46a85b56dc43bbd38d66b1794bf243b871d802088f",
-  "size": 2593
+  "sha": "936910e09da3823d292711a2412c9596a6d5111375bd15188214b8cad87526d1",
+  "size": 2667
  },
  "schemas/game-project.schema.json": {
   "sha": "04b16a34cd60c924ffc881ff31e93ceadb7f07f04b0905c5f8893af5c839dc14",
@@ -564,8 +568,8 @@
   "size": 3875
  },
  "tools/audit.py": {
-  "sha": "16dc5601b200e9c313f60e3a18926e1be84bba9168da36be31be067048dd5f66",
-  "size": 18810
+  "sha": "4936b5a2ba53fa3515177e09e034e04f15280d54f06d6621f4d3c980b1bfd4d6",
+  "size": 19840
  },
  "tools/coverage.py": {
   "sha": "b47df33e8ae842c824b61ef5baaad9bc2bd8116b99bd179c92a262c4fa4335d0",

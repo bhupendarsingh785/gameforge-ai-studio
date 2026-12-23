@@ -1,7 +1,7 @@
 /**
  * train.js — asli game par RL training + benchmarking.
  *
- * Ek chhota platformer environment banao, NeuralQ agent ko khilaо, aur
+ * Ek chhota platformer environment banao, NeuralQ agent ko khilao, aur
  * naapo ki woh seekhta hai ya nahi.
  *
  *   node engine/ml/train.js
