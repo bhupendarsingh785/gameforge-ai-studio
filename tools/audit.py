@@ -161,6 +161,30 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     else:
         out.append(("asei orchestrator", FAIL, "exit " + str(rc)))
 
+    # RULES — ASEI V2.0 §20 ke 20 engineering rules, automated
+    rc, o = run(["node", "tools/rules.js", "--json"], 150)
+    try:
+        import json as _j
+        d = _j.loads((o or "{}").strip() or "{}")
+        p_, t_ = d.get("passed", 0), d.get("total", 0)
+        fails = [r["rule"] for r in (d.get("results") or []) if not r.get("ok")]
+        out.append(("rules (§20, 20 gate)", PASS if p_ == t_ and t_ > 0 else FAIL,
+                    f"{p_}/{t_} rule" + (f" — fail: {fails}" if fails else "")))
+    except Exception:
+        out.append(("rules (§20, 20 gate)", NOT_TESTED, "parse fail"))
+
+    # RULES — ASEI V2.0 §20 ke 20 engineering rules, automated
+    rc, o = run(["node", "tools/rules.js", "--json"], 150)
+    try:
+        import json as _j
+        d = _j.loads((o or "{}").strip() or "{}")
+        p_, t_ = d.get("passed", 0), d.get("total", 0)
+        fails = [r["rule"] for r in (d.get("results") or []) if not r.get("ok")]
+        out.append(("rules (§20, 20 gate)", PASS if p_ == t_ and t_ > 0 else FAIL,
+                    f"{p_}/{t_} rule" + (f" — fail: {fails}" if fails else "")))
+    except Exception:
+        out.append(("rules (§20, 20 gate)", NOT_TESTED, "parse fail"))
+
     # TOKEN AUDIT — Level 01 (char/token/symbol), spec §3
     rc, o = run(["node", "tools/tokenaudit.js", "--json"], 150)
     try:

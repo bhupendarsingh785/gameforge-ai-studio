@@ -40,6 +40,8 @@ const QUIET = process.argv.includes('--quiet');
 
 // ── ALLOWLIST — sirf yeh khud chalte hain ────────────────────────
 const AUTO_STEPS = [
+  { id: 'rules',   cmd: 'node tools/rules.js --json', timeout: 120000 },
+  { id: 'rules',   cmd: 'node tools/rules.js --json', timeout: 120000 },
   { id: 'token',   cmd: 'node tools/tokenaudit.js --json', timeout: 120000 },
   { id: 'deepscan', cmd: 'node tools/deepscan.js', timeout: 120000 },
   { id: 'truth',   cmd: 'node tools/truthcheck.js', timeout: 150000 },
@@ -69,7 +71,13 @@ for (const step of AUTO_STEPS) {
   // nateeja nikalo — command ke hisaab se
   let pass = false, detail = '';
 
-  if (step.id === 'token') {
+  if (step.id === 'rules') {
+    try {
+      const d = JSON.parse(r.out.trim() || '{}');
+      pass = d.passed === d.total && d.total > 0;
+      detail = `${d.passed || 0}/${d.total || 0} rule`;
+    } catch (e) { detail = 'parse fail'; }
+  } else if (step.id === 'token') {
     try {
       const d = JSON.parse(r.out.trim() || '{}');
       pass = (d.issues || []).filter(i => i.sev === 'error').length === 0;

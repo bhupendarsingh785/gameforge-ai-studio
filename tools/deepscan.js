@@ -85,9 +85,15 @@ for (const fp of files) {
   }
 
   // 3. not implemented
+  // FALSE POSITIVE se bacho: comment lines aur regex/string ke andar
+  // likha pattern "asli stub" nahi hai. Naapa: tools/rules.js ka apna
+  // detection regex pakda gaya tha.
   lines.forEach((ln, i) => {
+    const t = ln.trim();
+    if (t.startsWith('//') || t.startsWith('*') || t.startsWith('/*')) return;
+    if (/\/[^\/]*not\s*implemented/i.test(ln)) return;      // regex literal
     if (/not\s+implemented|notImplemented|unimplemented/i.test(ln))
-      add(rel, i + 1, 'NOT_IMPL', ln.trim().slice(0, 60), 'error');
+      add(rel, i + 1, 'NOT_IMPL', t.slice(0, 60), 'error');
   });
 
   // 4. console.log production code me
@@ -102,6 +108,10 @@ for (const fp of files) {
   if (fp.endsWith('.js')) {
     lines.forEach((ln, i) => {
       if (/^\s*\/\//.test(ln)) return;
+      // OPERATOR LIST me nahi — `const OPS = ['==', '!=']` jaise data
+      // me `==` hona galat nahi hai, woh sirf list hai.
+      if (/^\s*(?:const|var|let)\s+\w+\s*=\s*\[/.test(ln)) return;
+      if (/^\s*'[=!<>]+',?\s*$/.test(ln.trim())) return;
       // != ya == jo === / !== nahi hai
       const bad = ln.match(/[^=!<>]==[^=]|[^!]!=[^=]/);
       if (bad && !/\/\//.test(ln.slice(0, ln.indexOf(bad[0]))))

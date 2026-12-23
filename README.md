@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.54.0
+**Version:** 0.55.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,61 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## ASEI V2.0 — 20 engineering rules, automated
+
+Blueprint V2.0 ke §20 me **20 rules** the — prose me. Prose me padi rules
+rot ho jaati hain. Ab `tools/rules.js` me **machine-checkable** hain.
+
+**Naapa: 20/20 pass.**
+
+| # | rule | naap |
+|---|---|---|
+| 1 | Ek file = ek zimmedari | 600L limit |
+| 2 | Import se hidden side effect | top-level call (CLI chhod kar) |
+| 3 | Public interface typed | JSDoc @param |
+| 4 | Trust boundary validate | input check |
+| 5 | Stable error codes | throw me code |
+| 6 | No hardcoded secrets | regex |
+| 7 | Config schema | package.json |
+| 8 | Side effects explicit | comment |
+| 9 | Functions split by role | 80L (documented exceptions) |
+| 10 | Documented | JSDoc ratio |
+| 11 | Structured logs | JSON.stringify |
+| 12 | Cancellation/timeout | async guard |
+| 13 | Path scope + atomicity | path.join |
+| 14 | Network timeout/retry | timeout |
+| 15 | Model ID/version | seed |
+| 16 | Provenance | source field |
+| 17 | Seeds/manifests | training seed |
+| 18 | Bug fix = test | bug note + test |
+| 19 | Requirement ID | §N |
+| 20 | No placeholder done | TODO+done |
+
+### 6 false positive jo fix karne pade
+
+**Checker jo jhoot bolta hai, woh bekaar hai.**
+
+1. **CLI entry points** — `restoreLeftovers();` top-level, par woh CLI hai
+2. **Comments** — apna detection regex "stub" lag raha tha
+3. **Regex literals** — pattern me `throw new Error` likha hai
+4. **`.update()`** — SLAM ka hai, model training nahi
+5. **Brace counting** — strings/comments ke `{}` gine ja rahe the.
+   Regex strip → newline shift. Mask → phir galat. State machine →
+   depth par atka. **Final: indent-based.**
+6. **`findPath 205L`** — maine socha false positive. `pathfind.js` 78L
+   tha, par **`jps.js` me bhi `findPath` hai** — woh 205L. **Detector
+   sahi tha, main galat.**
+
+**Sabak: "yeh false positive hoga" mat socho — verify karo.**
+
+### Spec ki honest raay
+
+**Sahi:** "No claim without evidence" · **"Do not claim frontier-scale
+pretraining on ordinary CPU hardware"** — yeh honest hai · "Indexing
+documents is not model training" · MUST/SHOULD/MAY · realistic roadmap.
+
+**Mismatch (galti nahi):** spec Python-centric hai, mera system JS.
 
 ## Level 01 token audit + AUTO loop
 

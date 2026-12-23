@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
-  "version": "0.54.0",
-  "file_count": 193,
+  "version": "0.55.0",
+  "file_count": 196,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -88,6 +88,7 @@
     "knowledge/apni-intelligence.md",
     "knowledge/apni-suraksha.md",
     "knowledge/asei-complete.md",
+    "knowledge/asei-v2-rules.md",
     "knowledge/asei.md",
     "knowledge/asli-browser-test.md",
     "knowledge/asli-machine-learning.md",
@@ -117,6 +118,7 @@
     "knowledge/triangulation.md",
     "knowledge/vistar-round1.md",
     "mapping/knowledge-graph.json",
+    "mapping/rules.json",
     "mapping/selfguard.json",
     "mapping/upgrade-log.json",
     "package.json",
@@ -190,6 +192,7 @@
     "tools/mutate.js",
     "tools/page_check.js",
     "tools/robot_budget.py",
+    "tools/rules.js",
     "tools/selfguard.py",
     "tools/selfupgrade.js",
     "tools/tokenaudit.js",

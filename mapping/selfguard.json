@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "a46e160cf1105385fa1bee836fea2f56fb8b1ba78c65ede8b81be4377c0a0101",
-  "size": 63806
+  "sha": "1c6ccf2426c844fef0a6e16ebe422ff5a6dc537aec57c6c7bfd6eb40f9363c1a",
+  "size": 66000
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -271,6 +271,10 @@
   "sha": "5ce43965a3527105186ab495dcc1f69fb44535ec5b1892f06c45acf8628e7b1a",
   "size": 3232
  },
+ "knowledge/asei-v2-rules.md": {
+  "sha": "e04486ea009e19ac6bf21acaf6cd277de7cb0fe44ab31e4b9d17db080b341ea1",
+  "size": 4596
+ },
  "knowledge/asei.md": {
   "sha": "7e39c8c754ba8368c293dc78b48879f81333d6a3dbd34c238af8f4a98fed075d",
   "size": 4683
@@ -376,8 +380,8 @@
   "size": 3297
  },
  "package.json": {
-  "sha": "936910e09da3823d292711a2412c9596a6d5111375bd15188214b8cad87526d1",
-  "size": 2667
+  "sha": "f1ac2beb8044c77cc6b627061a159e440ffbaaa6bf443387da1516b7f780b783",
+  "size": 2703
  },
  "schemas/game-project.schema.json": {
   "sha": "04b16a34cd60c924ffc881ff31e93ceadb7f07f04b0905c5f8893af5c839dc14",
@@ -568,8 +572,8 @@
   "size": 3875
  },
  "tools/audit.py": {
-  "sha": "4936b5a2ba53fa3515177e09e034e04f15280d54f06d6621f4d3c980b1bfd4d6",
-  "size": 19840
+  "sha": "571582274215dc7c8ecc283ae8d71ae384e0f19e1ec6d7ada51a1be49befce2b",
+  "size": 21056
  },
  "tools/coverage.py": {
   "sha": "b47df33e8ae842c824b61ef5baaad9bc2bd8116b99bd179c92a262c4fa4335d0",
