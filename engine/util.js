@@ -98,8 +98,34 @@
     return check;
   }
 
+  /**
+   * CLI argument — NUMBER. `--max 5` -> 5.
+   * DUPLICATE THA — orchestrator.js, selfupgrade.js, mutate.js me same.
+   */
+  function argNum(name, def, argv) {
+    var a = argv || process.argv;
+    var i = a.indexOf(name);
+    return i > 0 && a[i + 1] ? +a[i + 1] : def;
+  }
+
+  /**
+   * CLI argument — STRING. `--file x.js` -> 'x.js'.
+   * DUPLICATE THA — browser_check.js, browser_matrix.js, browser_suite.js.
+   */
+  function argStr(name, def, argv) {
+    var a = argv || process.argv;
+    var i = a.indexOf(name);
+    return i > 0 && a[i + 1] ? a[i + 1] : def;
+  }
+
+  /** CLI flag — `--json` hai ya nahi. */
+  function flag(name, argv) {
+    return (argv || process.argv).includes(name);
+  }
+
   var api = { key: key, wrap: wrap, walkDir: walkDir, makeRng: makeRng,
-              fnv1a: fnv1a, makeChecker: makeChecker };
+              fnv1a: fnv1a, makeChecker: makeChecker,
+              argNum: argNum, argStr: argStr, flag: flag };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFUtil = api;
 })(typeof window !== 'undefined' ? window : globalThis);

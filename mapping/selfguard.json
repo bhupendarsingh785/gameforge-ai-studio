@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "630950391145c5d01219c28d715476fe54840a87fd571f166fac98d5bf17efd2",
-  "size": 75817
+  "sha": "545d0dcbdf9bda66c5fa7c60103ee99ad80b26ffa52199a3fc46602347d1c67f",
+  "size": 77052
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -172,8 +172,8 @@
   "size": 4686
  },
  "engine/util.js": {
-  "sha": "848a942b653048464715904d1808770447146673fcf73a1f28033aa027c07a6e",
-  "size": 3154
+  "sha": "b461133e73e2909fb5afb2fb9fa3daafd9e352b9cf788ef807d773cd27045ee9",
+  "size": 3924
  },
  "engine/viseme.js": {
   "sha": "6ed40fa979c45e478becfbe8e58c1d4f7c80ec4042b154c275f30eae59e30f87",
@@ -202,6 +202,10 @@
  "gameforge/__init__.py": {
   "sha": "8d940df113514081daefea3146c24e1a35dba420a051b3c490866649f9b2f91d",
   "size": 40
+ },
+ "gameforge/_util.py": {
+  "sha": "08724efdba94787d66f32bef34f4e92f57b86d34ec776a0a1819619ea4a6197b",
+  "size": 934
  },
  "gameforge/agent.py": {
   "sha": "3a162cd4cede276d8c903b9c5156772c8f7b12db1dc3fe76185616ab83bfa091",
@@ -244,12 +248,12 @@
   "size": 6135
  },
  "gameforge/levelgen.py": {
-  "sha": "f1109b58ad0c17138eab24982cb7e0749ead6f34c900b78adb8302753baeac60",
-  "size": 10071
+  "sha": "50d487c51aa2fe4bf08a8457b4cf60ffa328ad3fe22fab73c34c5d7752bd0305",
+  "size": 10039
  },
  "gameforge/playtest.py": {
-  "sha": "48ce211a714aabe66724395d6b42b4149c22dcfb11078f44367cc791c2109d00",
-  "size": 15629
+  "sha": "b0f3e9d4c986feabc61506081574687e45f901b79ecf7fc38782493420b9e1c3",
+  "size": 15597
  },
  "gameforge/project_store.py": {
   "sha": "bf4f348750b9b77ec624fee6976325c91680f65a5e1f60733ab85536780c5af2",
@@ -264,8 +268,8 @@
   "size": 3692
  },
  "gameforge/wfc.py": {
-  "sha": "691ed4f6bd66ef4ced4e4c96abfcc2427b1a39a7075ded695d4d6888987b0243",
-  "size": 13468
+  "sha": "e976263bae46d54264b7ea435832a336b42fc9010ef66ecf3dff40f4515df0bb",
+  "size": 13436
  },
  "knowledge/adhura-code-audit.md": {
   "sha": "fda799ed2df44ba5868ea63dd5391f097c258241dd8287a8e8ef6519f3cd9683",
@@ -339,6 +343,10 @@
   "sha": "713272894128c6e6fc7b0f2a340deaf0b8274fc55c2493e969406b0bbb7befa0",
   "size": 3004
  },
+ "knowledge/doosre-ai-ka-zip-review.md": {
+  "sha": "c5b61eecfa0aba0c6b3292c72c4a34d57f8146d3864da432b68857f608b6a161",
+  "size": 3384
+ },
  "knowledge/duplicate-check-first.md": {
   "sha": "fc368adcf5f1fe1c6a806473e8fa306203c33157d4baf3b5fe9fd495935c3f8f",
   "size": 3063
@@ -346,6 +354,10 @@
  "knowledge/ekf-slam.md": {
   "sha": "b35778c296bbcd54e5b568e16ff9ca99056a7a1d4729ce8c3b3e9d3241239f72",
   "size": 2564
+ },
+ "knowledge/function-intelligence.md": {
+  "sha": "bde81e30a016e89ba49d8366b4e74bb73e233060c2bd974862c1e57ef5e581ec",
+  "size": 1803
  },
  "knowledge/fuzz-soak-coverage.md": {
   "sha": "5b99d01a5039ecdc421c62b53411a04d2be963794a07c7a189a65740fe36ee00",
@@ -416,8 +428,8 @@
   "size": 3297
  },
  "package.json": {
-  "sha": "ad6965fe84061a77812f1efe55281db851781f387257e7fe943bf6315c9192e6",
-  "size": 2859
+  "sha": "d7234868be841e8aa67644c98a88a089d92c785eb0909caea4503510cb0a40fa",
+  "size": 2925
  },
  "schemas/game-project.schema.json": {
   "sha": "04b16a34cd60c924ffc881ff31e93ceadb7f07f04b0905c5f8893af5c839dc14",
@@ -482,6 +494,10 @@
  "tests/test_forge.js": {
   "sha": "eb7297ff633e4d19e37b3e02a277776432731a6ded6adc5365eef5cdf49297ef",
   "size": 2291
+ },
+ "tests/test_function_intel.py": {
+  "sha": "2c079999f1e7ac1e43ff7b0b9793b4da9e590d755bdce61f4dc8e1bbce897a78",
+  "size": 1862
  },
  "tests/test_game.js": {
   "sha": "504a9ae4e09429a893119beafca5bac4f0abfbc28c05fe11b7d81d886b2b8782",
@@ -620,8 +636,8 @@
   "size": 3875
  },
  "tools/audit.py": {
-  "sha": "b0e550be46d267e63e06a0c363dd2bc19994920d5e780d60b1c613c86fe30f35",
-  "size": 25268
+  "sha": "6cde96cf9d766fb4db249b6491604e8ded067e933599f4907ead002e50b12177",
+  "size": 25764
  },
  "tools/coverage.py": {
   "sha": "fb4cbc308bccad77e96c270cf8f531b9f4e81b654366ea0ac20ea2359aee01c5",
@@ -630,6 +646,10 @@
  "tools/coverage_check.py": {
   "sha": "ed68881e2111bba54f06bdd157bd1cb84398a63ccd274196f8d454fdaedd4ee8",
   "size": 1039
+ },
+ "tools/function_intel/analyze.py": {
+  "sha": "58aadb857aba495fa2f36757861dcdf4dd737ff449bb7ad4eb1cff1882c767ee",
+  "size": 12832
  },
  "tools/ghcollect.py": {
   "sha": "57016f36be751c247826f7e722d2f05351db97da91bfc6abdeb50f68f7c109aa",

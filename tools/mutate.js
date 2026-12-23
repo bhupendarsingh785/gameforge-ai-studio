@@ -25,8 +25,8 @@ const { execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
-const arg = (n, d) => { const i = process.argv.indexOf(n);
-  return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : d; };
+// DUPLICATE THA — 4 files me same. Ab util se.
+const arg = require(path.join(__dirname, '..', 'engine', 'util.js')).argStr;
 const ROOT = process.cwd();
 const MAX = arg('--max', 25);
 

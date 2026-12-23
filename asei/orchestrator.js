@@ -26,9 +26,8 @@ const S = require('./safety.js');
 const A = require('./agents/index.js');
 
 const ROOT = process.cwd();
-const arg = (n, d) => { const i = process.argv.indexOf(n);
-  return i > 0 && process.argv[i + 1] ? +process.argv[i + 1] : d; };
-const flag = (n) => process.argv.includes(n);
+// DUPLICATE THA — 7 files me same. Ab util se.
+const { argNum: arg, flag } = require(path.join(ROOT, 'engine', 'util.js'));
 
 const CYCLES = arg('--cycles', 1);
 const DRY = flag('--dry');

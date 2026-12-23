@@ -42,3 +42,5 @@ mapping/selfupgrade-log.json
 mapping/testgen.json
 mapping/complete.json
 mapping/duplicate.json
+mapping/function-index.json
+mapping/function-intelligence.json

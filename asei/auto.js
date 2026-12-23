@@ -112,10 +112,13 @@ for (const step of AUTO_STEPS) {
   } else if (step.id === 'duplicate') {
     try {
       const d = JSON.parse(r.out.trim() || '{}');
+      // DO FORMAT — Python 'exact_groups', JS fallback 'exact'
+      const rawExact = d.exact || d.exact_groups || [];
+      const rawNear = d.near || d.near_candidates || [];
       // util.js ko chhod do — woh canonical source hai
-      const exact = (d.exact || []).filter(g => !g.some(x => x.file === 'engine/util.js'));
+      const exact = rawExact.filter(g => !g.some(x => x.file === 'engine/util.js'));
       pass = exact.length === 0;
-      detail = `${exact.length} exact dup, ${(d.near || []).length} near`;
+      detail = `${exact.length} exact dup, ${rawNear.length} near`;
     } catch (e) { detail = 'parse fail'; }
   } else if (step.id === 'complete') {
     try {

@@ -45,8 +45,8 @@ const fs = require('fs');
   } catch (e) { /* fallback: ignore — optional step */ }
 })();
 
-const arg = (n, d) => { const i = process.argv.indexOf(n);
-  return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : d; };
+// DUPLICATE THA — 4 files me same. Ab util se.
+const arg = require(path.join(__dirname, '..', 'engine', 'util.js')).argStr;
 
 const CHROME = ['/usr/local/bin/chromium', '/usr/local/bin/google-chrome',
                 '/usr/local/bin/google-chrome-stable', '/usr/bin/chromium',

@@ -48,9 +48,8 @@ const CHROME = ['/usr/local/bin/chromium', '/usr/local/bin/google-chrome',
   } catch (e) { /* chhod do */ }
 })();
 
-const arg = (n, d) => { const i = process.argv.indexOf(n);
-  return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : d; };
-const flag = (n) => process.argv.includes(n);
+// DUPLICATE THA — 7 files me same. Ab util se.
+const { argStr: arg, flag } = require(path.join(__dirname, '..', 'engine', 'util.js'));
 
 const VIEWPORTS = [
   { name: 'mobile',  width: 375,  height: 667,  dsf: 2, touch: true },

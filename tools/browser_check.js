@@ -19,8 +19,8 @@ const CHROME = ['/usr/local/bin/chromium', '/usr/local/bin/google-chrome',
                 '/usr/bin/chromium', '/usr/bin/google-chrome']
                .find(p => fs.existsSync(p));
 
-const arg = (n, d) => { const i = process.argv.indexOf(n);
-  return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : d; };
+// DUPLICATE THA — 4 files me same. Ab util se.
+const arg = require(path.join(__dirname, '..', 'engine', 'util.js')).argStr;
 
 (async () => {
   if (!CHROME) { console.log('❌ chromium nahi mila'); process.exit(2); }

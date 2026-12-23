@@ -166,10 +166,14 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     try:
         import json as _j
         d = _j.loads((o or "{}").strip() or "{}")
-        exact = [g for g in (d.get("exact") or [])
+        # DO FORMAT — Python analyzer 'exact_groups'/'near_candidates' deta
+        # hai, JS fallback 'exact'/'near'. Dono handle karo.
+        raw_exact = d.get("exact") or d.get("exact_groups") or []
+        raw_near = d.get("near") or d.get("near_candidates") or []
+        exact = [g for g in raw_exact
                  if not any(x.get("file") == "engine/util.js" for x in g)]
         out.append(("duplicate (same function 2x)", PASS if not exact else FAIL,
-                    f"{len(exact)} exact, {len(d.get('near') or [])} near"))
+                    f"{len(exact)} exact, {len(raw_near)} near"))
     except Exception:
         out.append(("duplicate (same function 2x)", NOT_TESTED, "parse fail"))
 
@@ -221,10 +225,14 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     try:
         import json as _j
         d = _j.loads((o or "{}").strip() or "{}")
-        exact = [g for g in (d.get("exact") or [])
+        # DO FORMAT — Python analyzer 'exact_groups'/'near_candidates' deta
+        # hai, JS fallback 'exact'/'near'. Dono handle karo.
+        raw_exact = d.get("exact") or d.get("exact_groups") or []
+        raw_near = d.get("near") or d.get("near_candidates") or []
+        exact = [g for g in raw_exact
                  if not any(x.get("file") == "engine/util.js" for x in g)]
         out.append(("duplicate (same function 2x)", PASS if not exact else FAIL,
-                    f"{len(exact)} exact, {len(d.get('near') or [])} near"))
+                    f"{len(exact)} exact, {len(raw_near)} near"))
     except Exception:
         out.append(("duplicate (same function 2x)", NOT_TESTED, "parse fail"))
 

@@ -66,18 +66,12 @@ class Level:
         return None
 
 
-def _rng(seed):
-    s = (seed & 0xFFFFFFFF) or 1
 
-    def r():
-        nonlocal s
-        s ^= (s << 13) & 0xFFFFFFFF
-        s ^= s >> 17
-        s ^= (s << 5) & 0xFFFFFFFF
-        s &= 0xFFFFFFFF
-        return s / 4294967296
-
-    return r
+# DUPLICATE THA — 3 files me same. Ab _util se.
+try:
+    from ._util import make_rng as _rng       # package ke roop me import
+except ImportError:
+    from _util import make_rng as _rng        # seedha path
 
 
 def _safe_enemy_spot(grid, x, floor_row) -> bool:

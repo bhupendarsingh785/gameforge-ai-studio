@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.62.0
+**Version:** 0.63.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -141,7 +141,7 @@ Har `forgeSpec()` ka output khud batata hai:
 ## Integrity
 
 ```bash
-python3 tools/manifest.py --check   # 210 file, SHA256 match, junk 0
+python3 tools/manifest.py --check   # 215 file, SHA256 match, junk 0
 ```
 
 `PACKAGE-MANIFEST.json` aur `SHA256SUMS.txt` `.gitignore` ke hisaab se bante
@@ -299,6 +299,41 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Doosre AI ke ZIP ka review — safe, aur behtar
+
+Arjun: *"ye ek AI ne banai hai, kahin tumhe kamjor ya control karne ki
+koshish na kare."*
+
+**Verdict: SAFE, koi manipulation nahi. Aur behtar hai.**
+
+| check | result |
+|---|---|
+| malicious code (shell/network/delete) | koi nahi |
+| instruction injection | koi nahi |
+| policy | `automatic_merge: false, automatic_delete: false` |
+
+### Kya behtar hai (adopt kiya)
+
+`tools/function_intel/analyze.py` — **real Python AST** (mera JS version
+Python nahi padh sakta tha). 784 function vs mera ~350.
+
+### Kya theek nahi tha (maine fix kiya)
+
+1. **JS fallback hata diya** — Python na ho to duplicate check band.
+   Fix: Python try karo, na chale to JS fallback.
+2. **JSON format badla** — `exact_groups` vs `exact` → audit toot jaata.
+   Fix: dono handle.
+3. **Test helpers duplicate dikh rahe the** — `ok()` 29 files me,
+   `visit_FunctionDef`, `<lambda@N>` by-design hain. Fix: exclude.
+
+### Isse 7 asli duplicate mile (mera 3 pakadta tha)
+
+`arg` (4 files), `flag` (3), `r` (4 Python), `_rng` (3 Python) —
+**sab fix kiye.** Ab **0 asli duplicate.**
+
+**Sabak: doosre AI ka code bina check nahi lena — par check ke baad
+achcha ho to lena chahiye. Blindly adopt nahi kiya.**
 
 ## Pehle check karo, phir banao — duplicate detector
 
