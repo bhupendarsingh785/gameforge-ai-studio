@@ -33,10 +33,16 @@ console.log('\n=== CORRECTNESS — move() bhi ===');
     const b = new P.Body({ x: 2, y: 0, w: 0.55, h: 1.7 });
     const sh = new S.SpatialHash(4); sh.build(solids);
     b.gravity = 0;
-    for (let k = 0; k < 120; k++) { b.vx = 1; b.move(1 / 120, solids, useHash ? sh : null); }
-    return { x: +b.x.toFixed(6), y: +b.y.toFixed(6) };
+    // defensive — agar move() kabhi throw kare to test crash na ho
+    try {
+      for (let k = 0; k < 120; k++) { b.vx = 1; b.move(1 / 120, solids, useHash ? sh : null); }
+      return { x: +b.x.toFixed(6), y: +b.y.toFixed(6) };
+    } catch (e) {
+      return { x: NaN, y: NaN, err: e.message };
+    }
   }
   const a = runMove(false), c = runMove(true);
+  if (a.err || c.err) { ok('move() crash nahi', false, (a.err||c.err).slice(0,50)); }
   ok('move() same', Math.abs(a.x - c.x) < 1e-6 && Math.abs(a.y - c.y) < 1e-6,
      JSON.stringify(a) + ' vs ' + JSON.stringify(c));
 }

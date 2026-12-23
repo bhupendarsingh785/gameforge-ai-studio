@@ -89,10 +89,17 @@ async function cycle(n) {
   step('health check', health);
 
   // 2. FULL AUDIT — saare agents
+  // DRY mode me bhaari agents (tester: fuzz+soak+mutation) skip karo —
+  // warna ek cycle 300s+ le leta hai aur audit timeout ho jaata hai.
+  const HEAVY = new Set(['tester']);
   const results = {};
   for (const ag of A.ALL) {
     if (ag.name === 'verifier') continue;      // verifier baad me, alag
     if (ag.name === 'repair') continue;        // repair sirf issues mile to
+    if (DRY && HEAVY.has(ag.name)) {
+      results[ag.name] = { agent: ag.name, skipped: true, jsFails: 0, mutation: -1 };
+      continue;
+    }
     try {
       results[ag.name] = await ag.run({});
     } catch (e) {
@@ -108,7 +115,7 @@ async function cycle(n) {
   const weak = [];
   if (results.auditor && results.auditor.errors > 0)
     weak.push({ kind: 'code', msg: results.auditor.errors + ' deepscan error', sev: 9 });
-  if (results.tester) {
+  if (results.tester && !results.tester.skipped) {
     if (results.tester.jsFails > 0) weak.push({ kind: 'test', msg: results.tester.jsFails + ' test fail', sev: 10 });
     if (results.tester.mutation >= 0 && results.tester.mutation < 70)
       weak.push({ kind: 'test', msg: 'mutation ' + results.tester.mutation + '%', sev: 8 });

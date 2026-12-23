@@ -1,11 +1,11 @@
 {
- "when": "2026-12-23T05:02:05.669Z",
+ "when": "2026-12-23T05:40:17.244Z",
  "tests": [
   {
    "name": "Full Folder Audit",
    "evidence": "file count",
    "pass": true,
-   "detail": "235 file"
+   "detail": "236 file"
   },
   {
    "name": "Line-Level Audit",
@@ -22,14 +22,14 @@
   {
    "name": "Self-Repair",
    "evidence": "regression (core)",
-   "pass": true,
-   "detail": "6 core test pass"
+   "pass": false,
+   "detail": "1 fail"
   },
   {
    "name": "Deep Research",
    "evidence": "source level",
    "pass": true,
-   "detail": "24/24 note me source level"
+   "detail": "25/25 note me source level"
   },
   {
    "name": "Decision Evaluation",
@@ -41,7 +41,7 @@
    "name": "Performance",
    "evidence": "broad-phase benchmark",
    "pass": true,
-   "detail": "114 ms / 3000 step"
+   "detail": "186 ms / 3000 step"
   },
   {
    "name": "Security",
@@ -64,10 +64,10 @@
   {
    "name": "Long-Run Stability",
    "evidence": "soak test",
-   "pass": true,
-   "detail": "9/9 pass"
+   "pass": false,
+   "detail": "7/9 pass"
   }
  ],
- "pass": 11,
- "fail": 0
+ "pass": 9,
+ "fail": 2
 }

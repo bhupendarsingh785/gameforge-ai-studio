@@ -76,7 +76,10 @@ function runTests(list) {
 const _dirty = new Map();       // file -> original content
 function restoreAll() {
   for (const [f, o] of _dirty) {
-    try { fs.writeFileSync(f, o); } catch (e) {}
+    try {
+      fs.writeFileSync(f, o);
+      fs.unlinkSync(f + '.mutbak');
+    } catch (e) {}
   }
   _dirty.clear();
 }
@@ -85,12 +88,40 @@ process.on('SIGINT', () => { restoreAll(); process.exit(130); });
 process.on('SIGTERM', () => { restoreAll(); process.exit(143); });
 process.on('uncaughtException', (e) => { restoreAll(); console.error(e.message); process.exit(1); });
 
+/**
+ * LEFTOVER RESTORE — pichhle run me process SIGKILL se mara ho to file
+ * mutated reh jaati hai (SIGKILL catch NAHI hota — koi handler nahi
+ * chalta). Isliye: mutate se pehle `<file>.mutbak` likho, aur har run ke
+ * SHURU me leftover `.mutbak` restore karo.
+ */
+function restoreLeftovers() {
+  let n = 0;
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      if (e.name === 'node_modules' || e.name === '.git') continue;
+      const fp = path.join(d, e.name);
+      if (e.isDirectory()) { walk(fp); continue; }
+      if (!e.name.endsWith('.mutbak')) continue;
+      const orig = fp.slice(0, -'.mutbak'.length);
+      try {
+        fs.writeFileSync(orig, fs.readFileSync(fp));
+        fs.unlinkSync(fp);
+        n++;
+        console.log(`  🔧 leftover restore: ${path.relative(ROOT, orig)}`);
+      } catch (err) {}
+    }
+  };
+  walk(ROOT);
+  return n;
+}
+
 const FILES = arg('--file', null)
   ? [arg('--file')]
   : ['engine/physics.js', 'engine/ai/kalman.js', 'engine/ai/posegraph.js',
      'engine/vision/ransac.js', 'engine/ai/planner.js', 'engine/ai/brain.js'];
 
 console.log('='.repeat(66));
+restoreLeftovers();
 console.log('MUTATION TEST — code todo, dekho test pakadta hai kya');
 console.log('='.repeat(66));
 
@@ -143,12 +174,15 @@ for (const file of FILES) {
       // `<=` -> `<` mutated chhoot gaya tha aur manifest FAIL hua.
       // Fix: signal handlers + process exit par bhi restore.
       _dirty.set(fp, orig);
+      // DISK backup — SIGKILL-proof (handlers nahi chalte SIGKILL par)
+      fs.writeFileSync(fp + '.mutbak', orig);
       fs.writeFileSync(fp, mutated);
       let ok;
       try {
         ok = runTests(tests);
       } finally {
         fs.writeFileSync(fp, orig);
+        try { fs.unlinkSync(fp + '.mutbak'); } catch (e) {}
         _dirty.delete(fp);
         // dobara likho aur verify karo ki restore hua
         const back = fs.readFileSync(fp, 'utf8');

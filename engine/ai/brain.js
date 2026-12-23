@@ -50,7 +50,7 @@
     function sees(b) {
       var d = b.blackboard.distToPlayer;
       if (d === undefined) return false;
-      return d <= sight;
+      return d < sight;
     }
 
     var brain = new Brain({
@@ -83,7 +83,7 @@
         update: function (b, dt) {
           var d = b.blackboard.distToPlayer;
           if (d === undefined) { b.change('patrol'); return; }
-          if (d < reach) { b.change('attack'); return; }
+          if (d <= reach) { b.change('attack'); return; }
           if (d > sight * 1.5) {         // kho gaya
             b.blackboard.alert += dt;
             if (b.blackboard.alert > 1.5) b.change('patrol');

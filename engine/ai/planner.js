@@ -49,6 +49,9 @@
   State.prototype.key = function () {
     var keys = Object.keys(this.facts).sort();
     var out = '';
+    // BUG: mutation '`<`' -> '`<=`' commit ho gaya tha (leftover .mutbak
+    // se). keys[keys.length] undefined hai -> key me "undefined:0;" jud
+    // jaata tha.
     for (var i = 0; i < keys.length; i++) {
       out += keys[i] + ':' + (this.facts[keys[i]] ? '1' : '0') + ';';
     }

@@ -149,14 +149,31 @@ const architect = agent('architect', 'System design — modules, dependencies', 
 // ── 10. VERIFIER (independent — sabse zaroori) ─────────────────────
 // Doc: "Jis agent ne code likha, usi ko final tester nahi banana."
 const verifier = agent('verifier', 'Independent verification — kisi aur ka kaam jaancho', async (ctx, name) => {
-  // Alag process me chalao, alag naap se
+  // HALKA rakho — poora audit chalane se 4 minute lagte hain aur
+  // circular dependency banti hai (audit -> orchestrator -> verifier ->
+  // audit). Isliye verifier apne ALAG, FAST checks chalata hai.
   const checks = [];
-  const a = run('python3 tools/audit.py 2>&1 | tail -3');
-  checks.push({ name: 'audit', ok: /[0-9]+ PASS/.test(a.out) && !/FAIL/.test(a.out.slice(-200)) });
-  const t = run('node tools/truthcheck.js 2>&1 | tail -2');
-  checks.push({ name: 'truth', ok: /0 jhooth/.test(t.out) });
-  const d = run('node tools/deepscan.js 2>&1 | tail -2');
-  checks.push({ name: 'deepscan', ok: /0 error/.test(d.out) });
+
+  // 1. syntax — har engine module load hota hai?
+  const syn = run('node -e "for (const f of [\'physics\',\'core\',\'feel\',\'spatial\',\'determinism\']) require(\'./engine/\'+f+\'.js\'); console.log(\'ok\')"', 60000);
+  checks.push({ name: 'syntax', ok: /ok/.test(syn.out) });
+
+  // 2. deepscan — 0 error?
+  const ds = run('node tools/deepscan.js 2>&1 | tail -2', 90000);
+  checks.push({ name: 'deepscan', ok: /0 error/.test(ds.out) });
+
+  // 3. truthcheck — 0 jhooth?
+  const tr = run('node tools/truthcheck.js 2>&1 | tail -2', 120000);
+  checks.push({ name: 'truth', ok: /0 jhooth/.test(tr.out) });
+
+  // 4. core tests
+  const ct = run('for t in test_advanced test_feel test_broadphase test_asei; do node tests/$t.js >/dev/null 2>&1 || echo FAILED; done', 180000);
+  checks.push({ name: 'tests', ok: !/FAILED/.test(ct.out) });
+
+  // 5. git clean — koi mutated file nahi?
+  const gc = run('git status --porcelain engine/ | wc -l', 30000);
+  checks.push({ name: 'git clean', ok: parseInt(gc.out.trim() || '0', 10) === 0 });
+
   const ok = checks.every(c => c.ok);
   return { agent: name, ok, checks };
 });

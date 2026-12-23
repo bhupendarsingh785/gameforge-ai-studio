@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.50.0
+**Version:** 0.51.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -141,7 +141,7 @@ Har `forgeSpec()` ka output khud batata hai:
 ## Integrity
 
 ```bash
-python3 tools/manifest.py --check   # 177 file, SHA256 match, junk 0
+python3 tools/manifest.py --check   # 181 file, SHA256 match, junk 0
 ```
 
 `PACKAGE-MANIFEST.json` aur `SHA256SUMS.txt` `.gitignore` ke hisaab se bante
@@ -299,6 +299,36 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Mutation code me COMMIT ho gaya tha — sabse khatarnak bug
+
+13-min audit: **44 PASS · 7 FAIL**. Teen alag jagah fail — **root cause EK**.
+
+`mutate.js` source file likhta hai. **SIGKILL** par (audit ka 280s timeout)
+`finally`, `process.on('exit')`, `SIGTERM` — **koi nahi chalta**. File
+mutated reh jaati hai, aur `git add -A` use **commit kar deta hai**.
+
+| file | mutation | asar |
+|---|---|---|
+| `kalman.js` | `===` → `!==` | `x` hamesha undefined |
+| `planner.js` | `<` → `<=` | key me `undefined:0;` |
+| `posegraph.js` | `>` → `>=` | angle wrap galat |
+| **`ransac.js`** | **`>>>=` → `>>>`** | **RNG kaam hi nahi karta** |
+
+`ransac.js` sabse bura — `seed >>> 0` (bina `=`) kuch nahi karta. Isliye
+RANSAC page par ERROR deta raha tha.
+
+### Fix — teen layer
+
+**1. Disk backup** (SIGKILL-proof): mutate se pehle `.mutbak` likho,
+har run ke shuru me restore karo.
+
+**2. Audit ke shuru me** `restore_leftovers()`.
+
+**3. PRE-COMMIT HOOK** — `.mutbak` mile to **commit roka**. Plus har
+staged `.js` ko `require()` karke syntax check.
+
+**Naapa:** hook ne turant `physics.js.mutbak` pakda aur commit roka.
 
 ## ASEI poora — Decision + Acceptance (spec §5, §9)
 

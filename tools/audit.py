@@ -33,6 +33,10 @@ def run(cmd, timeout=120, cwd=None):
 
 
 def js_tests():
+    restored = restore_leftovers()
+    if restored:
+        print(f"  (restored {restored} leftover .mutbak file)")
+
     out = []
     td = ROOT / "tests"
     for f in sorted(td.glob("test_*.js")):
@@ -133,8 +137,15 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
         out.append(("soak (1 min simulated)", FAIL, bad[0][:44] if bad else "fail"))
 
     # ASEI — autonomous self-evolving engine (10 agent + safety)
-    rc, o = run(["node", "asei/orchestrator.js", "--cycles", "1", "--dry", "--json"], 280)
-    if rc in (0, 1):
+    # ASEI_SKIP=1 -> verifier ke andar se call hua hai, recursion se bacho
+    if os.environ.get("ASEI_SKIP") == "1":
+        out.append(("asei orchestrator", NOT_TESTED, "ASEI_SKIP=1 (recursion guard)"))
+        rc, o = 1, ""
+    else:
+        rc, o = run(["node", "asei/orchestrator.js", "--cycles", "1", "--dry", "--json"], 280)
+    if os.environ.get("ASEI_SKIP") == "1":
+        pass
+    elif rc in (0, 1):
         try:
             import json as _j
             d = _j.loads((o or "[]").strip() or "[]")
@@ -337,6 +348,31 @@ def engine_present():
         out.append(("Godot install", NOT_TESTED,
                     "binary nahi mila — GAMEFORGE_GODOT set karo"))
     return out
+
+
+def restore_leftovers():
+    """SIGKILL se bache .mutbak files restore karo — audit ke SHURU me.
+
+    Mutation test source file likhta hai. Agar process SIGKILL se mare
+    (audit ka 280s timeout), koi handler nahi chalta aur file mutated
+    reh jaati hai. Agla run isse theek karta hai — par audit ke shuru me
+    bhi karna zaroori hai, warna poora audit mutated code par chalta hai.
+    """
+    n = 0
+    for root, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in ("node_modules", ".git", "__pycache__")]
+        for f in files:
+            if not f.endswith(".mutbak"):
+                continue
+            bak = os.path.join(root, f)
+            orig = bak[: -len(".mutbak")]
+            try:
+                shutil.copyfile(bak, orig)
+                os.unlink(bak)
+                n += 1
+            except OSError:
+                pass
+    return n
 
 
 def main():
