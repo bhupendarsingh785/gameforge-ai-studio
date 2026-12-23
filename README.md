@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.33.0
+**Version:** 0.34.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,34 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Asli photo par test — sach kya nikla
+
+Sab kuch synthetic image par test kiya tha. Ab **asli photo** par chalaya
+(`1000014377.jpg` → 240×320).
+
+| test | plain BRIEF | + orientation |
+|---|---|---|
+| shift + **9% scale** | **15%** | 10% |
+| shift only, **same scale** | **46%** | 40% |
+
+**Scale hi asli problem hai**, rotation nahi.
+
+### Do asli bug
+
+**1. Corners cluster ho rahe the** — 100 corners me se 5 ek hi y par.
+Top-N by score se. **ORB grid use karta hai.**
+
+```
+pehle:  2 y-buckets  | hamming 66.6
+baad:   8 y-buckets  | hamming 86.2
+```
+
+**2. Orientation ne KHARAB kiya** — ORB ka IC_Angle joda, umeed thi
+rotation se bachega. Ulta hua (15%→10%). **Default off** kar diya.
+
+**Sabse bada sabak:** 46% (same scale) vs 15% (9% scale) — matlab
+**scale pyramid** chahiye, orientation nahi.
 
 ## Robot Lab — 5 panel, asli code
 

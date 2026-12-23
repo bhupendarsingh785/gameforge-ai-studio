@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
-  "version": "0.32.0",
-  "file_count": 132,
+  "version": "0.34.0",
+  "file_count": 137,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -72,6 +72,7 @@
     "games/robot-lab/index.html",
     "knowledge/apni-intelligence.md",
     "knowledge/apni-suraksha.md",
+    "knowledge/asli-photo-test.md",
     "knowledge/ekf-slam.md",
     "knowledge/github-collected/INDEX.md",
     "knowledge/github-collected/github-2026-12-22.json",
@@ -86,6 +87,10 @@
     "mapping/selfguard.json",
     "mapping/upgrade-log.json",
     "package.json",
+    "pair-a.json",
+    "pair-b.json",
+    "pair-c.json",
+    "real-img.json",
     "schemas/game-project.schema.json",
     "tests/test_advanced.js",
     "tests/test_anim_steer.js",

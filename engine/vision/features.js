@@ -130,7 +130,30 @@
       }
     }
     cands.sort(function (a, b) { return b.score - a.score; });
-    return cands.slice(0, maxC);
+
+    // SPATIAL SPREADING — ORB jaisa.
+    // BUG tha: top-N by score lene se corners ek jagah jut jaate the
+    // (asli photo par 5 corners y=66 par). ORB grid use karta hai taaki
+    // corners poore image me failein — match karna aasan hota hai.
+    if (o.spread === false) return cands.slice(0, maxC);
+
+    var cols = Math.max(2, Math.round(Math.sqrt(maxC * w / Math.max(1, h))));
+    var rows = Math.max(2, Math.ceil(maxC / cols));
+    var cw = w / cols, ch = h / rows;
+    var perCell = Math.max(1, Math.ceil(maxC / (cols * rows)));
+    var cells = {};
+    for (var ci = 0; ci < cands.length; ci++) {
+      var cxi = Math.min(cols - 1, Math.floor(cands[ci].x / cw));
+      var cyi = Math.min(rows - 1, Math.floor(cands[ci].y / ch));
+      var key = cxi + ',' + cyi;
+      if (!cells[key]) cells[key] = [];
+      if (cells[key].length < perCell) cells[key].push(cands[ci]);
+    }
+    var out2 = [];
+    var keys = Object.keys(cells);
+    for (var k2 = 0; k2 < keys.length; k2++) out2 = out2.concat(cells[keys[k2]]);
+    out2.sort(function (a, b) { return b.score - a.score; });
+    return out2.slice(0, maxC);
   }
 
   /**
@@ -157,14 +180,53 @@
 
   var DEFAULT_PAIRS = makePairs(256, 11, 12345);
 
-  /** Descriptor nikaalo — Uint8Array(32). */
-  function brief(g, w, h, kp, pairs) {
+  /**
+   * IC_ANGLE — keypoint ka orientation (ORB / Rublee 2011).
+   *
+   * BRIEF rotation-invariant NAHI hai. Asli photo par 15% match hi sahi
+   * the kyunki crop/resize se pattern ghoom jaata hai.
+   *
+   * ORB ka hal: intensity centroid se angle nikalo, phir BRIEF pairs ko
+   * usi angle se GHUMA do.
+   *
+   *   m01 = Σ y·I(x,y)     m10 = Σ x·I(x,y)
+   *   θ   = atan2(m01, m10)
+   *
+   * Patch 31x31 (BRIEF radius 11 + margin).
+   */
+  function icAngle(g, w, h, kp, radius) {
+    radius = radius || 15;
+    var m01 = 0, m10 = 0;
+    for (var dy = -radius; dy <= radius; dy++) {
+      var y = kp.y + dy;
+      if (y < 0 || y >= h) continue;
+      for (var dx = -radius; dx <= radius; dx++) {
+        var x = kp.x + dx;
+        if (x < 0 || x >= w) continue;
+        var I = g[y * w + x];
+        m10 += dx * I;
+        m01 += dy * I;
+      }
+    }
+    return Math.atan2(m01, m10);
+  }
+
+  /**
+   * Descriptor nikaalo — Uint8Array(32).
+   * @param {number} angle  keypoint orientation (rad). Diya to pairs ghoomte hain.
+   */
+  function brief(g, w, h, kp, pairs, angle) {
     pairs = pairs || DEFAULT_PAIRS;
     var out = new Uint8Array(32);
+    var ca = angle ? Math.cos(angle) : 1;
+    var sa = angle ? Math.sin(angle) : 0;
     for (var i = 0; i < 256; i++) {
       var p = pairs[i];
-      var ax = kp.x + p[0], ay = kp.y + p[1];
-      var bx = kp.x + p[2], by = kp.y + p[3];
+      // ROTATE the pair by -angle (descriptor ko canonical direction me laao)
+      var p0x = ca * p[0] + sa * p[1], p0y = -sa * p[0] + ca * p[1];
+      var p1x = ca * p[2] + sa * p[3], p1y = -sa * p[2] + ca * p[3];
+      var ax = Math.round(kp.x + p0x), ay = Math.round(kp.y + p0y);
+      var bx = Math.round(kp.x + p1x), by = Math.round(kp.y + p1y);
       if (ax < 0 || ax >= w || ay < 0 || ay >= h ||
           bx < 0 || bx >= w || by < 0 || by >= h) continue;
       if (g[ay * w + ax] < g[by * w + bx]) out[i >> 3] |= (1 << (i & 7));
@@ -193,8 +255,14 @@
     o = o || {};
     var kps = harris(pixels, w, h, o);
     var g = o.gray || gray(pixels, w, h, o.channels);
+    // DEFAULT: OFF. Asli photo par test kiya — orientation se match
+    // KHARAB hua (15% -> 10%, shift-only par 46% -> 40%). IC_Angle is
+    // image par noisy hai. Jab tak better orientation na ho, off rakho.
+    var useAngle = o.orientation === true;
     for (var i = 0; i < kps.length; i++) {
-      kps[i].desc = brief(g, w, h, kps[i], o.pairs);
+      if (useAngle) kps[i].angle = icAngle(g, w, h, kps[i], o.patchRadius);
+      kps[i].desc = brief(g, w, h, kps[i], o.pairs,
+                          useAngle ? kps[i].angle : 0);
     }
     return kps;
   }
@@ -227,7 +295,7 @@
   }
 
   var api = { gray: gray, gradients: gradients, harris: harris,
-              brief: brief, hamming: hamming, match: match,
+              icAngle: icAngle, brief: brief, hamming: hamming, match: match,
               detectAndDescribe: detectAndDescribe, makePairs: makePairs };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GFFeatures = api;

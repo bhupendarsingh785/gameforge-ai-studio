@@ -98,6 +98,25 @@ console.log('\n=== VISUAL — descriptor + match ===');
   ok('hamming 0 vs 255 = 256', F.hamming(a, b) === 256, F.hamming(a, b));
 }
 
-console.log('\n' + '='.repeat(50));
+
+console.log('\n=== SPATIAL SPREADING — cluster rokta hai ===');
+{
+  const w = 120, h = 160, px = new Uint8Array(w * h * 4);
+  let sd = 99;
+  const rnd = () => { sd ^= sd << 13; sd >>>= 0; sd ^= sd >> 17; sd ^= sd << 5; sd >>>= 0; return sd / 4294967296; };
+  for (let i = 0; i < w * h; i++) { const v = 20 + rnd() * 30; px[i*4]=v; px[i*4+1]=v; px[i*4+2]=v; px[i*4+3]=255; }
+  for (let y = 10; y < 50; y++) for (let x = 10; x < 50; x++) { const i=(y*w+x)*4; px[i]=230; px[i+1]=230; px[i+2]=230; }
+  for (const b of [[80,20],[30,100],[90,120],[60,70]]) {
+    for (let y = b[1]; y < b[1]+12; y++) for (let x = b[0]; x < b[0]+12; x++) {
+      if (x>=w||y>=h) continue; const i=(y*w+x)*4; px[i]=240; px[i+1]=240; px[i+2]=240;
+    }
+  }
+  const cl = F.detectAndDescribe(px, w, h, { maxCorners: 40, threshold: 5e3, spread: false });
+  const sp = F.detectAndDescribe(px, w, h, { maxCorners: 40, threshold: 5e3, spread: true });
+  function bk(kps) { const b = {}; for (const k of kps) b[Math.floor(k.y / 20)] = 1; return Object.keys(b).length; }
+  ok('spread se zyada jagah cover', bk(sp) >= bk(cl), bk(cl) + ' -> ' + bk(sp) + ' y-buckets');
+  ok('spread count respect', sp.length <= 40, sp.length);
+}
+
 console.log(`${pass}/${pass + fail} pass`);
 process.exit(fail ? 1 : 0);

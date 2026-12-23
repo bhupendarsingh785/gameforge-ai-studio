@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "5fd612f166a92554e8b89a7813225606313f3398d06e198eec132b2a8ed3c2ad",
-  "size": 37900
+  "sha": "adb2b90cec32fcfd8f5d8727f6a7aa19aea3bb13c8e59c813c0d2e3fe69d91e3",
+  "size": 38712
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -144,8 +144,8 @@
   "size": 7092
  },
  "engine/vision/features.js": {
-  "sha": "3dd68922b78136eb1ce70a2d21a5edd8c9b361619561eb687237df6727972142",
-  "size": 7668
+  "sha": "c8d2e6aed7eafaa4f2a8d9012783a7d0986a522cd9039ae27618010aa5040e41",
+  "size": 10506
  },
  "engine/vision/triangulate.js": {
   "sha": "b23797e690fd8543c6ce87fc11dd93ee482cd861669dab1d61315e09c6401d23",
@@ -235,6 +235,10 @@
   "sha": "6f27b44a42a2fe70e8cf6ca8e40ce46bdfb66a7bd4a91be436b83ab7a0461249",
   "size": 2528
  },
+ "knowledge/asli-photo-test.md": {
+  "sha": "6e8b230cd7ab575903da8e6a94c06e97dbfbc31db6e23b416815a79ba7c5fddb",
+  "size": 2301
+ },
  "knowledge/ekf-slam.md": {
   "sha": "b35778c296bbcd54e5b568e16ff9ca99056a7a1d4729ce8c3b3e9d3241239f72",
   "size": 2564
@@ -268,7 +272,7 @@
   "size": 3297
  },
  "package.json": {
-  "sha": "2fe9c92277ed3a9ed839ab0ffa84067e80d8ce056d41c265ffaab11e4b28ff84",
+  "sha": "25cc4c1be0a9663403a5f64b94562af5be5242739222368d40079dc21319c525",
   "size": 1924
  },
  "schemas/game-project.schema.json": {
@@ -388,8 +392,8 @@
   "size": 3917
  },
  "tests/test_robust_vision.js": {
-  "sha": "1eec8e61ac9e0b6c70f377ed57422f0a1c6ae5fecb2eb92428e9ab2d8f566f3c",
-  "size": 5400
+  "sha": "21a3a0ca1cd0b214b0be2c8ec6ee6114ba022da9b56f7d1755bfb8b566b2e657",
+  "size": 6561
  },
  "tests/test_selfguard.py": {
   "sha": "113cff9b81bba9989aa4834f0e81dc3c572e993e8e3ca93b4d0506cdab73b1d6",
