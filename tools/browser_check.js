@@ -83,6 +83,17 @@ const arg = require(path.join(__dirname, '..', 'engine', 'util.js')).argStr;
   const moved = e0.some((x, i) => Math.abs(x - e1[i]) > 0.05);
   check('dushman hile', moved, e0.length + ' dushman');
 
+  // ML ENEMY — asli NeuralQ, khelte-khelte seekhta hai.
+  // BUG jo pakde: (1) enemy banta hi nahi tha, (2) level reload par
+  // counter reset nahi hota tha, (3) continue physics step skip kar
+  // raha tha — enemy hilta nahi tha.
+  const ml = await page.evaluate(() => {
+    const e = window.__game.enemies[0];
+    return { isML: !!e.isML, steps: e.mlSteps, eps: e.mlEps };
+  });
+  check('ML enemy bana', ml.isML === true, JSON.stringify({ isML: ml.isML }));
+  check('ML enemy seekha', ml.steps > 10, ml.steps + ' step, eps ' + ml.eps);
+
   // 6. GOAP hunter chalta hai?
   await new Promise(r => setTimeout(r, 5000));
   const h = await page.evaluate(() => window.__game.hunter);

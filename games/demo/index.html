@@ -121,7 +121,14 @@
           // ML ENEMY — har doosra enemy NeuralQ se seekhta hai.
           // Rule-based brain nahi, apna Q-network. Khelte-khelte seekhta
           // hai: player ke paas jaane par reward, door jaane par penalty.
-          if (enemies.length % 2 === 1 && window.GFRL) {
+          // BUG tha: enemies.length % 2 === 1 — push se PEHLE check hota tha,
+            // isliye pehla enemy (length 0) par 0 % 2 === 1 false -> koi ML
+            // enemy banta hi nahi tha. Naapa: mlEnemies: 0.
+            // Fix: alag counter jo har enemy par badhta hai.
+            window.__enemyCount = (window.__enemyCount || 0) + 1;
+            // Map me sirf 1 enemy hai — isliye PEHLA enemy hi ML hona chahiye.
+            // (% 2 === 0 se koi ML enemy banta hi nahi tha.)
+            if (window.__enemyCount % 2 === 1 && window.GFRL) {
             eb.ml = new GFRL.NeuralQ(4, 3, {
               hidden: [16, 16], lr: 0.01, gamma: 0.9,
               epsilon: 0.3, epsDecay: 0.999, epsMin: 0.05,
@@ -314,6 +321,10 @@
         else if (e.mlAction === 1) e.vx = 1.4;
         else if (e.onGround) e.vy = -5.5;
         e.brain.state = 'ml';      // rule-based brain skip
+        // BUG:  physics step (e.step) skip kar raha tha —
+        // enemy hilta hi nahi tha. Naapa: 'dushman hile' fail.
+        // Fix: step yahan khud chalao, phir continue.
+        e.step(dt, solids, solidHash);
         continue;
       }
 
@@ -506,7 +517,12 @@
       // plan EK Action hai (array nahi) — pehle .map() crash karta tha
       plan: hunter.plan ? (hunter.plan.name || String(hunter.plan)) : null
     } : null; },
-    get enemies() { return enemies.map(function(e){ return { x: e.x, vx: e.vx, state: e.brain.state,
+    // isML bhi expose karo — warna test se pata hi nahi chalta ki
+    // ML enemy bana ya nahi. (Naapa: pehle mlEnemies 0 dikh raha tha
+    // jabki enemy bana hua tha — getter me field hi nahi thi.)
+    get enemies() { return enemies.map(function(e){ return { x: e.x, vx: e.vx,
+      state: e.brain.state, isML: !!e.isML,
+      mlSteps: e.ml ? e.ml.steps : -1, mlEps: e.ml ? +e.ml.epsilon.toFixed(3) : -1,
       bbDir: e.brain.blackboard.dir, bbVx: e.brain.blackboard.vx,
       hitWall: e.brain.blackboard.hitWall }; }); },
     get level() { return { w: MAP[0].length, h: MAP.length }; }

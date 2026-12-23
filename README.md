@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.66.0
+**Version:** 0.67.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -141,7 +141,7 @@ Har `forgeSpec()` ka output khud batata hai:
 ## Integrity
 
 ```bash
-python3 tools/manifest.py --check   # 220 file, SHA256 match, junk 0
+python3 tools/manifest.py --check   # 224 file, SHA256 match, junk 0
 ```
 
 `PACKAGE-MANIFEST.json` aur `SHA256SUMS.txt` `.gitignore` ke hisaab se bante
@@ -299,6 +299,29 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## ML enemy — 4 asli bug jo check karte waqt mile
+
+"Ekikrit ho gaya" ka matlab "chal raha hai" nahi.
+
+| # | bug | kya hua |
+|---|---|---|
+| 1 | condition `enemies.length % 2 === 1` **push se pehle** | ML enemy **banta hi nahi** tha |
+| 2 | counter level reload par reset nahi | doosri load par bhi nahi banta |
+| 3 | `continue` **physics step skip** kar raha | enemy **hilta nahi** tha |
+| 4 | `__game.enemies` getter me `isML` nahi | test **dekh hi nahi** sakta |
+
+**Teen layer me fail** — bana nahi, hila nahi, dikha nahi.
+
+### Fix ke baad
+
+```
+before: ML enemy 0, 'dushman hile' fail
+after:  ML enemy 1, x 30.00 → 27.55, 471 step, eps 0.187
+browser: 9/9 → 11/11 (2 naye regression test)
+```
+
+**Sabak: joda hua code ko CHALA KAR dekho — likh kar nahi.**
 
 ## System registry — sab kuch ek jagah
 
