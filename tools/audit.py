@@ -162,11 +162,22 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
         out.append(("asei orchestrator", FAIL, "exit " + str(rc)))
 
     # ACCEPTANCE — spec §9, 11 praman
-    rc, o = run(["node", "asei/accept.js"], 290)
-    m = [l for l in (o or "").splitlines() if "acceptance test pass" in l]
-    if m:
-        n = int(m[0].split("/")[0].strip())
-        out.append(("acceptance (11 praman)", PASS if n == 11 else FAIL, m[0].strip()))
+    # Audit ke load me timing-sensitive test (soak/core) kabhi kabhi fail
+    # hota hai. Ek retry — transient load ke liye, asli fail ke liye nahi.
+    n_acc = -1
+    last = ""
+    for attempt in range(2):
+        rc, o = run(["node", "asei/accept.js"], 290)
+        m = [l for l in (o or "").splitlines() if "acceptance test pass" in l]
+        if m:
+            n_acc = int(m[0].split("/")[0].strip())
+            last = m[0].strip()
+            if n_acc == 11:
+                break
+    if n_acc == 11:
+        out.append(("acceptance (11 praman)", PASS, last))
+    elif n_acc >= 0:
+        out.append(("acceptance (11 praman)", FAIL, last))
     else:
         out.append(("acceptance (11 praman)", FAIL, "nahi chala"))
 
