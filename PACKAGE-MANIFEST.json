@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
   "version": "0.55.0",
-  "file_count": 196,
+  "file_count": 193,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -117,10 +117,7 @@
     "knowledge/token-audit-level01.md",
     "knowledge/triangulation.md",
     "knowledge/vistar-round1.md",
-    "mapping/knowledge-graph.json",
-    "mapping/rules.json",
     "mapping/selfguard.json",
-    "mapping/upgrade-log.json",
     "package.json",
     "pair-a.json",
     "pair-b.json",

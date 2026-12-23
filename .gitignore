@@ -23,3 +23,18 @@ mapping/asei-*.json
 mapping/acceptance.json
 mapping/auto-report.json
 mapping/tokenaudit.json
+
+# GENERATED mapping reports — har run par badalte hain, commit nahi.
+# selfguard.json TRACKED rehta hai (woh SHA256 baseline hai).
+mapping/acceptance.json
+mapping/asei-*.json
+mapping/auto-report.json
+mapping/deepscan.json
+mapping/knowledge-graph.json
+mapping/mutation.json
+mapping/rules.json
+mapping/selfupgrade.json
+mapping/tokenaudit.json
+mapping/truthcheck.json
+mapping/upgrade-history.json
+mapping/upgrade-log.json
