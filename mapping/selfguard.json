@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "aaa36beaa607443198bf09da292136b931b132b7a5724cfc5d343cbed0a26de8",
-  "size": 79509
+  "sha": "eb84fd089bd70e719979cf5aee5b7d795bc0198bb2648c12b7e61d83b92dfbb3",
+  "size": 80522
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -427,6 +427,10 @@
   "sha": "6f2768f90477365a55bc558ca8f69d82ce75aebd985e0afd0bd77a3026b40b83",
   "size": 3099
  },
+ "knowledge/system-registry.md": {
+  "sha": "e25601b61b1b619ea5541360e8572fcdf15d47126d6eb86301520ae507914907",
+  "size": 2559
+ },
  "knowledge/token-audit-level01.md": {
   "sha": "7d38207829a1ee62ddccd4f00e580b9b93bb3178bfccbe74cc2be7ce825276cb",
   "size": 3009
@@ -444,8 +448,8 @@
   "size": 3297
  },
  "package.json": {
-  "sha": "e0d1f9b0f858337db20f427db95e0566333b84d171c1ff6dbebade7593a33183",
-  "size": 2958
+  "sha": "76e0e3277d618c36cf9363121b748fabc72b31bf7a364d7c0855fafb1fe18701",
+  "size": 3000
  },
  "schemas/game-project.schema.json": {
   "sha": "04b16a34cd60c924ffc881ff31e93ceadb7f07f04b0905c5f8893af5c839dc14",
@@ -652,8 +656,8 @@
   "size": 3875
  },
  "tools/audit.py": {
-  "sha": "7b11fcfac938eb0ba36a2cb7e6d89f99a7505a64d576f25444a7a3c109fb5aca",
-  "size": 29242
+  "sha": "6619218f907a06f6ca420563a9beb49f6f4d1bbd2ed84519aaae969206474769",
+  "size": 30604
  },
  "tools/coverage.py": {
   "sha": "fb4cbc308bccad77e96c270cf8f531b9f4e81b654366ea0ac20ea2359aee01c5",

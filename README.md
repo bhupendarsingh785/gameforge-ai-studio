@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.65.0
+**Version:** 0.66.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,44 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## System registry — sab kuch ek jagah
+
+Arjun: *"Ise connect karo, kaun-kaun si report connect hai kya kya hai
+sab kuchh, computer tarike se hona chahiye."*
+
+`tools/registry.js` — char cheez track karta hai:
+
+### 1. REPOS
+```
+33 GitHub · 2 connected
+  ✅ seetal-llm              PUBLIC
+  ✅ gameforge-ai-studio     PUBLIC
+```
+
+`node tools/registry.js --connect <repo>` — naya repo jodta hai.
+
+### 2. REPORTS — kaun si report, kaun banata hai
+```
+24 report (mapping/ me)
+  mapping/acceptance.json     ← accept.js
+  mapping/deepscan.json       ← deepscan.js
+  mapping/risk.json           ← risk.js
+```
+
+**Yeh woh hisaab hai jo Arjun maang raha tha.**
+
+### 3. TOOLS + 4. ORPHAN
+```
+37 tool · audit 28 · auto 13 · helper 7
+✅ koi orphan nahi — sab juda hua
+```
+
+### HELPERS ka farak
+
+7 tool **helper** hain (standalone nahi): `coverage.py`, `hashcore.py`,
+`knowledge_graph.py`, `ghcollect.py`, `verify_upstreams.py`,
+`safety.js`, `astreport.js`. **Inhe "orphan" ginna galat tha** — ab alag.
 
 ## ML poore system me — risk prediction
 

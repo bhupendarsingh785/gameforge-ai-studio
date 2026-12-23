@@ -161,6 +161,20 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     else:
         out.append(("asei orchestrator", FAIL, "exit " + str(rc)))
 
+    # REGISTRY — poore system ka hisaab (repo, report, tool)
+    rc, o = run(["node", "tools/registry.js", "--json"], 150)
+    try:
+        import json as _j
+        d = _j.loads((o or "{}").strip() or "{}")
+        rp = d.get("repos") or {}
+        tl = d.get("tools") or {}
+        orph = tl.get("orphan") or []
+        out.append(("registry (sab juda?)", PASS if not orph else FAIL,
+                    f"{rp.get('total', 0)} repo, {len(d.get('reports', {}).get('list') or [])} report, "
+                    f"{tl.get('total', 0)} tool" + (f" — orphan: {orph}" if orph else "")))
+    except Exception:
+        out.append(("registry (sab juda?)", NOT_TESTED, "parse fail"))
+
     # RISK ML — kaun sa file sabse risky (ML prediction)
     rc, o = run(["node", "asei/risk.js", "--json", "--top", "3"], 200)
     try:
@@ -255,6 +269,20 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
                     f"{p_}/{t_} rule" + (f" — fail: {fails}" if fails else "")))
     except Exception:
         out.append(("rules (§20, 20 gate)", NOT_TESTED, "parse fail"))
+
+    # REGISTRY — poore system ka hisaab (repo, report, tool)
+    rc, o = run(["node", "tools/registry.js", "--json"], 150)
+    try:
+        import json as _j
+        d = _j.loads((o or "{}").strip() or "{}")
+        rp = d.get("repos") or {}
+        tl = d.get("tools") or {}
+        orph = tl.get("orphan") or []
+        out.append(("registry (sab juda?)", PASS if not orph else FAIL,
+                    f"{rp.get('total', 0)} repo, {len(d.get('reports', {}).get('list') or [])} report, "
+                    f"{tl.get('total', 0)} tool" + (f" — orphan: {orph}" if orph else "")))
+    except Exception:
+        out.append(("registry (sab juda?)", NOT_TESTED, "parse fail"))
 
     # RISK ML — kaun sa file sabse risky (ML prediction)
     rc, o = run(["node", "asei/risk.js", "--json", "--top", "3"], 200)
