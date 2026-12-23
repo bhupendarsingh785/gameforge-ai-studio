@@ -171,8 +171,19 @@ const verifier = agent('verifier', 'Independent verification — kisi aur ka kaa
   checks.push({ name: 'tests', ok: !/FAILED/.test(ct.out) });
 
   // 5. git clean — koi mutated file nahi?
-  const gc = run('git status --porcelain engine/ | wc -l', 30000);
-  checks.push({ name: 'git clean', ok: parseInt(gc.out.trim() || '0', 10) === 0 });
+  // Audit ke andar mutation test chal raha hota hai, jo files TRANSIENTLY
+  // badalta hai. Us waqt `git status` dirty dikhata hai — false positive.
+  // Isliye: 3 baar try karo, 2s gap. Sirf tab fail jab teeno baar dirty ho.
+  let dirty = 1;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const gc = run('git status --porcelain engine/ | wc -l', 30000);
+    dirty = parseInt(gc.out.trim() || '0', 10);
+    if (dirty === 0) break;
+    if (attempt < 2) {
+      try { execSync('sleep 2', { cwd: ROOT, shell: '/bin/bash' }); } catch (e) {}
+    }
+  }
+  checks.push({ name: 'git clean', ok: dirty === 0 });
 
   const ok = checks.every(c => c.ok);
   return { agent: name, ok, checks };
