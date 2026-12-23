@@ -51,6 +51,7 @@ const AUTO_STEPS = [
   { id: 'accept',  cmd: 'node asei/accept.js', timeout: 290000 },
   // SELF-UPGRADE — sandbox patch -> test -> promote/rollback.
   // --max 6 rakha hai taaki auto loop 300s me rahe.
+  { id: 'complete', cmd: 'node tools/complete.js --json', timeout: 150000 },
   { id: 'testgen', cmd: 'node asei/testgen.js --json', timeout: 200000 },
   { id: 'upgrade', cmd: 'node asei/selfupgrade.js --max 6 --json', timeout: 280000 }
 ];
@@ -107,6 +108,13 @@ for (const step of AUTO_STEPS) {
     pass = r.ok;
     const m = r.out.match(/(\d+)\/(\d+) pass/);
     detail = m ? m[0] : (r.ok ? 'chala' : 'fail');
+  } else if (step.id === 'complete') {
+    try {
+      const d = JSON.parse(r.out.trim() || '{}');
+      const errs = (d.findings || []).filter(f => f.sev === 'error').length;
+      pass = errs === 0;
+      detail = `${d.total || 0} finding, ${errs} error`;
+    } catch (e) { detail = 'parse fail'; }
   } else if (step.id === 'testgen') {
     try {
       const d = JSON.parse(r.out.trim() || '{}');

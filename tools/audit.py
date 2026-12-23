@@ -161,6 +161,17 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     else:
         out.append(("asei orchestrator", FAIL, "exit " + str(rc)))
 
+    # COMPLETENESS — adhura code (empty body, stub, TODO, dead code, unused export)
+    rc, o = run(["node", "tools/complete.js", "--json"], 150)
+    try:
+        import json as _j
+        d = _j.loads((o or "{}").strip() or "{}")
+        errs = [f for f in (d.get("findings") or []) if f.get("sev") == "error"]
+        out.append(("completeness (adhura code)", PASS if not errs else FAIL,
+                    f"{d.get('total', 0)} finding, {len(errs)} error"))
+    except Exception:
+        out.append(("completeness (adhura code)", NOT_TESTED, "parse fail"))
+
     # TEST GENERATION — property-based (QuickCheck style)
     rc, o = run(["node", "asei/testgen.js", "--json"], 200)
     try:
@@ -192,6 +203,17 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
                     f"{p_}/{t_} rule" + (f" — fail: {fails}" if fails else "")))
     except Exception:
         out.append(("rules (§20, 20 gate)", NOT_TESTED, "parse fail"))
+
+    # COMPLETENESS — adhura code (empty body, stub, TODO, dead code, unused export)
+    rc, o = run(["node", "tools/complete.js", "--json"], 150)
+    try:
+        import json as _j
+        d = _j.loads((o or "{}").strip() or "{}")
+        errs = [f for f in (d.get("findings") or []) if f.get("sev") == "error"]
+        out.append(("completeness (adhura code)", PASS if not errs else FAIL,
+                    f"{d.get('total', 0)} finding, {len(errs)} error"))
+    except Exception:
+        out.append(("completeness (adhura code)", NOT_TESTED, "parse fail"))
 
     # TEST GENERATION — property-based (QuickCheck style)
     rc, o = run(["node", "asei/testgen.js", "--json"], 200)

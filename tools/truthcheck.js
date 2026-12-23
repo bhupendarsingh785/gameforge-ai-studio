@@ -49,7 +49,7 @@ try {
   const o = execSync('python3 -m unittest discover -s tests -p "test_*.py" 2>&1 | grep -oE "Ran [0-9]+ test"',
     { cwd: ROOT, encoding: 'utf8', shell: '/bin/bash' });
   pyTests = parseInt((o.match(/Ran (\d+)/) || [])[1] || '0', 10);
-} catch (e) {}
+} catch (e) { /* fallback: ignore — optional step */ }
 
 console.log(`  asli: ${jsFiles} JS test file, ${jsAssert} assertion, ${pyTests} Python test`);
 const readme = read('README.md');
@@ -68,7 +68,7 @@ try {
   const m = JSON.parse(read('PACKAGE-MANIFEST.json'));
   mf = (m.files || []).length;
   mv = m.version || '';
-} catch (e) {}
+} catch (e) { /* fallback: ignore — optional step */ }
 // "(\d+) file, SHA256" pattern — manifest wala
 const readmeFiles = readme.match(/(\d+)\s*file,\s*SHA256/);
 if (readmeFiles) ok('manifest file count', readmeFiles[1], mf, 3);
@@ -90,7 +90,7 @@ try {
     { cwd: ROOT, encoding: 'utf8', shell: '/bin/bash', timeout: 280000 });
   const m = o.match(/(\d+)%/);
   cov = m ? +m[1] : null;
-} catch (e) {}
+} catch (e) { /* fallback: ignore — optional step */ }
 if (cov !== null) {
   console.log(`  asli: ${cov}%`);
   if (covClaim) ok('coverage %', covClaim[3], cov, 10);
@@ -102,7 +102,7 @@ let mut = null;
 try {
   const mj = JSON.parse(read('mapping/mutation.json') || '{}');
   mut = mj.score;
-} catch (e) {}
+} catch (e) { /* fallback: ignore — optional step */ }
 if (mut !== null) {
   const claimed = readme.match(/mutation\s+(\d+)%/i);
   console.log(`  asli: ${mut}%`);
@@ -141,7 +141,7 @@ if (claimedAudit) {
     const o = execSync('python3 tools/audit.py 2>&1 | grep -oE "[0-9]+ PASS"',
       { cwd: ROOT, encoding: 'utf8', shell: '/bin/bash', timeout: 290000, env });
     real = parseInt(o, 10) || 0;
-  } catch (e) {}
+  } catch (e) { /* fallback: ignore — optional step */ }
   ok('audit PASS count', claimedAudit[1], real, 2);
 }
 

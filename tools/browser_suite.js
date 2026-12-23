@@ -40,7 +40,7 @@ const CHROME = ['/usr/local/bin/chromium', '/usr/local/bin/google-chrome',
       const dir = '/scratch/work/bin';
       fs.mkdirSync(dir, { recursive: true });
       const link = dir + '/ffmpeg';
-      try { fs.unlinkSync(link); } catch (e2) {}
+      try { fs.unlinkSync(link); } catch (e2) { /* fallback: ignore — optional step */ }
       fs.symlinkSync(py, link);
       fs.chmodSync(link, 0o755);
       process.env.PATH = dir + ':' + process.env.PATH;

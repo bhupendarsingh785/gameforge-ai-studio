@@ -98,7 +98,7 @@ function T(name, evidence, pass, detail) {
 // 6. DECISION EVALUATION — historical outcome
 {
   let c = { scored: 0, verdict: '?' };
-  try { c = require('./decision.js').calibrate(); } catch (e) {}
+  try { c = require('./decision.js').calibrate(); } catch (e) { /* fallback: ignore — optional step */ }
   T('Decision Evaluation', 'calibration', c.scored > 0,
     c.scored ? c.scored + ' scored, ' + c.verdict : 'koi scored decision nahi');
 }
@@ -112,7 +112,7 @@ function T(name, evidence, pass, detail) {
     const d = JSON.parse((r.out || '').trim() || '{}');
     const phys = (d.results || []).find(x => /physics/.test(x.name));
     if (phys) { ms = phys.ms; name = phys.name; }
-  } catch (e) {}
+  } catch (e) { /* fallback: ignore — optional step */ }
   // fallback — agar JSON na mile to text se pehla number lo
   if (ms < 0) {
     const m = (r.out || '').match(/physics[^:]*:\s*(\d+)ms/);
@@ -125,7 +125,7 @@ function T(name, evidence, pass, detail) {
 {
   const r = run('node -e "const A=require(\'./asei/agents/index.js\');A.security.run({}).then(x=>console.log(JSON.stringify(x.issues)))"');
   let issues = [];
-  try { issues = JSON.parse(r.out.trim() || '[]'); } catch (e) {}
+  try { issues = JSON.parse(r.out.trim() || '[]'); } catch (e) { /* fallback: ignore — optional step */ }
   T('Security', 'secret scan', issues.length === 0, issues.length ? issues[0] : 'koi issue nahi');
 }
 

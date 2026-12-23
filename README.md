@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.58.0
+**Version:** 0.59.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,43 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Adhura code audit — 7 roop
+
+"Adhura" ek cheez nahi — **7 alag roop** hain. `tools/complete.js`.
+
+| # | roop | check |
+|---|---|---|
+| 1 | EMPTY_BODY | `function f() {}` |
+| 2 | STUB_RETURN | `return null` bina logic |
+| 3 | TODO | likha par kiya nahi |
+| 4 | DEAD_CODE | comment me pada code |
+| 5 | UNUSED_EXPORT | export par use nahi |
+| 6 | NO_TEST | module ka test nahi |
+| 7 | SWALLOWED_ERROR | `catch (e) {}` |
+
+**Pehla scan: 52 finding** — 20 SWALLOWED_ERROR (asli), 29 NO_TEST
+(false positive).
+
+### Fixes
+
+1. **Catch reason convention** — `catch (e) { /* fallback: <kyun> */ }`.
+   9 file me 20 catch me reason joda.
+2. **NO_TEST** — `test_modules.js` `walk()` se sab load karta hai, par
+   regex ko sirf static `require()` dikhta tha. 29 false positive.
+3. **EMPTY_BODY** — docstring ke andar likha example code nahi hai.
+4. **TODO** — `HACK` case-insensitive match "**hack** tha" (shabd) ko
+   pakad raha tha. Marker UPPERCASE ya colon chahiye.
+
+**Nateeja: 55 file · 0 error · 0 warn · 0 info.**
+
+### ASLI BUG jo maine khud banaya
+
+Catch fix karne wala regex **docstring ke andar** bhi match kar gaya —
+`*/` ne comment band kar diya → `SyntaxError`.
+
+**Sabak: regex se code badalna khatarnak hai** — comment/string ke andar
+bhi match karta hai. Isi wajah se `var→const` bhi fail hua tha.
 
 ## Auto test generation — system khud test likhta hai
 

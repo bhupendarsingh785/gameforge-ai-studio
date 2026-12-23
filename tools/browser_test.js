@@ -61,7 +61,7 @@ function arg(name, def) {
   // INPUT simulation — kya game input leta hai?
   const inputTest = arg('--input', '');
   if (inputTest) {
-    await page.focus('body').catch(() => {});
+    await page.focus('body').catch(() => { /* fallback: focus fail ho to bhi test chale */ });
     const keys = inputTest.split(',');
     for (const k of keys) {
       const [key, ms] = k.split(':');

@@ -3,8 +3,8 @@
  *
  * ## Kyun yeh chahiye
  *
- * Mera loop closure abhi `R` aadha karke EKF update karta hai — woh **hack**
- * hai. Asli SLAM poora **pose graph optimize** karta hai: saari poses aur
+ * Pehle mera loop closure `R` aadha karke EKF update karta tha — woh
+ * **hack** tha. Ab poora **pose graph optimize** hota hai: saari poses aur
  * saare constraints ek saath solve hote hain, taaki loop closure se poora
  * raasta sudhre, sirf aakhri pose nahi.
  *

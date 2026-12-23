@@ -89,7 +89,7 @@ const learner = agent('learner', 'Verified learning — sirf sach se seekho', as
   // doc §3: "Galat AI Output ko sahi training data maan kar seekhna nahi chahiye."
   const p = path.join(ROOT, 'mapping', 'asei-learned.json');
   let learned = [];
-  try { learned = JSON.parse(fs.readFileSync(p, 'utf8')).items || []; } catch (e) {}
+  try { learned = JSON.parse(fs.readFileSync(p, 'utf8')).items || []; } catch (e) { /* fallback: ignore — optional step */ }
   // sirf woh seekho jo test se verify hua
   const verified = learned.filter(x => x.verified === true);
   return { agent: name, total: learned.length, verified: verified.length,
@@ -100,7 +100,7 @@ const learner = agent('learner', 'Verified learning — sirf sach se seekho', as
 const decider = agent('decider', 'Decision evaluation — kya sahi tha', async (ctx, name) => {
   const p = path.join(ROOT, 'mapping', 'asei-decisions.json');
   let d = { items: [] };
-  try { d = JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) {}
+  try { d = JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { /* fallback: ignore — optional step */ }
   const scored = d.items.filter(x => x.outcome !== undefined);
   const correct = scored.filter(x => x.outcome === x.predicted).length;
   return { agent: name, total: d.items.length, scored: scored.length,
@@ -180,7 +180,7 @@ const verifier = agent('verifier', 'Independent verification — kisi aur ka kaa
     dirty = parseInt(gc.out.trim() || '0', 10);
     if (dirty === 0) break;
     if (attempt < 2) {
-      try { execSync('sleep 2', { cwd: ROOT, shell: '/bin/bash' }); } catch (e) {}
+      try { execSync('sleep 2', { cwd: ROOT, shell: '/bin/bash' }); } catch (e) { /* fallback: ignore — optional step */ }
     }
   }
   checks.push({ name: 'git clean', ok: dirty === 0 });

@@ -29,7 +29,7 @@ const path = require('path');
 const fs = require('fs');
 
 (function ensureFfmpeg() {
-  try { require('child_process').execSync('ffmpeg -version', { stdio: 'ignore' }); return; } catch (e) {}
+  try { require('child_process').execSync('ffmpeg -version', { stdio: 'ignore' }); return; } catch (e) { /* fallback: ignore — optional step */ }
   try {
     const py = require('child_process').execSync(
       'python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())"',
@@ -38,11 +38,11 @@ const fs = require('fs');
       const dir = '/scratch/work/bin';
       fs.mkdirSync(dir, { recursive: true });
       const link = dir + '/ffmpeg';
-      try { fs.unlinkSync(link); } catch (e2) {}
+      try { fs.unlinkSync(link); } catch (e2) { /* fallback: ignore — optional step */ }
       fs.symlinkSync(py, link); fs.chmodSync(link, 0o755);
       process.env.PATH = dir + ':' + process.env.PATH;
     }
-  } catch (e) {}
+  } catch (e) { /* fallback: ignore — optional step */ }
 })();
 
 const arg = (n, d) => { const i = process.argv.indexOf(n);

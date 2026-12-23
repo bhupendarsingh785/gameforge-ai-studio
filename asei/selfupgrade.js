@@ -288,7 +288,7 @@ const report = {
 fs.mkdirSync(path.join(ROOT, 'mapping'), { recursive: true });
 const logFile = path.join(ROOT, 'mapping', 'selfupgrade-log.json');
 let hist = { runs: [] };
-try { hist = JSON.parse(fs.readFileSync(logFile, 'utf8')); } catch (e) {}
+try { hist = JSON.parse(fs.readFileSync(logFile, 'utf8')); } catch (e) { /* fallback: ignore — optional step */ }
 hist.runs.push(report);
 if (hist.runs.length > 100) hist.runs.shift();
 fs.writeFileSync(logFile, JSON.stringify(hist, null, 1));

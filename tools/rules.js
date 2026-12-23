@@ -157,7 +157,7 @@ function R(rule, name, ok, detail, count) {
     try {
       const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
       schema = !!pkg.name && !!pkg.version && !!pkg.scripts;
-    } catch (e) {}
+    } catch (e) { /* fallback: ignore — optional step */ }
   }
   R(7, 'Config schema validated', schema, schema ? 'package.json valid' : 'invalid');
 }

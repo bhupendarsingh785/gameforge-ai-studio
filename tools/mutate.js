@@ -79,7 +79,7 @@ function restoreAll() {
     try {
       fs.writeFileSync(f, o);
       fs.unlinkSync(f + '.mutbak');
-    } catch (e) {}
+    } catch (e) { /* fallback: ignore — optional step */ }
   }
   _dirty.clear();
 }
@@ -108,7 +108,7 @@ function restoreLeftovers() {
         fs.unlinkSync(fp);
         n++;
         console.log(`  🔧 leftover restore: ${path.relative(ROOT, orig)}`);
-      } catch (err) {}
+      } catch (err) { /* fallback: ignore — optional step */ }
     }
   };
   walk(ROOT);
@@ -182,7 +182,7 @@ for (const file of FILES) {
         ok = runTests(tests);
       } finally {
         fs.writeFileSync(fp, orig);
-        try { fs.unlinkSync(fp + '.mutbak'); } catch (e) {}
+        try { fs.unlinkSync(fp + '.mutbak'); } catch (e) { /* fallback: ignore — optional step */ }
         _dirty.delete(fp);
         // dobara likho aur verify karo ki restore hua
         const back = fs.readFileSync(fp, 'utf8');

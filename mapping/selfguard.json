@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "95cd2ed5804831754c7c1cbc2f123b38e45126c41a8fa88386ae3c2fde717b02",
-  "size": 70163
+  "sha": "3bad746e080640096019504abfd00bdec506233c7bf352bdd9b94d5817bfef7e",
+  "size": 71491
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -80,8 +80,8 @@
   "size": 7650
  },
  "engine/ai/posegraph.js": {
-  "sha": "4882868954388eb196c8713dc61a378316c6b759b9ff8f2bf45d1f0ccc5640e9",
-  "size": 18985
+  "sha": "5593942fefd31bd5ec89a3d2e108da810f4e1a8b9f54e475c6ad8f6eeef49a9c",
+  "size": 18978
  },
  "engine/ai/slam.js": {
   "sha": "888cd26407bd0869ee5e59c73830ead55c311af87132949976d28eb60de09512",
@@ -259,6 +259,10 @@
   "sha": "691ed4f6bd66ef4ced4e4c96abfcc2427b1a39a7075ded695d4d6888987b0243",
   "size": 13468
  },
+ "knowledge/adhura-code-audit.md": {
+  "sha": "fda799ed2df44ba5868ea63dd5391f097c258241dd8287a8e8ef6519f3cd9683",
+  "size": 3154
+ },
  "knowledge/apni-intelligence.md": {
   "sha": "c5ad80a2be46d330be3d8e870e8ecb8051b8ae47e2151d84c2ae15f6b5bc7da5",
   "size": 2993
@@ -392,8 +396,8 @@
   "size": 3297
  },
  "package.json": {
-  "sha": "8dad98e4f7970296449ea729b3f2657e6afcf1c6181065b08e08a442514ba092",
-  "size": 2742
+  "sha": "6bd5cbe909890179d93fb7234df6479e06772f99da0a412c61fc5be464a69281",
+  "size": 2784
  },
  "schemas/game-project.schema.json": {
   "sha": "04b16a34cd60c924ffc881ff31e93ceadb7f07f04b0905c5f8893af5c839dc14",
@@ -588,8 +592,8 @@
   "size": 3875
  },
  "tools/audit.py": {
-  "sha": "c2ee4eb91a91a9ebd06f0858bdefe94da7f586187ed1c744766cddabc41525a4",
-  "size": 22964
+  "sha": "f08ccc3abda40e5fb9befda118e9fb7f6a7450249e299b68fd4ffd79d2f4fa4b",
+  "size": 24092
  },
  "tools/coverage.py": {
   "sha": "b47df33e8ae842c824b61ef5baaad9bc2bd8116b99bd179c92a262c4fa4335d0",
