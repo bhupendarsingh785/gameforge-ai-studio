@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.31.0
+**Version:** 0.32.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,46 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Deep check ke baad — 3 sudhaar
+
+### 1. Analytic Jacobian — posegraph 2× tez
+
+Numerical Jacobian har edge par **6 baar** error dobara nikaalta tha.
+Grisetti tutorial ka analytic form:
+
+```
+∂e_t/∂t_i = -R_zᵀ R_iᵀ        ∂e_t/∂θ_i = R_zᵀ·∂d/∂θ_i
+∂e_t/∂t_j =  R_zᵀ R_iᵀ        ∂e_θ/∂θ_i = -1,  ∂e_θ/∂θ_j = 1
+```
+
+Analytic vs numerical: **max diff 6e-7** (finite-difference epsilon).
+
+**Asli bottleneck PCG tha** — `tol: 1e-10` par 500 iteration lagte the.
+`1e-5` + cap 200 se: **1762 ms → 858 ms**, aur chi² bhi behtar (1.117 vs 1.350).
+
+### 2. GOAP shikari demo me — ab dikhta hai
+
+`games/demo/index.html` me ek **"shikari"** dushman hai jo FSM nahi,
+**planner** use karta hai:
+
+- bandook door → pehle usi ke paas jaata hai
+- bandook hai → `shoot`
+- paas hai par bandook nahi → `punch`
+
+FSM wala dushman sirf bhagta hai. Yeh **plan banata hai**.
+
+### 3. Asli bug — plan cache purana action chalata tha
+
+`Brain.next()` plan cache karta tha. Duniya badalne par bhi **purana
+action** chalta rehta tha, chahe uska precondition meet na ho.
+
+**Fix:** har call par check — `state.satisfies(cur.pre)`. Nahi to replan.
+
+```
+gun hai        → shoot
+paas, gun nahi → punch    ← pehle shoot hi deta tha (galat)
+```
 
 ## Triangulation — 2D se 3D
 

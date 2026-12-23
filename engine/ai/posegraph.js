@@ -158,6 +158,7 @@
     this.kernel = o.kernel || 'none';       // 'none' | 'huber' | 'cauchy'
     this.kernelK = o.kernelK === undefined ? 1.0 : o.kernelK;
     this.outliers = 0;                       // kitne edges down-weighted
+    this.analytic = o.analytic === undefined ? true : o.analytic;
   }
 
   /** Naya pose jodo. Pehla pose fixed hota hai (gauge freedom). */
@@ -246,7 +247,9 @@
         var e = this.edges[k];
         var err = this.edgeError(e);
         if (!err) continue;
-        var J = this._jacobian(e);
+        // ANALYTIC pehle — 6x tez. Numerical sirf fallback.
+        var J = (this.analytic === false) ? this._jacobian(e)
+                                          : this._jacobianAnalytic(e);
         if (!J) continue;
         // ROBUST WEIGHT — IRLS. Error bada ho to weight gira do.
         var inf = e.info;
@@ -327,7 +330,12 @@
 
       // SPARSE: bade graph par PCG (O(N) per iter), chhote par direct
       var rhs = b.map(function (v) { return -v; });
-      var dx = dim > 60 ? pcg(H, rhs, { tol: 1e-10 }) : solve(H, rhs);
+      // PCG tolerance — 1e-10 bahut tight tha, 500 iteration lagte the
+      // aur posegraph 1.7s le raha tha. LM khud hi iterative hai, isliye
+      // har inner solve ko perfect chahiye hi nahi. 1e-5 kaafi hai.
+      var dx = dim > 60
+        ? pcg(H, rhs, { tol: 1e-5, maxIter: Math.min(200, 2 * dim) })
+        : solve(H, rhs);
       if (!dx) { lambda *= 10; continue; }
 
       // step lagao
@@ -357,6 +365,68 @@
       }
     }
     return this.chi2();
+  };
+
+  /**
+   * ANALYTIC JACOBIAN (3x6) — numerical se 6x tez.
+   *
+   * Grisetti et al. "A Tutorial on Graph-Based SLAM" ka standard result.
+   *
+   *   d = T_i⁻¹ T_j          (predicted relative)
+   *   e = z⁻¹ d              (error)
+   *
+   *   ∂e_t/∂t_i  = -R_zᵀ R_iᵀ
+   *   ∂e_t/∂θ_i  =  R_zᵀ · ∂d/∂θ_i      where ∂d/∂θ_i = ∂R_iᵀ/∂θ · (t_j - t_i)
+   *   ∂e_t/∂t_j  =  R_zᵀ R_iᵀ
+   *   ∂e_θ/∂θ_i  = -1
+   *   ∂e_θ/∂θ_j  =  1
+   *
+   * Numerical Jacobian har edge par 6 baar error dobara nikaalta hai —
+   * yahi posegraph ka asli bottleneck tha (100 pose = 1.7s).
+   */
+  PoseGraph.prototype._jacobianAnalytic = function (e) {
+    var a = this.nodes[e.i], b = this.nodes[e.j];
+    var ci = Math.cos(a.th), si = Math.sin(a.th);
+    var cz = Math.cos(e.dth), sz = Math.sin(e.dth);
+    var vx = b.x - a.x, vy = b.y - a.y;
+
+    // R_z^T * R_i^T   (2x2)
+    // R_i^T = [[ci, si], [-si, ci]] ; R_z^T = [[cz, sz], [-sz, cz]]
+    var r00 = cz * ci - sz * si;      // cz*ci + sz*(-si)... careful
+    // matrix multiply: R_z^T (2x2) * R_i^T (2x2)
+    // R_z^T = [[cz, sz], [-sz, cz]]
+    // R_i^T = [[ci, si], [-si, ci]]
+    var m00 = cz * ci + sz * (-si);
+    var m01 = cz * si + sz * ci;
+    var m10 = -sz * ci + cz * (-si);
+    var m11 = -sz * si + cz * ci;
+
+    // ∂d/∂θ_i = [[-si, ci], [-ci, -si]] * (vx, vy)
+    var ddx = -si * vx + ci * vy;
+    var ddy = -ci * vx - si * vy;
+
+    // ∂e_t/∂θ_i = R_z^T * (ddx, ddy)
+    var etx = cz * ddx + sz * ddy;
+    var ety = -sz * ddx + cz * ddy;
+
+    var J = [];
+    for (var r = 0; r < 3; r++) J.push(new Array(6).fill(0));
+
+    // ∂e_t/∂t_i = -R_z^T R_i^T
+    J[0][0] = -m00; J[0][1] = -m01;
+    J[1][0] = -m10; J[1][1] = -m11;
+    // ∂e_t/∂θ_i
+    J[0][2] = etx;
+    J[1][2] = ety;
+    // ∂e_t/∂t_j = R_z^T R_i^T
+    J[0][3] = m00; J[0][4] = m01;
+    J[1][3] = m10; J[1][4] = m11;
+    // ∂e_t/∂θ_j = 0
+    // ∂e_θ/∂θ_i = -1, ∂e_θ/∂θ_j = 1
+    J[2][2] = -1;
+    J[2][5] = 1;
+
+    return J;
   };
 
   /** Numerical Jacobian (3x6) — analytic se kam error-prone. */

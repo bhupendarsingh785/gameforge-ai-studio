@@ -38,12 +38,14 @@
 <script src="../../engine/replay.js"></script>
 <script src="../../engine/anim.js"></script>
 <script src="../../engine/feel.js"></script>
+<script src="../../engine/ai/planner.js"></script>
 <script>
 (function () {
   'use strict';
   var P = GFPhysics, C = GFCore, A = GFAudio, S = GFSprite, B = GFBrain;
   var PF = GFPath, ST = GFSteer, AN = GFAnim, PN = GFPlatformNav;
   var FL = GFFeel;
+  var PL = GFPlanner;
 
   var cv = document.getElementById('c');
   var g = cv.getContext('2d');
@@ -134,6 +136,69 @@
   var replayPlayer = null;
   var replaying = false;
 
+  // ── GOAP SHIKARI ─────────────────────────────────────────────────
+  // FSM dushman sirf bhagta hai. Yeh ek PLAN banata hai:
+  //   "bandook uthao, phir maaro"  ya  "paas aao, ghoonsa maaro"
+  // Agar bandook door hai to pehle usi ke paas jaata hai.
+  var hunter = null;
+  function makeHunter(x, y) {
+    if (!PL) return null;
+    var acts = [
+      new PL.Action('grab', { gunFar: false, hasGun: false },
+                    { hasGun: true, gunFar: true }, { cost: 1 }),
+      new PL.Action('shoot', { hasGun: true, playerAlive: true },
+                    { playerAlive: false }, { cost: 1 }),
+      new PL.Action('punch', { playerNear: true, playerAlive: true },
+                    { playerAlive: false }, { cost: 3 }),
+    ];
+    var br = new PL.Brain(acts, { alpha: 0.4 });
+    br.setGoal({ playerAlive: false });
+    return {
+      x: x, y: y, w: 0.55, h: 1.7, vx: 0,
+      brain: br, plan: null, retimer: 0, hasGun: false
+    };
+  }
+
+  function updateHunter(dt) {
+    if (!hunter) return;
+    var h = hunter;
+    var gunX = 30, playerNear = Math.abs(h.x - player.x) < 3;
+    var gunFar = Math.abs(h.x - gunX) > 2;
+
+    // har 0.5s plan dobara — duniya badalti hai
+    h.retimer -= dt;
+    if (h.retimer <= 0 || !h.plan) {
+      var st = new PL.State({
+        gunFar: gunFar, hasGun: h.hasGun,
+        playerAlive: true, playerNear: playerNear
+      });
+      h.plan = h.brain.next(st);
+      h.retimer = 0.5;
+    }
+
+    // plan ka pehla step chalao
+    if (h.plan && h.plan.length) {
+      var act = h.plan[0];
+      if (act === 'grab') {
+        // bandook ki taraf chalo
+        h.vx = (gunX > h.x) ? 3.5 : -3.5;
+        if (Math.abs(h.x - gunX) < 1) { h.hasGun = true; h.plan = null; }
+      } else if (act === 'shoot') {
+        h.vx = 0;
+        if (playerNear && h.hasGun) {
+          h.brain.report(true);               // seekha: kaam kiya
+          h.plan = null;
+        }
+      } else if (act === 'punch') {
+        h.vx = (player.x > h.x) ? 2.2 : -2.2;
+        if (playerNear) { h.brain.report(true); h.plan = null; }
+      }
+    }
+    h.x += h.vx * dt;
+    if (h.x < 0) h.x = 0;
+    if (h.x > 31) h.x = 31;
+  }
+
   function update(dt) {
     if (won || dead) return;
     tick += dt;
@@ -179,6 +244,8 @@
     // land sound
     if (player.onGround && !wasOnGround) A.SFX.land();
     wasOnGround = player.onGround;
+
+    updateHunter(dt);
 
     // dushman — FSM dimaag (idle/patrol/chase/attack)
     for (var i = 0; i < enemies.length; i++) {
@@ -336,6 +403,8 @@
   resize();
 
   buildLevel();
+  hunter = makeHunter(6, 8);
+
   var loop = new C.Loop(update, draw);
   loop.start();
 

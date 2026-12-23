@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "94c801337ffc287d59d6b06bd196f57e89dd16cb5c5a541c9c987a81ab8ef8fd",
-  "size": 36031
+  "sha": "05da3267e4959702f9bc955f51bb2a64b4bc8d96fbab0078bbad8ce4222e392e",
+  "size": 37303
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -68,16 +68,16 @@
   "size": 4438
  },
  "engine/ai/planner.js": {
-  "sha": "6c595be218d066fc553c0efb585aa0d439b0ab24805da8676a97bc7af8416d36",
-  "size": 9918
+  "sha": "1cc1ce55ee50ff4d9ee0ff6eab4838df1ddac8bfac53c35f35832bec88b67f52",
+  "size": 10406
  },
  "engine/ai/platform_nav.js": {
   "sha": "e15aa5de177cb444783654795a82b7d5c823d19181e905ad7554618a73d47067",
   "size": 7194
  },
  "engine/ai/posegraph.js": {
-  "sha": "6bc754761e9f50a1f5e6075dcebc3e1afbf57476303c427bc02f83f94901c961",
-  "size": 16451
+  "sha": "13041f32d3ac2fa08d4983592315e660526ea98d21fa23ed1076a7f063db4978",
+  "size": 18980
  },
  "engine/ai/slam.js": {
   "sha": "d4254cff76e127817b1929852ba6c37f9e61cbe33facfc88d55cf0ea41a9d545",
@@ -268,7 +268,7 @@
   "size": 3297
  },
  "package.json": {
-  "sha": "6bea595dd0f7978b4ae5b4287d79ec0e886e377993343e2dceddcbda7d75b546",
+  "sha": "2fe9c92277ed3a9ed839ab0ffa84067e80d8ce056d41c265ffaab11e4b28ff84",
   "size": 1924
  },
  "schemas/game-project.schema.json": {

@@ -236,6 +236,18 @@
     if (!this.goal) return null;
     if (state.goalMet(this.goal)) { this.plan_ = null; return null; }
 
+    // CACHE CHECK — agar duniya badal gayi aur current action ab bhi
+    // applicable hai kya? Nahi to plan dobara banao.
+    // Bug tha: plan cache ho jaata tha aur duniya badalne par bhi purana
+    // action chalta rehta tha (precondition meet na hone par bhi).
+    if (this.plan_ && this.planIndex < this.plan_.length) {
+      var cur = this.plan_[this.planIndex];
+      if (cur && !state.satisfies(cur.pre)) {
+        this.plan_ = null;
+        this.planIndex = 0;
+      }
+    }
+
     if (!this.plan_ || this.planIndex >= this.plan_.length) {
       this.plan_ = this.planner.plan(state, this.goal);
       this.planIndex = 0;
