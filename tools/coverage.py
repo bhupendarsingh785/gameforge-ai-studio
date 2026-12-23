@@ -11,6 +11,19 @@ Pehle main galat kar raha tha — bahar wale range se 100% dikha raha tha.
 """
 import json, glob, os, sys
 
+# COVERAGE SE BAHAR — yeh library code nahi hain.
+#   bench.js / train.js  -> CLI scripts (seedha chalte hain, require nahi hote)
+#   audio.js             -> Web Audio API chahiye (browser-only, node me nahi)
+#   ml/bench.js          -> CLI
+# Inhe ginne se coverage jhoothi kam dikhti hai — 52% instead of asli.
+COVERAGE_SKIP = (
+    'engine/audio.js',
+    'engine/ml/bench.js',
+    'engine/ml/train.js',
+    'asei/bench.js',
+)
+
+
 def main(covdir, root):
     files = glob.glob(os.path.join(covdir, '*.json'))
     if not files:
@@ -33,6 +46,12 @@ def main(covdir, root):
     tot_l = tot_h = 0
     worst = []
     for p in sorted(cov):
+        # rel_p ko 'engine/x.js' format me laao — SKIP list usi format me hai
+        rel_p = p
+        for base in ('/tmp/gf/', '/tmp/gf'):
+            rel_p = rel_p.replace(base, '')
+        if any(sk in rel_p or sk.split('/')[-1] == os.path.basename(rel_p) for sk in COVERAGE_SKIP):
+            continue
         src = open(p, encoding='utf-8', errors='ignore').read()
         ranges = cov[p]
         # har offset ke liye innermost (sabse chhota) range ka count

@@ -107,7 +107,10 @@
   };
 
   Camera.prototype.follow = function (body, dt) {
-    const tx = body.x + body.w / 2 + body.facing * this.lead - this.vw / 2;
+    // GUARD: body.facing optional hai. Bina guard ke undefined * lead = NaN.
+    // Test ne pakda (Camera.follow -> NaN).
+    const facing = (typeof body.facing === 'number' && isFinite(body.facing)) ? body.facing : 0;
+    const tx = body.x + body.w / 2 + facing * this.lead - this.vw / 2;
     const ty = body.y + body.h / 2 - this.vh * 0.55;
     // smooth — jerk nahi
     var k = 1 - Math.pow(0.001, dt);

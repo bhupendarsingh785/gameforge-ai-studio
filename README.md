@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.59.0
+**Version:** 0.60.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,50 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Coverage 52% → 83% + Camera NaN bug
+
+Audit ne `coverage FAIL` diya — **52%** vs 75% threshold.
+
+### Wajah 1 — CLI aur browser-only files ginne
+
+`ml/bench.js` 8%, `audio.js` 30% — **library code nahi** hain. Inhe
+ginne se coverage jhoothi kam dikhti hai. **Fix:** `COVERAGE_SKIP` list.
+**52% → 69%.**
+
+### Wajah 2 — ML ka gehra test nahi
+
+`dqn.js` 22% — Double/Dueling ka poora loop test nahi hota tha.
+**Fix:** 30 episode, epsilon decay, target sync, PPO 5 round.
+
+### Wajah 3 — `core.js` 34%
+
+Input/Camera/Loop ka test nahi tha. **Fix:** 12 naye test.
+
+**Nateeja: 52% → 83%.**
+
+### ASLI BUG jo mila — `Camera.follow()` → NaN
+
+```js
+const tx = body.x + body.w / 2 + body.facing * this.lead - this.vw / 2;
+```
+`body.facing` optional hai — plain body `{x,y,w,h}` me nahi hota →
+`undefined * 0.25` = **NaN**. Fix: guard.
+
+### Maine API assume kiya, dekha nahi
+
+```js
+i.keyDown(...)   // ❌ aisa method hi nahi
+i.isDown(...)    // ❌
+l.tick(1/60)     // ❌
+```
+Asli: `i.left` **boolean property**, `l.start()/stop()`. **5 test galat
+assumption se fail hue.**
+
+**Sabak: test likhne se pehle API padho, assume mat karo.**
+
+**Aur: coverage ka number kam ho to threshold girao mat — poochho
+"kaun sa module kam hai aur kyun".**
 
 ## Adhura code audit — 7 roop
 

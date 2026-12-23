@@ -148,6 +148,75 @@ ok('icAngle missing -> 0 (crash nahi)', () => {
   return v === 0 || isFinite(v);
 });
 
+console.log('\n=== CORE — Input / Camera / Loop ===');
+{
+  const C = require('../engine/core.js');
+
+  // ASLI API — Input me left()/right()/jump()/jumpPressed()/endFrame() hain,
+  // keyDown/keyUp NAHI. Camera me setBounds/follow/lead/bounds hain.
+  // (Pehle maine API assume kiya tha — test ne pakda.)
+  // NOTE: left/right/jump BOOLEAN PROPERTIES hain, methods nahi.
+  ok('Input banta hai', () => {
+    const i = new C.Input();
+    return typeof i.left === 'boolean' && typeof i.jump === 'boolean';
+  });
+
+  ok('Input left/right boolean', () => {
+    const i = new C.Input();
+    return typeof i.left === 'boolean' && typeof i.right === 'boolean';
+  });
+
+  ok('Input jump + jumpPressed', () => {
+    const i = new C.Input();
+    return typeof i.jump === 'boolean' && typeof i.jumpPressed === 'boolean';
+  });
+
+  ok('Input endFrame chalta hai', () => {
+    const i = new C.Input();
+    i.endFrame();
+    return true;
+  });
+
+  ok('Camera banta hai', () => {
+    const c = new C.Camera(800, 600);
+    return c && typeof c.x === 'number' && typeof c.y === 'number';
+  });
+
+  ok('Camera follow', () => {
+    const c = new C.Camera(800, 600);
+    c.follow({ x: 500, y: 300, w: 20, h: 20 }, 1);
+    return isFinite(c.x) && isFinite(c.y);
+  });
+
+  ok('Camera setBounds', () => {
+    const c = new C.Camera(800, 600);
+    c.setBounds(0, 0, 2000, 2000);
+    c.follow({ x: -500, y: -500, w: 20, h: 20 }, 1);
+    return isFinite(c.x) && isFinite(c.y);
+  });
+
+  ok('Camera vw/vh', () => {
+    const c = new C.Camera(800, 600);
+    return c.vw === 800 && c.vh === 600;
+  });
+
+  ok('STEP constant', () => {
+    return typeof C.STEP === 'number' && C.STEP > 0;
+  });
+
+  ok('Loop banta hai', () => {
+    const l = new C.Loop(() => {}, 60);
+    return l && typeof l.start === 'function';
+  });
+
+  // NOTE: Loop me tick() nahi hai — sirf start()/stop() (rAF based).
+  // Browser me chalta hai. Node me sirf API ka hona check kar sakte hain.
+  ok('Loop start/stop API', () => {
+    const l = new C.Loop(() => {}, 60);
+    return typeof l.start === 'function' && typeof l.stop === 'function';
+  });
+}
+
 console.log('\n' + '='.repeat(48));
 console.log(`${pass}/${pass + fail} pass`);
 process.exit(fail ? 1 : 0);

@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "3bad746e080640096019504abfd00bdec506233c7bf352bdd9b94d5817bfef7e",
-  "size": 71491
+  "sha": "aa14a4c3655b7f69479641552549228b0e33a69d448175286ae0cd6747f449a0",
+  "size": 72746
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -108,8 +108,8 @@
   "size": 3957
  },
  "engine/core.js": {
-  "sha": "d8ea720936ba4fadff52b390d018eb5acc0ae9726532d9d3387b99df6ccc5cfc",
-  "size": 7134
+  "sha": "b635e08fad8d9157e4a8c5a1819e498dec3193be9a3833f22a602c4bba74486a",
+  "size": 7349
  },
  "engine/determinism.js": {
   "sha": "fa8f6448ae04ce2a032b442bb07289dbc728933b62056b9446d2f3a1d48a329a",
@@ -315,6 +315,10 @@
   "sha": "3e301fcf7ba205f5322879a3bdf3b2088037fdd3e320aacd0050f3785f5237ab",
   "size": 3105
  },
+ "knowledge/coverage-camera-bug.md": {
+  "sha": "67cf65c13d902a85a04b7203fb16a4d1dce6802510cdbfca08dbd2f824fdefa8",
+  "size": 2405
+ },
  "knowledge/deep-check.md": {
   "sha": "dab64855012b98833a48e4378b6854022d82d004464056a41bbb426d1761929c",
   "size": 3237
@@ -396,7 +400,7 @@
   "size": 3297
  },
  "package.json": {
-  "sha": "6bd5cbe909890179d93fb7234df6479e06772f99da0a412c61fc5be464a69281",
+  "sha": "4f3d294b6e5c0573d71bd73ea68efcce9cc9960f03d20709333c535d5f44b8af",
   "size": 2784
  },
  "schemas/game-project.schema.json": {
@@ -504,12 +508,12 @@
   "size": 1635
  },
  "tests/test_ml.js": {
-  "sha": "3e63f7803f1b3d983ff145e748a6ecdc4bda4926f86c4cda0f8cec85b5d21305",
-  "size": 7339
+  "sha": "4b4cbb31ceb513805e2faae520ec4642ea9a6b4efe57681e9f035258f3123468",
+  "size": 10305
  },
  "tests/test_modules.js": {
-  "sha": "08a7dfc1cdfcc7a1fe0058cdec32f75433a2111cc139e7b8555cbcbf54494728",
-  "size": 4402
+  "sha": "6037d2b3442912309dc98127b1b8f67cc2fc5b7bee226eae6f523d103dd94575",
+  "size": 6494
  },
  "tests/test_planner.js": {
   "sha": "5983029d59af00f5e42689bee0a3f870a226073b35f316a19894a1e7a56bdd2e",
@@ -596,8 +600,8 @@
   "size": 24092
  },
  "tools/coverage.py": {
-  "sha": "b47df33e8ae842c824b61ef5baaad9bc2bd8116b99bd179c92a262c4fa4335d0",
-  "size": 2834
+  "sha": "3ab571d7e8a01feff8e89e7e2dbd1ae5f4946cb5c86b4c6e52967bd9bfe1bf38",
+  "size": 3577
  },
  "tools/coverage_check.py": {
   "sha": "ed68881e2111bba54f06bdd157bd1cb84398a63ccd274196f8d454fdaedd4ee8",

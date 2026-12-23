@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
-  "version": "0.59.0",
-  "file_count": 201,
+  "version": "0.60.0",
+  "file_count": 202,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -101,6 +101,7 @@
     "knowledge/broadphase-jps.md",
     "knowledge/browser-matrix.md",
     "knowledge/browser-suite.md",
+    "knowledge/coverage-camera-bug.md",
     "knowledge/deep-check.md",
     "knowledge/deepscan-truthcheck.md",
     "knowledge/ekf-slam.md",

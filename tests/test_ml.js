@@ -168,6 +168,70 @@ console.log('\n=== PPO ===');
   ok('entropy naapa', p.entropy > 0, p.entropy.toFixed(3));
 }
 
+console.log('\n=== DQN — gehra (coverage ke liye) ===');
+{
+  const D = require('../engine/ml/dqn.js');
+
+  // DoubleDQN — poora loop
+  const d = new D.DoubleDQN(4, 3, { hidden: [8, 8], seed: 1, batch: 4, syncEvery: 5, lr: 0.01 });
+  for (let ep = 0; ep < 30; ep++) {
+    for (let i = 0; i < 6; i++) {
+      const s1 = [Math.random(), Math.random(), Math.random(), Math.random()];
+      const s2 = [Math.random(), Math.random(), Math.random(), Math.random()];
+      d.remember(s1, i % 3, Math.random() - 0.5, s2, i === 5);
+    }
+    d.replay_step();
+  }
+  ok('DoubleDQN 30 episode', d.steps > 0, d.steps + ' step');
+  ok('DoubleDQN epsilon ghata', d.epsilon < 0.3, d.epsilon.toFixed(3));
+  ok('DoubleDQN losses', d.losses.length > 0, d.losses.length + '');
+  ok('DoubleDQN greedy', [0, 1, 2].includes(d.greedy([0.1, 0.2, 0.3, 0.4])));
+  ok('DoubleDQN values', d.values([0.1, 0.2, 0.3, 0.4]).length === 3);
+
+  // DuelingDQN — poora loop
+  const q = new D.DuelingDQN(4, 3, { hidden: [8], seed: 2, batch: 4, syncEvery: 5, lr: 0.01 });
+  for (let ep = 0; ep < 20; ep++) {
+    for (let i = 0; i < 6; i++) {
+      const s1 = [Math.random(), Math.random(), Math.random(), Math.random()];
+      const s2 = [Math.random(), Math.random(), Math.random(), Math.random()];
+      q.remember(s1, i % 3, Math.random() - 0.5, s2, i === 5);
+    }
+    q.replay_step();
+  }
+  ok('DuelingDQN steps', q.steps > 0, q.steps + ' step');
+  ok('DuelingDQN epsilon ghata', q.epsilon < 0.3, q.epsilon.toFixed(3));
+  ok('DuelingDQN greedy', [0, 1, 2].includes(q.greedy([0.1, 0.2, 0.3, 0.4])));
+  ok('DuelingDQN target sync', q.targetTrunk !== q.trunk);
+  ok('DuelingDQN values finite', q.values([0.5, 0.5, 0.5, 0.5]).every(isFinite));
+
+  // target sync trigger
+  const d2 = new D.DoubleDQN(3, 2, { hidden: [4], seed: 3, batch: 2, syncEvery: 2 });
+  for (let i = 0; i < 12; i++)
+    d2.remember([0.1, 0.2, 0.3], i % 2, 1, [0.4, 0.5, 0.6], false);
+  for (let k = 0; k < 8; k++) d2.replay_step();
+  ok('DoubleDQN sync hua', d2.steps >= 2, d2.steps + ' step');
+}
+
+console.log('\n=== PPO — gehra ===');
+{
+  const { PPO } = require('../engine/ml/ppo.js');
+  const p = new PPO(4, 3, { hidden: [8], seed: 5, gamma: 0.99, lambda: 0.95, clip: 0.2 });
+  for (let round = 0; round < 5; round++) {
+    for (let i = 0; i < 40; i++) {
+      const s1 = [Math.random(), Math.random(), Math.random(), Math.random()];
+      const s2 = [Math.random(), Math.random(), Math.random(), Math.random()];
+      p.remember(s1, i % 3, Math.random(), s2, i === 39);
+    }
+    p.update(2);
+  }
+  ok('PPO 5 round', p.steps === 5, p.steps + ' update');
+  ok('PPO losses', p.losses.length === 5, p.losses.length + '');
+  ok('PPO entropy positive', p.entropy > 0, p.entropy.toFixed(3));
+  ok('PPO greedy valid', [0, 1, 2].includes(p.greedy([0.1, 0.2, 0.3, 0.4])));
+  ok('PPO probs sum 1', Math.abs(p.probs([0.5, 0.5, 0.5, 0.5]).reduce((a, b) => a + b, 0) - 1) < 1e-9);
+  ok('PPO khaali update null', p.update() === null);
+}
+
 console.log('\n' + '='.repeat(48));
 console.log(`${pass}/${pass + fail} pass`);
 process.exit(fail ? 1 : 0);
