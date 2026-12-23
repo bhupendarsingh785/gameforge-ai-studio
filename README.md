@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.61.0
+**Version:** 0.62.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,54 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Pehle check karo, phir banao — duplicate detector
+
+Arjun ne sahi pakda: *"banane se pehle nahin dekhti ki mere paas kya-kya
+hai. Ek jaise do function bana deti ho, naam alag rakh deti ho."*
+
+**Naapa: 3 exact + 5 near duplicate.**
+
+| function | kahan | same |
+|---|---|---|
+| `key(x,y)` | pathfind + platform_nav | **100%** |
+| `walk` | selfupgrade + testgen | **100%** |
+| `check` | browser_check + browser_suite | **100%** |
+| `wrap` | posegraph + slam | **100%** |
+| `makeRng`/`rng` | neural + proptest | 86% |
+| `fnv1a`/`hash` | determinism + spec | 82% |
+
+### `tools/duplicate.js` — 3 level
+
+1. **EXACT** — normalized body same
+2. **NEAR** — Jaccard similarity (Broder 1997, k-shingles), 80%+
+3. **`--before <name>`** — **naya banane se PEHLE check karo**
+
+```bash
+node tools/duplicate.js --before myNewFunction
+```
+
+### Fix — `engine/util.js`
+
+`key`, `wrap`, `walkDir`, `makeRng`, `fnv1a`, `makeChecker` — **ek jagah**.
+Niyam: **do jagah chahiye to import karo, copy mat.**
+
+### ASLI BUG jo fix karte waqt banaya
+
+**Browser build tod diya.** `slam.js`/`posegraph.js` browser me `<script>`
+se load hote hain — wahan `require` **nahi** hota. `require is not defined`
+→ game load hi nahi hua. **browser_check 9/9 → fail, page_check 18/18 → fail.**
+
+**Fix:** dual-mode + **inline fallback** — GFUtil na mile to yahin
+fallback, load-order par depend nahi.
+
+### Ek aur finding — boundary farak
+
+`posegraph` ka `wrap` me `a <= -Math.PI`, `slam` me `a < -Math.PI` —
+duplicate dikhte the par **boundary par alag**. Util wala (`<`) standard.
+
+**Sabak: duplicate hamesha bug nahi — kabhi ek me chhota fix hota hai
+jo doosre me nahi. Merge karte waqt dono dekho.**
 
 ## AST-lite scope analyzer — `var→const` ka asli hal
 

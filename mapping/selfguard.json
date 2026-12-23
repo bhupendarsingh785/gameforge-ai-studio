@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "a70e8faede554dbde372b15d34a592911692d1bb4f712aad08ba0c8c89e4da9b",
-  "size": 74125
+  "sha": "706f1dc536370416b673918f025a50f17e6c8499ab5a5d37358634d380412a48",
+  "size": 75817
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -68,24 +68,24 @@
   "size": 6641
  },
  "engine/ai/pathfind.js": {
-  "sha": "2b5c9cd767bda1fc1b1b7aeed92bdac513de5e649047bf134d1a5b652e710f10",
-  "size": 4438
+  "sha": "9a083ad42b8a24e0dd91cec76cf6dc788cdc2bf132a9f411eb1b4a369e339c62",
+  "size": 4719
  },
  "engine/ai/planner.js": {
   "sha": "4ee899887a03b221cdcaf38940295aca8430b2d5c301fc54f84b67949903e3a5",
   "size": 10577
  },
  "engine/ai/platform_nav.js": {
-  "sha": "78f4344bf21d5055a00a8395365606616728f6dbafddc590525a802adc53a365",
-  "size": 7650
+  "sha": "8ed5847ee5687037c0428caf40f0208cad6463fe3a8f11750ae1e64445853887",
+  "size": 7954
  },
  "engine/ai/posegraph.js": {
   "sha": "5593942fefd31bd5ec89a3d2e108da810f4e1a8b9f54e475c6ad8f6eeef49a9c",
   "size": 18978
  },
  "engine/ai/slam.js": {
-  "sha": "888cd26407bd0869ee5e59c73830ead55c311af87132949976d28eb60de09512",
-  "size": 19238
+  "sha": "0b3c31a6ba12d5df5554a254f76063b43b0cedf4b34a05cc0612912086097e6c",
+  "size": 19551
  },
  "engine/ai/steer.js": {
   "sha": "9d8b2533137e8f8193dc8200029ebd4474962f9b90dc80649cc1e67f83643559",
@@ -170,6 +170,10 @@
  "engine/sprite.js": {
   "sha": "8c55965fd731526b1a45ec41b455a187537c39af7d73761bd4625acfd987de5c",
   "size": 4686
+ },
+ "engine/util.js": {
+  "sha": "848a942b653048464715904d1808770447146673fcf73a1f28033aa027c07a6e",
+  "size": 3154
  },
  "engine/viseme.js": {
   "sha": "6ed40fa979c45e478becfbe8e58c1d4f7c80ec4042b154c275f30eae59e30f87",
@@ -335,6 +339,10 @@
   "sha": "713272894128c6e6fc7b0f2a340deaf0b8274fc55c2493e969406b0bbb7befa0",
   "size": 3004
  },
+ "knowledge/duplicate-check-first.md": {
+  "sha": "fc368adcf5f1fe1c6a806473e8fa306203c33157d4baf3b5fe9fd495935c3f8f",
+  "size": 3063
+ },
  "knowledge/ekf-slam.md": {
   "sha": "b35778c296bbcd54e5b568e16ff9ca99056a7a1d4729ce8c3b3e9d3241239f72",
   "size": 2564
@@ -408,8 +416,8 @@
   "size": 3297
  },
  "package.json": {
-  "sha": "8643bd224cb4d4bc3ce0b79a6705efa18ae590a1e46c36ec75fda17368124010",
-  "size": 2821
+  "sha": "ad6965fe84061a77812f1efe55281db851781f387257e7fe943bf6315c9192e6",
+  "size": 2859
  },
  "schemas/game-project.schema.json": {
   "sha": "04b16a34cd60c924ffc881ff31e93ceadb7f07f04b0905c5f8893af5c839dc14",
@@ -608,8 +616,8 @@
   "size": 3875
  },
  "tools/audit.py": {
-  "sha": "f08ccc3abda40e5fb9befda118e9fb7f6a7450249e299b68fd4ffd79d2f4fa4b",
-  "size": 24092
+  "sha": "b0e550be46d267e63e06a0c363dd2bc19994920d5e780d60b1c613c86fe30f35",
+  "size": 25268
  },
  "tools/coverage.py": {
   "sha": "3ab571d7e8a01feff8e89e7e2dbd1ae5f4946cb5c86b4c6e52967bd9bfe1bf38",

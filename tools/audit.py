@@ -161,6 +161,18 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     else:
         out.append(("asei orchestrator", FAIL, "exit " + str(rc)))
 
+    # DUPLICATE — ek jaisa function do baar na bane
+    rc, o = run(["node", "tools/duplicate.js", "--json"], 150)
+    try:
+        import json as _j
+        d = _j.loads((o or "{}").strip() or "{}")
+        exact = [g for g in (d.get("exact") or [])
+                 if not any(x.get("file") == "engine/util.js" for x in g)]
+        out.append(("duplicate (same function 2x)", PASS if not exact else FAIL,
+                    f"{len(exact)} exact, {len(d.get('near') or [])} near"))
+    except Exception:
+        out.append(("duplicate (same function 2x)", NOT_TESTED, "parse fail"))
+
     # COMPLETENESS — adhura code (empty body, stub, TODO, dead code, unused export)
     rc, o = run(["node", "tools/complete.js", "--json"], 150)
     try:
@@ -203,6 +215,18 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
                     f"{p_}/{t_} rule" + (f" — fail: {fails}" if fails else "")))
     except Exception:
         out.append(("rules (§20, 20 gate)", NOT_TESTED, "parse fail"))
+
+    # DUPLICATE — ek jaisa function do baar na bane
+    rc, o = run(["node", "tools/duplicate.js", "--json"], 150)
+    try:
+        import json as _j
+        d = _j.loads((o or "{}").strip() or "{}")
+        exact = [g for g in (d.get("exact") or [])
+                 if not any(x.get("file") == "engine/util.js" for x in g)]
+        out.append(("duplicate (same function 2x)", PASS if not exact else FAIL,
+                    f"{len(exact)} exact, {len(d.get('near') or [])} near"))
+    except Exception:
+        out.append(("duplicate (same function 2x)", NOT_TESTED, "parse fail"))
 
     # COMPLETENESS — adhura code (empty body, stub, TODO, dead code, unused export)
     rc, o = run(["node", "tools/complete.js", "--json"], 150)

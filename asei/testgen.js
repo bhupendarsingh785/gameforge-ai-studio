@@ -49,19 +49,11 @@ function rng(seed) {
 }
 
 // ── MODULE DISCOVERY ─────────────────────────────────────────────
-function walk(dir, out) {
-  if (!fs.existsSync(dir)) return out;
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (['node_modules', '.git', '__pycache__'].includes(e.name)) continue;
-    const fp = path.join(dir, e.name);
-    if (e.isDirectory()) walk(fp, out);
-    else if (e.name.endsWith('.js')) out.push(fp);
-  }
-  return out;
-}
+// DUPLICATE THA — dono files me same. Ab util se (wrapper bhi nahi).
+const walkDir = require(path.join(ROOT, 'engine', 'util.js')).walkDir;
 
 const files = [];
-for (const d of ['engine', 'forge']) walk(path.join(ROOT, d), files);
+for (const d of ['engine', 'forge']) walkDir(path.join(ROOT, d), files);
 
 // ── EXPORT DISCOVERY ─────────────────────────────────────────────
 /**

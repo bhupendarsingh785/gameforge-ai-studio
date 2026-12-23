@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
-  "version": "0.61.0",
-  "file_count": 206,
+  "version": "0.62.0",
+  "file_count": 209,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -63,6 +63,7 @@
     "engine/replay.js",
     "engine/spatial.js",
     "engine/sprite.js",
+    "engine/util.js",
     "engine/viseme.js",
     "engine/vision/features.js",
     "engine/vision/ransac.js",
@@ -107,6 +108,7 @@
     "knowledge/coverage-camera-bug.md",
     "knowledge/deep-check.md",
     "knowledge/deepscan-truthcheck.md",
+    "knowledge/duplicate-check-first.md",
     "knowledge/ekf-slam.md",
     "knowledge/fuzz-soak-coverage.md",
     "knowledge/github-collected/INDEX.md",
@@ -194,6 +196,7 @@
     "tools/coverage_check.py",
     "tools/deep_check.js",
     "tools/deepscan.js",
+    "tools/duplicate.js",
     "tools/ghcollect.py",
     "tools/hashcore.py",
     "tools/intelligence_map.py",

@@ -39,11 +39,17 @@
 (function (root) {
   'use strict';
 
-  function wrap(a) {
+  // BROWSER + NODE dono. Load-order par depend NAHI — GFUtil na mile
+  // to yahin fallback (wahi code, ek jagah se aaya).
+  var __util = (typeof require !== 'undefined')
+    ? require('../util.js')
+    : (typeof window !== 'undefined' ? window.GFUtil : null);
+  var wrap = (__util && __util.wrap) ? __util.wrap : function (a) {
     while (a > Math.PI) a -= 2 * Math.PI;
     while (a < -Math.PI) a += 2 * Math.PI;
     return a;
-  }
+  };
+
 
   // χ² table — 95% confidence. d = degrees of freedom.
   // Research: Neira & Tardos 2001 (JCBB), Kaess 2009 (data association).

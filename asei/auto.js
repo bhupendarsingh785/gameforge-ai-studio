@@ -51,6 +51,7 @@ const AUTO_STEPS = [
   { id: 'accept',  cmd: 'node asei/accept.js', timeout: 290000 },
   // SELF-UPGRADE — sandbox patch -> test -> promote/rollback.
   // --max 6 rakha hai taaki auto loop 300s me rahe.
+  { id: 'duplicate', cmd: 'node tools/duplicate.js --json', timeout: 150000 },
   { id: 'complete', cmd: 'node tools/complete.js --json', timeout: 150000 },
   { id: 'testgen', cmd: 'node asei/testgen.js --json', timeout: 200000 },
   { id: 'upgrade', cmd: 'node asei/selfupgrade.js --max 6 --json', timeout: 280000 }
@@ -108,6 +109,14 @@ for (const step of AUTO_STEPS) {
     pass = r.ok;
     const m = r.out.match(/(\d+)\/(\d+) pass/);
     detail = m ? m[0] : (r.ok ? 'chala' : 'fail');
+  } else if (step.id === 'duplicate') {
+    try {
+      const d = JSON.parse(r.out.trim() || '{}');
+      // util.js ko chhod do — woh canonical source hai
+      const exact = (d.exact || []).filter(g => !g.some(x => x.file === 'engine/util.js'));
+      pass = exact.length === 0;
+      detail = `${exact.length} exact dup, ${(d.near || []).length} near`;
+    } catch (e) { detail = 'parse fail'; }
   } else if (step.id === 'complete') {
     try {
       const d = JSON.parse(r.out.trim() || '{}');

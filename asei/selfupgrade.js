@@ -62,21 +62,13 @@ function sh(cmd, cwd, timeout) {
 const SRC_DIRS = ['engine', 'asei', 'forge', 'tools'];
 const SKIP = new Set(['asei/selfupgrade.js']);
 
-function walk(dir, out) {
-  if (!fs.existsSync(dir)) return out;
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (['node_modules', '.git', '__pycache__'].includes(e.name)) continue;
-    const fp = path.join(dir, e.name);
-    if (e.isDirectory()) walk(fp, out);
-    else if (e.name.endsWith('.js')) out.push(fp);
-  }
-  return out;
-}
+// DUPLICATE THA — dono files me same. Ab util se (wrapper bhi nahi).
+const walkDir = require(path.join(ROOT, 'engine', 'util.js')).walkDir;
 
 function detect() {
   const fixes = [];
   const files = [];
-  for (const d of SRC_DIRS) walk(path.join(ROOT, d), files);
+  for (const d of SRC_DIRS) walkDir(path.join(ROOT, d), files);
 
   for (const fp of files) {
     const rel = path.relative(ROOT, fp);

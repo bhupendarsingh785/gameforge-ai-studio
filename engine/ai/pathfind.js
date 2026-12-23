@@ -44,7 +44,13 @@
   };
   Heap.prototype.size = function () { return this.a.length; };
 
-  function key(x, y) { return x + ',' + y; }
+  // BROWSER + NODE dono. Load-order par depend NAHI — GFUtil na mile
+  // to yahin fallback.
+  var __util = (typeof require !== 'undefined')
+    ? require('../util.js')
+    : (typeof window !== 'undefined' ? window.GFUtil : null);
+  var key = (__util && __util.key) ? __util.key : function (x, y) { return x + ',' + y; };
+
 
   /**
    * A* — shortest path.

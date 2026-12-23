@@ -38,11 +38,9 @@ const arg = (n, d) => { const i = process.argv.indexOf(n);
   page.on('pageerror', e => errs.push('PAGEERROR: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errs.push('CONSOLE: ' + m.text()); });
 
-  const results = [];
-  function check(name, pass, detail) {
-    results.push({ name, pass, detail });
-    console.log(`  ${pass ? '✅' : '❌'} ${name}${detail ? '  ' + detail : ''}`);
-  }
+  // DUPLICATE THA — dono browser tools me same. Ab util se.
+  const check = require('../engine/util.js').makeChecker();
+  const results = check.results;
 
   console.log('='.repeat(58));
   console.log('BROWSER CHECK — asli Chrome');

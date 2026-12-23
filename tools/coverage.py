@@ -36,10 +36,18 @@ def main(covdir, root):
             u = r.get('url', '')
             if root not in u: continue
             p = u.replace('file://', '')
-            if p not in cov: cov[p] = []
+            if p not in cov: cov[p] = {}
+            # MERGE by (start, end) aur MAX count lo.
+            # BUG tha: ranges append hote the, phir innermost ka count
+            # liya jaata tha. Agar process A ne line cover ki (count 1) aur
+            # process B ne nahi (count 0), to B ka count-0 range jeet
+            # jaata tha -> coverage run-to-run 68%..83% hilta tha.
             for fn in r.get('functions', []):
                 for rng in fn.get('ranges', []):
-                    cov[p].append((rng['startOffset'], rng['endOffset'], rng['count']))
+                    k = (rng['startOffset'], rng['endOffset'])
+                    c = rng['count']
+                    if k not in cov[p] or c > cov[p][k]:
+                        cov[p][k] = c
 
     print(f'{"file":34} {"lines":>7} {"hit":>7} {"%":>6}')
     print('-' * 58)
@@ -53,7 +61,7 @@ def main(covdir, root):
         if any(sk in rel_p or sk.split('/')[-1] == os.path.basename(rel_p) for sk in COVERAGE_SKIP):
             continue
         src = open(p, encoding='utf-8', errors='ignore').read()
-        ranges = cov[p]
+        ranges = [(k[0], k[1], v) for k, v in cov[p].items()]
         # har offset ke liye innermost (sabse chhota) range ka count
         def count_at(off):
             best = None; best_len = None

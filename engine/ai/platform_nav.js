@@ -159,7 +159,12 @@
     if (!this.fits(sx, sy) || !this.fits(gx, gy)) return null;
     if (sx === gx && sy === gy) return [];
 
-    function key(x, y) { return x + ',' + y; }
+    // DUPLICATE THA — dono files me same. Ab util se (fallback ke saath,
+    // browser me require nahi hota).
+    var __util = (typeof require !== 'undefined')
+      ? require('../util.js')
+      : (typeof window !== 'undefined' ? window.GFUtil : null);
+    var key = (__util && __util.key) ? __util.key : function (x, y) { return x + ',' + y; };
     function h(x, y) {
       var dx = Math.abs(x - gx), dy = Math.abs(y - gy);
       return (dx + dy) / this.walkV;      // optimistic time
