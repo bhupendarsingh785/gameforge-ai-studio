@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "56b6cea1a68c5b5369871a6eba564978f4305f873474cc828a4c7f3be0c4d4c8",
-  "size": 43806
+  "sha": "9a38a24fa649a06e99be5b31b288f12619475bc14254db648bd9eca5fb25e53b",
+  "size": 44992
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -274,6 +274,10 @@
  "knowledge/robust-sparse-visual.md": {
   "sha": "4813e647c9160e14b422d533fdaa5c2a895982855a930659199fddb6687d48b8",
   "size": 2793
+ },
+ "knowledge/sab-browser.md": {
+  "sha": "b7885d1f5b57c0f5c49aac8496a2ec897ae4b189db18f3008421866ea3ea2e19",
+  "size": 3623
  },
  "knowledge/scale-pyramid-ransac.md": {
   "sha": "fac35bb99239dab84c38c2b2a46a1dcdc52c2372b128e99cf9d8bdb132bcfa73",

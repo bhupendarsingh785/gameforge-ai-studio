@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
   "version": "0.37.0",
-  "file_count": 151,
+  "file_count": 152,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -84,6 +84,7 @@
     "knowledge/pose-graph.md",
     "knowledge/robot-intelligence.md",
     "knowledge/robust-sparse-visual.md",
+    "knowledge/sab-browser.md",
     "knowledge/scale-pyramid-ransac.md",
     "knowledge/slam-association.md",
     "knowledge/system-check-page.md",

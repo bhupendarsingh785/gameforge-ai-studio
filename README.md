@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.39.0
+**Version:** 0.40.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -301,6 +301,35 @@ Algorithm (README se):
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
 
 ## browser_matrix.js — cross-browser + slow net/CPU + audio
+
+### Duniya ke browsers — 5 engine try kiye
+
+| engine | kya hua | status |
+|---|---|---|
+| **Chromium** 158 | sab chala | ✅ PASS |
+| **Chrome** 158 | sab chala | ✅ PASS |
+| **Servo** 0.9.0 (Rust) | binary chala, script engine `InitFailed` | ⏭️ SKIP |
+| **Firefox** | GLIBC_2.38 chahiye, system par 2.36 | ⏭️ SKIP |
+| **WebKit** | GTK4 + poora GStreamer stack | ⏭️ SKIP |
+
+```
+15 pass · 0 fail · 3 skip
+```
+
+**Servo** — 47 MB download, GStreamer deps auto-chase se mile,
+`Version: Servo 0.9.0-d3c09dcb1` chala — par script engine init fail.
+GLIBC 2.35 chahiye, system par 2.36 hai — matlab glibc problem nahi.
+
+**Auto-chase** (`getlibs.py`) — binary chalao, missing `.so` dhoondho,
+Debian se download, `dpkg-deb -x`, dobara chalao. **55+ libs** laaye
+(`libwayland-cursor`, `libgstgl`, `libgtk-3`, `libepoxy`, `libatk`…).
+
+**ASLI BUG — mera test false positive de raha tha:**
+`servo render ok` aa raha tha, verify kiya to jhooth. `execSync` throw
+karta tha, catch me output khaali tha → pass. Aur **Servo fail hone par
+bhi exit code 0 deta hai**. Fix: output me `InitFailed` dhoondho.
+
+**Sabak:** ek false-positive test, 100 fail se zyada khatarnak hai.
 
 ### Cross-browser — sach
 

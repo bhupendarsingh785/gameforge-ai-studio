@@ -124,7 +124,63 @@ const NET = {
     pwAvail = JSON.parse(o.trim().split('\n').pop());
   } catch (e) { pwAvail = { firefox: 'unavailable', webkit: 'unavailable' }; }
 
-  check('chromium', 'launch', true, 'system chromium');
+  check('chromium', 'launch', true, 'system chromium ' +
+        require('child_process').execSync('chromium --version 2>/dev/null || true',
+          { encoding: 'utf8' }).trim().split(' ').pop());
+
+  // Chrome (Chromium ka stable build)
+  const CHROME_BIN = ['/usr/local/bin/google-chrome', '/usr/local/bin/google-chrome-stable']
+                      .find(x => fs.existsSync(x));
+  if (CHROME_BIN) {
+    try {
+      const cb = await puppeteer.launch({ executablePath: CHROME_BIN, headless: 'new',
+        args: ['--no-sandbox', '--disable-gpu', '--allow-file-access-from-files'] });
+      const cp = await cb.newPage();
+      await cp.goto(url, { waitUntil: 'load', timeout: 20000 });
+      await new Promise(r => setTimeout(r, 600));
+      const okc = await cp.evaluate(() => typeof window.__game !== 'undefined' ||
+        document.querySelectorAll('.card').length > 0);
+      const ver = await cp.browser().version();
+      check('chrome', 'launch + render', okc, ver);
+      await cb.close();
+    } catch (e) { check('chrome', 'launch', false, e.message.slice(0, 40)); }
+  } else {
+    check('chrome', 'launch', false, 'binary nahi', true);
+  }
+
+  // SERVO — asli teesra engine (Rust)
+  const SERVO = '/scratch/work/br/servo/servoshell';
+  if (fs.existsSync(SERVO)) {
+    try {
+      const { execSync } = require('child_process');
+      const envp = 'LD_LIBRARY_PATH=/scratch/work/sysroot/usr/lib/x86_64-linux-gnu:/scratch/work/sysroot/lib/x86_64-linux-gnu';
+      const ver = execSync(`${envp} timeout 20 ${SERVO} --version 2>&1`,
+        { encoding: 'utf8', shell: '/bin/bash' }).trim();
+      check('servo', 'binary chala', /Servo \d/.test(ver), ver.split('\n')[0].slice(0, 40));
+      // script engine — ASLI test.
+      // Servo fail hone par bhi exit code 0 deta hai, isliye output
+      // padhna zaroori hai. Pehle mera check false-positive de raha tha.
+      let render = false, rerr = 'output khaali';
+      try {
+        const o = execSync(
+          `${envp} timeout 40 ${SERVO} --headless --exit "file://${path.resolve(page_path)}" 2>&1`,
+          { encoding: 'utf8', shell: '/bin/bash', stdio: ['ignore', 'pipe', 'pipe'] });
+        if (/InitFailed/.test(o)) { render = false; rerr = 'script engine InitFailed'; }
+        else if (/panic|error/i.test(o) && !/Servo/.test(o)) { render = false; rerr = o.slice(0, 50); }
+        else { render = true; }
+      } catch (e) {
+        const txt = ((e.stdout || '') + (e.stderr || '') + (e.message || ''));
+        if (/InitFailed/.test(txt)) { render = false; rerr = 'script engine InitFailed'; }
+        else { render = false; rerr = txt.slice(0, 50); }
+      }
+      check('servo', 'script engine', render,
+            render ? 'headless render ok' : rerr, !render);
+    } catch (e) {
+      check('servo', 'binary chala', false, e.message.slice(0, 40), true);
+    }
+  } else {
+    check('servo', 'binary', false, 'download nahi hua', true);
+  }
   check('firefox', 'launch', pwAvail.firefox === 'ok',
         pwAvail.firefox === 'ok' ? 'playwright firefox' : (pwAvail.firefox || 'nahi'),
         pwAvail.firefox !== 'ok');
