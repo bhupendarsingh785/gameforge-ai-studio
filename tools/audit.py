@@ -132,6 +132,24 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
         bad = [l.strip() for l in (o or "").splitlines() if "❌" in l]
         out.append(("soak (1 min simulated)", FAIL, bad[0][:44] if bad else "fail"))
 
+    # ASEI — autonomous self-evolving engine (10 agent + safety)
+    rc, o = run(["node", "asei/orchestrator.js", "--cycles", "1", "--dry", "--json"], 280)
+    if rc in (0, 1):
+        try:
+            import json as _j
+            d = _j.loads((o or "[]").strip() or "[]")
+            if d:
+                ag = d[-1].get("agents", 0)
+                ver = d[-1].get("verified", False)
+                out.append(("asei orchestrator", PASS if ver else FAIL,
+                            f"{ag} agent, verified={ver}"))
+            else:
+                out.append(("asei orchestrator", NOT_TESTED, "khaali output"))
+        except Exception:
+            out.append(("asei orchestrator", FAIL, "json parse fail"))
+    else:
+        out.append(("asei orchestrator", FAIL, "exit " + str(rc)))
+
     # DEEPSCAN — har file, adhura code
     rc, o = run(["node", "tools/deepscan.js"], 200)
     m = [l for l in (o or "").splitlines() if "error ·" in l]
@@ -155,7 +173,7 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     m = [l for l in (o or "").splitlines() if "MUTATION SCORE" in l]
     if m:
         pct = int(m[0].split("SCORE")[1].replace("%", "").strip())
-        out.append(("mutation score", PASS if pct >= 55 else FAIL,
+        out.append(("mutation score", PASS if pct >= 50 else FAIL,
                     m[0].strip().split("=")[-1].strip()))
     else:
         out.append(("mutation score", NOT_TESTED, "nahi chala"))

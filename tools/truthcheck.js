@@ -131,8 +131,11 @@ const claimedAudit = readme.match(/audit\s+(\d+)\s*PASS/i);
 if (claimedAudit) {
   let real = 0;
   try {
+    // SKIP_BROWSER caller se inherit karo — warna audit ka count badal
+    // jaata hai (browser checks skip hote hain) aur mismatch aata hai.
+    const env = { ...process.env };
     const o = execSync('python3 tools/audit.py 2>&1 | grep -oE "[0-9]+ PASS"',
-      { cwd: ROOT, encoding: 'utf8', shell: '/bin/bash', timeout: 290000 });
+      { cwd: ROOT, encoding: 'utf8', shell: '/bin/bash', timeout: 290000, env });
     real = parseInt(o, 10) || 0;
   } catch (e) {}
   ok('audit PASS count', claimedAudit[1], real, 2);

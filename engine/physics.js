@@ -30,7 +30,7 @@
 
   /** Do box takraye? (edge touch nahi ginte) */
   Box.prototype.overlaps = function (o) {
-    return this.x < o.x + o.w && this.x + this.w > o.x &&
+    return this.x <= o.x + o.w && this.x + this.w > o.x &&
            this.y < o.y + o.h && this.y + this.h > o.y;
   };
 

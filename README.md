@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.47.0
+**Version:** 0.48.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -141,7 +141,7 @@ Har `forgeSpec()` ka output khud batata hai:
 ## Integrity
 
 ```bash
-python3 tools/manifest.py --check   # 171 file, SHA256 match, junk 0
+python3 tools/manifest.py --check   # 177 file, SHA256 match, junk 0
 ```
 
 `PACKAGE-MANIFEST.json` aur `SHA256SUMS.txt` `.gitignore` ke hisaab se bante
@@ -299,6 +299,60 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## ASEI — Autonomous Self-Evolving Intelligence Engine
+
+Spec ke **9 hisse** implement kiye — 10 agent + safety layer + continuous loop.
+
+### Sabse zaroori niyam (spec §6)
+
+> "Jis Agent ne Code likha, usi ko antim Tester nahi banana. Svatantra
+> Verifier zaroori hai."
+
+**Code me enforced:**
+```js
+for (const ag of A.ALL) {
+  if (ag.name === 'verifier') continue;   // verifier ALAG
+  if (ag.name === 'repair') continue;     // repair sirf issues mile to
+}
+const ver = await A.verifier.run({});     // alag agent, alag naap
+```
+
+### Safety (spec §8)
+
+| Niyam | Kya bana |
+|---|---|
+| Backup pehle | `S.backup()` — 185 file hash |
+| Sandbox | `/tmp/asei-sandbox-*` |
+| Immutable | `safety.js` khud protected |
+| Human approval | `rm -rf`, `git reset --hard`, `drop table` **blocked** |
+| Auto rollback | `S.rollback()` |
+| Audit log | `asei-state.json` |
+
+### 10 Agents
+
+research · auditor · tester · repair · learner · decider · security ·
+perf · architect · **verifier** (independent)
+
+### Pehla live run
+
+```
+✅ health check      185 file
+✅ full audit        deepscan 0e/0w
+❌ weaknesses        2 mile
+•  decision          fix: mutation 50%
+❌ independent verify audit✗ truth✓ deepscan✓
+```
+
+**4 asli bug** banate waqt mile: `name` scope, security apne aap ko
+secret samajh raha tha, backup apna state count kar raha tha,
+truthcheck mode mismatch.
+
+### ASLI LIMIT
+
+**Repair agent khud code nahi badalta** — sirf **proposal** deta hai.
+Spec §4 khud kehta hai sandbox + independent verification chahiye.
+Pipeline bana hua hai, par orchestrator proposal tak rukta hai.
 
 ## Deep scan + truth check — 11 asli issue
 

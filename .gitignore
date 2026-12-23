@@ -15,3 +15,7 @@ mapping/selfupgrade.json
 mapping/upgrade-history.json
 mapping/deepscan.json
 mapping/truthcheck.json
+keys.env
+*.key
+*.pem
+mapping/asei-*.json
