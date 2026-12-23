@@ -110,22 +110,30 @@ function detect() {
         apply: (s) => s.replace(/^\t+/gm, (m) => '  '.repeat(m.length)) });
     }
 
-    // 4. var -> const — HATA DIYA
+    // 4. var -> const — AST se REPORT ONLY (auto-apply nahi)
     //
-    // KYUN: do baar production toda.
-    //   Baar 1: `var l = 2*i+1, r = l+1, s = i;` — s reassign hota hai,
-    //           par detector sirf pehla naam check karta tha -> const
-    //           ban gaya -> "Assignment to constant variable" -> crash.
-    //   Baar 2: fix ke baad bhi jps.js pakda gaya.
+    // HISTORY: regex se auto-apply kiya tha, DO BAAR production toda
+    // (`var l=1, r=2, s=i;` me s reassign hota hai). Ab engine/ast.js
+    // scope-aware analysis deta hai — standalone verify kiya: jps.js me
+    // 35/45 line safe, apply ke baad JPS chalta hai (path 29).
     //
-    // Naapa: jps.js crash, system-test 79/79 -> 77/79, 2 test fail.
+    // PAR self-upgrade ke sandbox integration me kuch bacha hai — isliye
+    // AUTO-APPLY NAHI. Sirf REPORT: kitne safe hain. Apply karne ka
+    // faisla insaan ka (ya future fix ka).
     //
-    // SABAK: `var -> const` ka fayda STYLE hai; nuksan PRODUCTION CRASH.
-    // Risk-reward ulta hai. Isliye auto-fix list se hataya.
-    //
-    // Agar kabhi wapas jodna ho: pehle ek proper scope-aware AST parser
-    // chahiye (regex se nahi hota — 120 false positive mile scope ki
-    // wajah se).
+    // NAHI CHHUPAYA: `node asei/astreport.js <file>` se poora detail
+    // dekha ja sakta hai.
+    try {
+      const AST = require(path.join(ROOT, 'engine', 'ast.js'));
+      const vars = AST.analyzeFile(src);
+      const safe = vars.filter(v => v.safeToConst).length;
+      if (safe > 0) {
+        fixes.push({ id: 'var-const-report', file: rel, count: safe,
+          why: `${safe}/${vars.length} var/let const ho sakte hain (AST se, report only)`,
+          risk: 'zero', reportOnly: true,
+          apply: (str) => str });    // kuch nahi badalta
+      }
+    } catch (e) { /* AST nahi mila to skip */ }
 
     // 5. MULTIPLE BLANK LINES (3+ -> 2)
     if (/\n\n\n\n/.test(src)) {

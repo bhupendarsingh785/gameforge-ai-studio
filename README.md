@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.60.0
+**Version:** 0.61.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -141,7 +141,7 @@ Har `forgeSpec()` ka output khud batata hai:
 ## Integrity
 
 ```bash
-python3 tools/manifest.py --check   # 199 file, SHA256 match, junk 0
+python3 tools/manifest.py --check   # 206 file, SHA256 match, junk 0
 ```
 
 `PACKAGE-MANIFEST.json` aur `SHA256SUMS.txt` `.gitignore` ke hisaab se bante
@@ -299,6 +299,44 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## AST-lite scope analyzer — `var→const` ka asli hal
+
+`var→const` do baar production toda. Wajah: **regex scope nahi samajhta**.
+
+```js
+var l = 2*i+1, r = l+1, s = i;   // s REASSIGN hota hai
+s = l;                            // TypeError
+```
+Regex ne sirf **pehla** naam (`l`) dekha, poore statement ko `const`
+bana diya.
+
+Scope-aware scanner se **120 "broken const"** mile — zyada tar false
+positive (alag function me same naam = alag variable).
+
+### `engine/ast.js` — zero dependency
+
+1. **Tokenizer** — strings, comments, templates, regex
+2. **Scope tree** — har `{` block, function body `function`/`=>` se
+3. **Reassignment detection** — usi scope ke andar
+
+**Naapa: `jps.js` me 58 var/let · 45 safe · 13 unsafe.** `s` sahi se
+unsafe. Standalone apply: 35/45, JPS chalta hai (path 29).
+
+### 3 ASLI BUG jo banate waqt mile
+
+1. **Scope isolation** — dedupe `name@line` se tha, alag function ke
+   same naam ka ek kho gaya. Fix: `name@line@scopeId`
+2. **Arrow body scope** — `=>` ke baad ka `{...}` skip ho jaata tha
+3. **Apply me wahi purana bug** — `declNames` me `break` tha, sirf pehla
+   naam milta tha
+
+### Decision — auto-apply NAHI
+
+AST verify hua par self-upgrade ke **sandbox integration** me kuch bacha
+hai. Isliye `var→const` ab **report only** (`asei/astreport.js`).
+
+**Do baar production todne ke baad, "almost working" kaafi nahi.**
 
 ## Coverage 52% → 83% + Camera NaN bug
 

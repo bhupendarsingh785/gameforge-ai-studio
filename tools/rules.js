@@ -213,7 +213,8 @@ function R(rule, name, ok, detail, count) {
     'engine/ai/jps.js:findPath',        // JPS algorithm — ek hi zimmedari, steps jude hue
     'engine/vision/features.js:harris', // Harris corner — ek hi zimmedari
     'forge/spec.js:forgeSpec',          // spec parse — ek hi zimmedari
-    'tools/tokenaudit.js:tokenize'      // tokenizer state machine — ek hi zimmedari
+    'tools/tokenaudit.js:tokenize',     // tokenizer state machine — ek hi zimmedari
+    'engine/ast.js:buildScopes'         // scope tree builder — ek hi zimmedari
   ];
   const undocumented = longFns.filter(x => !DOCUMENTED.includes(x.f + ':' + x.name));
   R(9, 'Functions split by role', undocumented.length === 0,
