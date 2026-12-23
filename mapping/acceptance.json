@@ -1,0 +1,73 @@
+{
+ "when": "2026-12-23T05:02:05.669Z",
+ "tests": [
+  {
+   "name": "Full Folder Audit",
+   "evidence": "file count",
+   "pass": true,
+   "detail": "235 file"
+  },
+  {
+   "name": "Line-Level Audit",
+   "evidence": "deepscan",
+   "pass": true,
+   "detail": "0 error, 0 warn"
+  },
+  {
+   "name": "Bug Detection",
+   "evidence": "documented bugs",
+   "pass": true,
+   "detail": "60 bug report"
+  },
+  {
+   "name": "Self-Repair",
+   "evidence": "regression (core)",
+   "pass": true,
+   "detail": "6 core test pass"
+  },
+  {
+   "name": "Deep Research",
+   "evidence": "source level",
+   "pass": true,
+   "detail": "24/24 note me source level"
+  },
+  {
+   "name": "Decision Evaluation",
+   "evidence": "calibration",
+   "pass": true,
+   "detail": "3 scored, overconfident (13% zyada)"
+  },
+  {
+   "name": "Performance",
+   "evidence": "broad-phase benchmark",
+   "pass": true,
+   "detail": "114 ms / 3000 step"
+  },
+  {
+   "name": "Security",
+   "evidence": "secret scan",
+   "pass": true,
+   "detail": "koi issue nahi"
+  },
+  {
+   "name": "Regression",
+   "evidence": "python suite",
+   "pass": true,
+   "detail": "169 test"
+  },
+  {
+   "name": "Recovery",
+   "evidence": "rollback safe",
+   "pass": true,
+   "detail": "rollback() safe (untracked safe)"
+  },
+  {
+   "name": "Long-Run Stability",
+   "evidence": "soak test",
+   "pass": true,
+   "detail": "9/9 pass"
+  }
+ ],
+ "pass": 11,
+ "fail": 0
+}

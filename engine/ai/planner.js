@@ -266,7 +266,7 @@
     var act = this.plan_[this.planIndex];
     var v = act.learn(success, reward, this.alpha);
     this.history.push({ action: act.name, success: !!success, value: v });
-    if (this.history.length > 200) this.history.shift();
+    if (this.history.length >= 200) this.history.shift();
     if (success) {
       this.planIndex++;
     } else {

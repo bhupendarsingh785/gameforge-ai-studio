@@ -66,7 +66,7 @@
     none: function () { return 1; },
     huber: function (e, k) {
       var a = Math.abs(e);
-      return a <= k ? 1 : k / a;
+      return a < k ? 1 : k / a;
     },
     cauchy: function (e, k) {
       var r = e / k;
@@ -76,7 +76,7 @@
 
   function wrap(a) {
     while (a > Math.PI) a -= 2 * Math.PI;
-    while (a < -Math.PI) a += 2 * Math.PI;
+    while (a <= -Math.PI) a += 2 * Math.PI;
     return a;
   }
 

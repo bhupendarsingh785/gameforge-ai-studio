@@ -150,6 +150,28 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     else:
         out.append(("asei orchestrator", FAIL, "exit " + str(rc)))
 
+    # ACCEPTANCE — spec §9, 11 praman
+    rc, o = run(["node", "asei/accept.js"], 290)
+    m = [l for l in (o or "").splitlines() if "acceptance test pass" in l]
+    if m:
+        n = int(m[0].split("/")[0].strip())
+        out.append(("acceptance (11 praman)", PASS if n == 11 else FAIL, m[0].strip()))
+    else:
+        out.append(("acceptance (11 praman)", FAIL, "nahi chala"))
+
+    # DECISION — calibration (spec §5)
+    rc, o = run(["node", "-e", "console.log(JSON.stringify(require('./asei/decision.js').calibrate()))"], 60)
+    try:
+        import json as _j
+        c = _j.loads((o or "{}").strip() or "{}")
+        if c.get("scored"):
+            out.append(("decision calibration", PASS,
+                        f"gap {c['gap']}% — {c['verdict']}"))
+        else:
+            out.append(("decision calibration", NOT_TESTED, "koi scored decision nahi"))
+    except Exception:
+        out.append(("decision calibration", NOT_TESTED, "parse fail"))
+
     # DEEPSCAN — har file, adhura code
     rc, o = run(["node", "tools/deepscan.js"], 200)
     m = [l for l in (o or "").splitlines() if "error ·" in l]

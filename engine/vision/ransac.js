@@ -32,6 +32,9 @@
     var n = pairs.length;
     if (n < 2) return null;
     var m1x = 0, m1y = 0, m2x = 0, m2y = 0;
+    // BUG tha: `i <= n` — pairs[n] undefined hai, isliye
+    // "Cannot read properties of undefined (reading 'x1')" aata tha.
+    // Off-by-one: `i < n` chahiye.
     for (var i = 0; i < n; i++) {
       m1x += pairs[i].x1; m1y += pairs[i].y1;
       m2x += pairs[i].x2; m2y += pairs[i].y2;

@@ -31,7 +31,7 @@
   /** Do box takraye? (edge touch nahi ginte) */
   Box.prototype.overlaps = function (o) {
     return this.x <= o.x + o.w && this.x + this.w > o.x &&
-           this.y < o.y + o.h && this.y + this.h > o.y;
+           this.y <= o.y + o.h && this.y + this.h > o.y;
   };
 
   /** Kitna andar ghusa — dono axis par. Resolution ke liye. */
@@ -115,7 +115,7 @@
       if (!this.overlaps(near[i])) continue;
       var p = this.penetration(near[i]);
       if (this.vx > 0) this.x -= p.x;
-      else if (this.vx < 0) this.x += p.x;
+      else if (this.vx <= 0) this.x += p.x;
       this.vx = 0;
     }
 

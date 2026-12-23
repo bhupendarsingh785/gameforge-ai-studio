@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.49.0
+**Version:** 0.50.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,55 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## ASEI poora — Decision + Acceptance (spec §5, §9)
+
+### §5 Decision Intelligence — calibration
+
+Spec: *"Confidence Score aur asli natije ke beech ka antar naapna hoga."*
+
+```
+3 scored · accuracy 67% · confidence 80% · gap +13%
+verdict: overconfident (13% zyada)
+```
+
+**Jab main 80% confidence kehta hoon, asli me 67% sahi hota hoon.**
+
+8 metrics: Accuracy, Reliability, Reasoning, Research Quality,
+Risk Awareness, Efficiency, Consistency, Recovery.
+
+### §9 Acceptance Testing — 11 praman
+
+```
+✅ Full Folder Audit      235 file      ✅ Line-Level Audit    0 error
+✅ Bug Detection          60 report     ✅ Self-Repair         6 core pass
+✅ Deep Research          24/24 source  ✅ Decision Eval       overconfident
+✅ Performance            114 ms        ✅ Security            clean
+✅ Regression             169 test      ✅ Recovery            safe
+✅ Long-Run Stability     9/9 pass
+
+11/11 — sab praman mile
+```
+
+### 3 ASLI BUG isi kaam me
+
+**1. Mera rollback untracked files DELETE kar raha tha**
+```js
+execSync('git clean -fd engine asei tests tools');   // ❌
+```
+Acceptance ke andar `rollback()` chala aur **`accept.js` + `decision.js`
+delete ho gaye**. Rollback ka matlab "tracked files wapas lao" hai,
+"naye file maaro" nahi.
+
+**2. RANSAC off-by-one** — `for (i = 0; i <= n; i++)` → `pairs[n]`
+undefined → `Cannot read 'x1'`. Isse **system-check ka RANSAC card
+ERROR** aur **deep check page fail** — ek bug, do jagah. Fix ke baad
+60/60 inlier, scale 1.100 exact.
+
+**3. Acceptance test khud galat** — `!/git clean/` comment se match ho
+raha tha.
+
+**Sabak: safety layer ka apna bug sabse khatarnak hota hai.**
 
 ## Mutation tool file dirty chhod deta tha — asli bug
 

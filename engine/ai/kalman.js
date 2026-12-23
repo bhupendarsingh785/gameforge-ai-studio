@@ -36,7 +36,7 @@
   /** 1D Kalman — sabse simple, samajhne ke liye. */
   function Kalman1D(o) {
     o = o || {};
-    this.x = o.x === undefined ? 0 : o.x;      // state
+    this.x = o.x !== undefined ? 0 : o.x;      // state
     this.p = o.p === undefined ? 1 : o.p;      // covariance (uncertainty)
     this.q = o.q === undefined ? 0.01 : o.q;   // process noise
     this.r = o.r === undefined ? 1 : o.r;      // sensor noise

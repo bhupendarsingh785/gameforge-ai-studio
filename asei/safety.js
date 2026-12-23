@@ -77,7 +77,7 @@ function backup(label) {
         // GENERATED STATE — inhe backup me na lo. Yeh har run par badalte
         // hain (asei-state.json khud backup likhta hai), isliye turant
         // diff me "changed" dikhte hain — jhooth.
-        if (/^mapping\/(asei-|mutation|deepscan|truthcheck|selfupgrade)/.test(rel)) continue;
+        if (/^mapping\/(asei-|mutation|deepscan|truthcheck|selfupgrade|acceptance)/.test(rel)) continue;
         const h = sha(fp);
         if (h) files[rel] = h;
       }
@@ -107,7 +107,7 @@ function diff(snap) {
       if (e.isDirectory()) walk(fp);
       else {
         const rel = path.relative(ROOT, fp);
-        if (/^mapping\/(asei-|mutation|deepscan|truthcheck|selfupgrade)/.test(rel)) continue;
+        if (/^mapping\/(asei-|mutation|deepscan|truthcheck|selfupgrade|acceptance)/.test(rel)) continue;
         const h = sha(fp); if (h) now[rel] = h;
       }
     }
@@ -169,13 +169,20 @@ function verify(dir) {
   return { ok, results };
 }
 
-/** Rollback — git se wapas (backup ke baad kuch toota to). */
+/**
+ * Rollback — TRACKED files ko git se wapas laao.
+ *
+ * BUG tha: `git clean -fd` bhi chalata tha — jo UNTRACKED files ko
+ * DELETE kar deta hai. Acceptance test ke andar rollback chala aur
+ * `asei/accept.js` (jo abhi track nahi hua tha) DELETE ho gaya.
+ *
+ * Niyam: rollback sirf TRACKED files ko restore karta hai. Naye file
+ * (untracked) ko delete karna "rollback" nahi, "data loss" hai.
+ */
 function rollback() {
   try {
     execSync('git checkout -- .', { cwd: ROOT, stdio: 'ignore' });
-    execSync('git clean -fd engine asei tests tools 2>/dev/null || true',
-      { cwd: ROOT, stdio: 'ignore', shell: '/bin/bash' });
-    return { ok: true };
+    return { ok: true, note: 'tracked files restored (untracked safe)' };
   } catch (e) { return { ok: false, why: e.message }; }
 }
 
