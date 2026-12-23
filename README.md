@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.48.0
+**Version:** 0.49.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,31 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Mutation tool file dirty chhod deta tha — asli bug
+
+Poora audit Chromium ke saath chalaya: **45 PASS · 2 FAIL**. Ek fail tha
+`engine/physics.js BADLA` — par maine use chhua bhi nahi tha.
+
+**Root cause:** `mutate.js` ka `finally { restore }` chalta hai — **par
+agar poora process timeout se maara jaye, `finally` kabhi chalta hi
+nahi.** File mutated reh jaati hai.
+
+Naapa: `<=` → `<` mutation `overlaps()` me baith gaya.
+
+**Fix — process-level safety net:**
+```js
+process.on('exit', restoreAll);
+process.on('SIGINT',  () => { restoreAll(); process.exit(130); });
+process.on('SIGTERM', () => { restoreAll(); process.exit(143); });
+```
+
+**Verify:** `timeout -s TERM 4 node tools/mutate.js ...` ke baad file
+**intact**. `git status` clean.
+
+**Sabak:** self-modifying tool ka apna safety net chahiye. Aur
+**manifest ne pakda** — bina SHA256 ke yeh mutated file chup-chaap
+chali jaati.
 
 ## ASEI — Autonomous Self-Evolving Intelligence Engine
 

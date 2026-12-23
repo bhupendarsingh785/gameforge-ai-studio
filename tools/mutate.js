@@ -72,6 +72,19 @@ function runTests(list) {
   return true;                    // sab pass = mutant survived
 }
 
+// SAFETY NET — process kisi bhi wajah se mare to bhi file restore ho.
+const _dirty = new Map();       // file -> original content
+function restoreAll() {
+  for (const [f, o] of _dirty) {
+    try { fs.writeFileSync(f, o); } catch (e) {}
+  }
+  _dirty.clear();
+}
+process.on('exit', restoreAll);
+process.on('SIGINT', () => { restoreAll(); process.exit(130); });
+process.on('SIGTERM', () => { restoreAll(); process.exit(143); });
+process.on('uncaughtException', (e) => { restoreAll(); console.error(e.message); process.exit(1); });
+
 const FILES = arg('--file', null)
   ? [arg('--file')]
   : ['engine/physics.js', 'engine/ai/kalman.js', 'engine/ai/posegraph.js',
@@ -123,9 +136,27 @@ for (const file of FILES) {
       });
       if (mutated === orig) continue;
 
+      // MUTANT LIKHO — par restore GUARANTEED hona chahiye.
+      // BUG tha: agar runTests() timeout/throw kare to finally chalta,
+      // par agar poora process timeout se maara jaye (audit me 280s limit)
+      // to file MUTATED hi reh jaati thi. Background audit me physics.js
+      // `<=` -> `<` mutated chhoot gaya tha aur manifest FAIL hua.
+      // Fix: signal handlers + process exit par bhi restore.
+      _dirty.set(fp, orig);
       fs.writeFileSync(fp, mutated);
       let ok;
-      try { ok = runTests(tests); } finally { fs.writeFileSync(fp, orig); }
+      try {
+        ok = runTests(tests);
+      } finally {
+        fs.writeFileSync(fp, orig);
+        _dirty.delete(fp);
+        // dobara likho aur verify karo ki restore hua
+        const back = fs.readFileSync(fp, 'utf8');
+        if (back !== orig) {
+          fs.writeFileSync(fp, orig);
+          console.log(`  ⚠️  restore retry: ${file}`);
+        }
+      }
 
       fileMut++; totalMut++;
       if (!ok) { fileKill++; killed++; }

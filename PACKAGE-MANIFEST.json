@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
   "version": "0.48.0",
-  "file_count": 175,
+  "file_count": 176,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -90,6 +90,7 @@
     "knowledge/github-collected/INDEX.md",
     "knowledge/github-collected/github-2026-12-22.json",
     "knowledge/github-synthesis.md",
+    "knowledge/mutation-restore-bug.md",
     "knowledge/pose-graph.md",
     "knowledge/robot-intelligence.md",
     "knowledge/robust-sparse-visual.md",

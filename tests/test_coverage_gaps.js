@@ -260,6 +260,18 @@ console.log('\n=== PLANNER MUTATION KILLERS ===');
   ok('report ke baad agla', second && second.name === 's2', second ? second.name : 'null');
 }
 
+console.log('\n=== MUTATE TOOL — file restore guaranteed ===');
+{
+  const fs = require('fs');
+  const path = require('path');
+  const src = fs.readFileSync(path.join(__dirname, '..', 'tools', 'mutate.js'), 'utf8');
+  ok('exit handler hai', /process\.on\('exit'/.test(src));
+  ok('SIGTERM handler hai', /SIGTERM/.test(src));
+  ok('SIGINT handler hai', /SIGINT/.test(src));
+  ok('_dirty map hai', /_dirty/.test(src));
+  ok('restore verify karta hai', /back !== orig/.test(src));
+}
+
 console.log('\n' + '='.repeat(48));
 console.log(`${pass}/${pass + fail} pass`);
 process.exit(fail ? 1 : 0);

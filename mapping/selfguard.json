@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "f3f3a23671a52efff8574a947086e1e3a334ff66378e66896684af6281ba72b7",
-  "size": 55423
+  "sha": "3570e24164e23a006c758b4ac7ae7050a7d8563a908395b1cb160cd92082ed2f",
+  "size": 56320
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -287,6 +287,10 @@
   "sha": "ff6487ab6fafaacd4e19b8f12c84e155e259096f1f4d3bf7e68f86e88bc6fa15",
   "size": 5506
  },
+ "knowledge/mutation-restore-bug.md": {
+  "sha": "46211abc1dc6b418d216061efae9e3f56f510c019ce56108ef577f4290d0d7a8",
+  "size": 2291
+ },
  "knowledge/pose-graph.md": {
   "sha": "49113c7631d5e8d4a35644a7ed6e5b6a8e0ef989fe2cc58f3549ca27d5319411",
   "size": 3074
@@ -368,8 +372,8 @@
   "size": 3236
  },
  "tests/test_coverage_gaps.js": {
-  "sha": "289c938ff395b4ef8f4e6a2b76fd6f24589164871d5b6c5a130140f17bf30df1",
-  "size": 10698
+  "sha": "b16f8fe9cb49c0770c2af642ba3509b83a862e27ba6d5e40de7f94511cfeb0d9",
+  "size": 11180
  },
  "tests/test_crossplatform.js": {
   "sha": "81cd21a33aeb007fc252f0f2597add30261fe00449ff568fe18e24381e37cee1",
