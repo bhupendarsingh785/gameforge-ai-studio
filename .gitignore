@@ -21,3 +21,5 @@ keys.env
 mapping/asei-*.json
 *.mutbak
 mapping/acceptance.json
+mapping/auto-report.json
+mapping/tokenaudit.json
