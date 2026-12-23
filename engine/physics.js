@@ -133,7 +133,7 @@
       }
       this.vy = 0;
     }
-  
+
     // OUTPUT GUARD — fuzz test me 165/2000 case me non-finite bacha
     // (dt=Infinity ya solid me NaN ho to). Aakhri me phir se check.
     if (!isFinite(this.x)) this.x = 0;

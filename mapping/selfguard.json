@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "91fde229784f2f39b8050158e941402998ebe5dbb5247387efff3e5e4e47ff99",
-  "size": 67270
+  "sha": "7f6c2d3de56983974dcdd0dc5780376304fa50d197957df323b0e076f49e658a",
+  "size": 68436
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -60,8 +60,8 @@
   "size": 4407
  },
  "engine/ai/jps.js": {
-  "sha": "7beb6c214e5cf4fa002247e87758e169883fc57fe8989f5554de02c805157a4d",
-  "size": 9534
+  "sha": "105bf323d790c8a78a5af338714a2fb19865b4605cc9a33021a9586f427f9854",
+  "size": 9468
  },
  "engine/ai/kalman.js": {
   "sha": "bc34b68ade591d90c2b5f1e3208682e811108bc5b1208785ffd1ef6f3b983e5f",
@@ -379,12 +379,16 @@
   "sha": "82f8486e0509020cf584a19430bcf070784de4260ee32ca2c73cfc7c61cbdec6",
   "size": 2691
  },
+ "knowledge/var-const-production-crash.md": {
+  "sha": "04a60a907d048f05f77e1081878fe08f21c7bed84ae6e994a52c9a4c46ed5e36",
+  "size": 2239
+ },
  "knowledge/vistar-round1.md": {
   "sha": "5e0daeea9016f00a0634203e9ab3cd2f30ef625499097a4c02e2d8318d99be76",
   "size": 3297
  },
  "package.json": {
-  "sha": "faa746ed5a043fcc54b7b8bfa6f523ddbed92f3b9f9db2ba63fe3728bd2a7a72",
+  "sha": "366f9d19205bf40e5f4d9100eef3ffd50a7778dae3db1801270a580aac004d54",
   "size": 2703
  },
  "schemas/game-project.schema.json": {
@@ -494,6 +498,10 @@
  "tests/test_ml.js": {
   "sha": "3e63f7803f1b3d983ff145e748a6ecdc4bda4926f86c4cda0f8cec85b5d21305",
   "size": 7339
+ },
+ "tests/test_modules.js": {
+  "sha": "a8eb12ba6cbc8891920dbb7bb1914f4f4516d86a587492e6cf52ba42ec58fc66",
+  "size": 3454
  },
  "tests/test_planner.js": {
   "sha": "5983029d59af00f5e42689bee0a3f870a226073b35f316a19894a1e7a56bdd2e",

@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
-  "version": "0.56.0",
-  "file_count": 195,
+  "version": "0.57.0",
+  "file_count": 197,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -118,6 +118,7 @@
     "knowledge/system-check-page.md",
     "knowledge/token-audit-level01.md",
     "knowledge/triangulation.md",
+    "knowledge/var-const-production-crash.md",
     "knowledge/vistar-round1.md",
     "mapping/selfguard.json",
     "package.json",
@@ -154,6 +155,7 @@
     "tests/test_leveldesign.py",
     "tests/test_loop.js",
     "tests/test_ml.js",
+    "tests/test_modules.js",
     "tests/test_planner.js",
     "tests/test_platform_nav.js",
     "tests/test_playtest.py",

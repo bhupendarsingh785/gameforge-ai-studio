@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.56.0
+**Version:** 0.57.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,38 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## var→const ne production toda — do baar
+
+Self-upgrade me `var → const` auto-fix joda. **Do baar toda.**
+
+**Baar 1:** `testSandbox()` sirf 5 core test chalata tha — 7 aur test
+tode jo list me nahi the, aur real repo me chale gaye.
+
+**Baar 2:** `jps.js` crash.
+```js
+const l = 2 * i + 1, r = l + 1, s = i;   // ❌ s reassign hota hai
+s = l;   // TypeError: Assignment to constant variable
+```
+Detector **sirf pehla naam** check karta tha (`l` — safe), poore statement
+ko `const` bana diya — `s` bhi.
+
+**Kaise pakda:** baar 1 poora suite se, baar 2 **Chromium system-test** se
+(79/79 → 77/79). Node tests nahi pakde — koi bhi test JPS ko actually
+nahi chalata tha.
+
+### Fix — teen layer
+
+1. **`tests/test_modules.js`** — har module load + basic op (41 assertion)
+2. **Poora suite sandbox me** — 31 file
+3. **`var→const` hata diya**
+
+**Sabak: style fix ke liye production crash ka risk nahi lena chahiye.**
+Fayda style, nuksan crash — risk-reward ulta.
+
+Aur: **regex se scope samajhna impossible hai.** Scope-aware scanner se
+**120 "broken const"** mile — zyada tar false positive (alag function me
+same naam). Proper AST parser chahiye.
 
 ## Asli SELF-UPGRADE — sandbox patch, test, promote/rollback
 

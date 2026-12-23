@@ -110,31 +110,22 @@ function detect() {
         apply: (s) => s.replace(/^\t+/gm, (m) => '  '.repeat(m.length)) });
     }
 
-    // 4. var -> const (jab variable kabhi reassign na ho)
-    // Yeh ASLI improvement hai — scope aur immutability. Sandbox test
-    // verify karta hai, isliye galti ho to rollback ho jaata hai.
-    const varLines = src.match(/^\s*var\s+(\w+)\s*=/gm) || [];
-    if (varLines.length) {
-      const candidates = varLines.map(m => m.match(/var\s+(\w+)/)[1]);
-      const safeVars = candidates.filter(name => {
-        // poore file me us naam ka reassignment dhoondo
-        const re = new RegExp('(?:^|[^.\\w])' + name + '\\s*(?:=[^=]|\\+\\+|\\-\\-|\\+=|\\-=)', 'gm');
-        const assigns = (src.match(re) || []).length;
-        // declaration 1 baar + reassignment 0 -> safe
-        return assigns <= 1;
-      });
-      if (safeVars.length) {
-        fixes.push({ id: 'var-to-const', file: rel, count: safeVars.length,
-          why: `${safeVars.length} var kabhi reassign nahi hota`, risk: 'low',
-          vars: safeVars,
-          apply: (str) => {
-            for (const v of safeVars) {
-              str = str.replace(new RegExp('^(\\s*)var\\s+' + v + '\\s*=', 'gm'), '$1const ' + v + ' =');
-            }
-            return str;
-          } });
-      }
-    }
+    // 4. var -> const — HATA DIYA
+    //
+    // KYUN: do baar production toda.
+    //   Baar 1: `var l = 2*i+1, r = l+1, s = i;` — s reassign hota hai,
+    //           par detector sirf pehla naam check karta tha -> const
+    //           ban gaya -> "Assignment to constant variable" -> crash.
+    //   Baar 2: fix ke baad bhi jps.js pakda gaya.
+    //
+    // Naapa: jps.js crash, system-test 79/79 -> 77/79, 2 test fail.
+    //
+    // SABAK: `var -> const` ka fayda STYLE hai; nuksan PRODUCTION CRASH.
+    // Risk-reward ulta hai. Isliye auto-fix list se hataya.
+    //
+    // Agar kabhi wapas jodna ho: pehle ek proper scope-aware AST parser
+    // chahiye (regex se nahi hota — 120 false positive mile scope ki
+    // wajah se).
 
     // 5. MULTIPLE BLANK LINES (3+ -> 2)
     if (/\n\n\n\n/.test(src)) {
