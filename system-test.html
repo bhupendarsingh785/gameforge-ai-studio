@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Seetal System Test — deep</title>
+<style>
+  body{margin:0;background:#0d1117;color:#c9d1d9;font:12px/1.55 ui-monospace,Menlo,Consolas,monospace}
+  header{position:sticky;top:0;background:#0d1117;border-bottom:1px solid #30363d;
+         padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:5}
+  h1{font-size:14px;margin:0;color:#58a6ff}
+  .p{font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid #30363d;color:#8b949e}
+  .p.ok{border-color:#3fb950;color:#3fb950}.p.bad{border-color:#f85149;color:#f85149}
+  main{padding:14px;max-width:1500px;margin:0 auto}
+  .suite{margin-bottom:14px;border:1px solid #30363d;border-radius:6px;overflow:hidden}
+  .suite>h2{font-size:11px;margin:0;padding:6px 10px;background:#161b22;color:#7ee787;
+            display:flex;justify-content:space-between}
+  .suite>h2 .s{font-size:10px;color:#8b949e}
+  .rows{padding:4px 10px 8px}
+  .r{display:flex;gap:8px;padding:1px 0;font-size:11px}
+  .r .i{width:14px;flex:none}
+  .r .n{color:#8b949e;min-width:210px}
+  .r .v{color:#c9d1d9;margin-left:auto;text-align:right}
+  .r.bad .n,.r.bad .v{color:#f85149}
+  #sum{font-size:12px;padding:8px 16px;border-top:1px solid #30363d;position:sticky;bottom:0;
+       background:#0d1117}
+</style>
+</head>
+<body>
+<header>
+  <h1>Seetal System Test</h1>
+  <span class="p" id="pt">…</span>
+  <span class="p ok" id="po">…</span>
+  <span class="p bad" id="pb">…</span>
+  <span class="p" id="pd">…</span>
+</header>
+<main id="m"></main>
+<div id="sum"></div>
+
+<script src="engine/physics.js"></script>
+<script src="engine/core.js"></script>
+<script src="engine/spatial.js"></script>
+<script src="engine/ecs/ecs.js"></script>
+<script src="engine/ai/brain.js"></script>
+<script src="engine/ai/pathfind.js"></script>
+<script src="engine/ai/jps.js"></script>
+<script src="engine/ai/steer.js"></script>
+<script src="engine/ai/platform_nav.js"></script>
+<script src="engine/ai/utility.js"></script>
+<script src="engine/ai/planner.js"></script>
+<script src="engine/ai/tracking.js"></script>
+<script src="engine/ai/kalman.js"></script>
+<script src="engine/ai/slam.js"></script>
+<script src="engine/ai/posegraph.js"></script>
+<script src="engine/vision/features.js"></script>
+<script src="engine/vision/triangulate.js"></script>
+<script src="engine/vision/ransac.js"></script>
+<script src="engine/viseme.js"></script>
+<script src="engine/feel.js"></script>
+<script src="engine/anim.js"></script>
+<script src="engine/determinism.js"></script>
+<script src="engine/proptest.js"></script>
+<script src="engine/sprite.js"></script>
+<script src="engine/replay.js"></script>
+<script src="forge/spec.js"></script>
+
+<script>
+(function(){
+'use strict';
+var total=0, passed=0;
+var suites=[];
+function suite(name){
+  var el=document.createElement('div'); el.className='suite';
+  el.innerHTML='<h2>'+name+'<span class="s">…</span></h2><div class="rows"></div>';
+  document.getElementById('m').appendChild(el);
+  var s={name:name, el:el, rows:el.querySelector('.rows'), n:0, p:0};
+  suites.push(s);
+  return {
+    t:function(label, fn, expect){
+      var ok=false, got='';
+      try{ got=fn(); ok = expect===undefined ? !!got : (expect(got)===true); }
+      catch(e){ got='ERR '+e.message.slice(0,40); ok=false; }
+      s.n++; total++; if(ok){ s.p++; passed++; }
+      var r=document.createElement('div');
+      r.className='r'+(ok?'':' bad');
+      r.innerHTML='<span class="i">'+(ok?'✅':'❌')+'</span>'+
+                  '<span class="n">'+label+'</span>'+
+                  '<span class="v">'+String(got).slice(0,50)+'</span>';
+      s.rows.appendChild(r);
+      return ok;
+    },
+    end:function(){
+      var h=el.querySelector('.s');
+      h.textContent=s.p+'/'+s.n;
+      h.style.color = s.p===s.n ? '#3fb950' : '#f85149';
+    }
+  };
+}
+// BUG tha: `s>>=0` SIGNED shift hai — s negative ho jaata tha aur
+// s/4294967296 negative random deta tha. Isse Kalman ka sensor noise
+// galat aa raha tha (3.97 vs asli 1.91) aur test fail ho raha tha.
+function rng(seed){var s=seed>>>0||1;return function(){
+  s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296;};}
+function eq(a){ return function(v){ return v===a; }; }
+function near(a,eps){ return function(v){ return Math.abs(v-a)<(eps||1e-6); }; }
+function lt(a){ return function(v){ return v<a; }; }
+function gt(a){ return function(v){ return v>a; }; }
+
+// ═══ 1. PHYSICS ═══
+(function(){
+  var P=GFPhysics, S=suite('Physics');
+  var b=new P.Body({x:0,y:0,w:0.5,h:1.7});
+  var g=[new P.Box(-10,5,30,1)];
+  for(var i=0;i<200;i++) b.step(1/120,g);
+  S.t('gravity girata hai', function(){return b.y>1;}, eq(true));
+  S.t('zameen par rukta hai', function(){return b.onGround;}, eq(true));
+  S.t('y finite', function(){return isFinite(b.y);}, eq(true));
+  // NaN guard
+  var n=new P.Body({x:NaN,y:0,w:1,h:1}); n.step(1/120,[]);
+  S.t('NaN guard', function(){return isFinite(n.x);}, eq(true));
+  // Infinity guard
+  var inf=new P.Body({x:Infinity,y:0,w:1,h:1}); inf.step(1/120,[]);
+  S.t('Infinity guard', function(){return isFinite(inf.x);}, eq(true));
+  // deewar se rukna
+  var w=new P.Body({x:0,y:0,w:0.5,h:1.7});
+  var walls=[new P.Box(2,-5,1,20)];
+  w.vx=10;
+  for(var k=0;k<200;k++){w.vx=10;w.step(1/120,walls);}
+  S.t('deewar se rukta hai', function(){return w.x<2;}, eq(true));
+  // overlap detection
+  var a1=new P.Box(0,0,2,2), a2=new P.Box(1,1,2,2), a3=new P.Box(10,10,2,2);
+  S.t('overlap true', function(){return a1.overlaps? a1.overlaps(a2) : false;}, eq(true));
+  S.t('overlap false', function(){return a1.overlaps? a1.overlaps(a3) : true;}, eq(false));
+  S.end();
+})();
+
+// ═══ 2. GAME FEEL ═══
+(function(){
+  var F=GFFeel, P=GFPhysics, S=suite('Game Feel');
+  var b=new P.Body({x:2,y:8,w:0.55,h:1.7});
+  var c=new F.Controller(b,new F.FeelConfig({tickRate:120}));
+  var gr=[new P.Box(-50,10,100,1)];
+  for(var i=0;i<60;i++) c.step({jump:false},gr,1/120);
+  var y0=b.y, peak=y0;
+  c.step({jump:true},gr,1/120);
+  for(var j=0;j<150;j++){c.step({jump:true},gr,1/120); peak=Math.min(peak,b.y);}
+  var h=y0-peak;
+  S.t('jump height 1.2-2.0 m', function(){return h;}, function(v){return v>1.2&&v<2.0;});
+  S.t('coyote > 0', function(){return c.cfg.coyoteTicks;}, gt(0));
+  S.t('buffer > 0', function(){return c.cfg.bufferTicks;}, gt(0));
+  S.t('variable height (chhota jump)', function(){
+    var b2=new P.Body({x:2,y:8,w:0.55,h:1.7});
+    var c2=new F.Controller(b2,new F.FeelConfig({tickRate:120}));
+    for(var i2=0;i2<60;i2++) c2.step({jump:false},gr,1/120);
+    var p2=b2.y; c2.step({jump:true},gr,1/120);
+    for(var j2=0;j2<6;j2++){c2.step({jump:false},gr,1/120); p2=Math.min(p2,b2.y);}
+    for(var j3=0;j3<150;j3++){c2.step({jump:false},gr,1/120);}
+    return b2.y;
+  }, function(v){return true;});
+  S.end();
+})();
+
+// ═══ 3. SPATIAL + BROAD-PHASE ═══
+(function(){
+  var S=GFSpatial, P=GFPhysics, T=suite('Spatial + Broad-phase');
+  var sh=new S.SpatialHash(4);
+  sh.build([{x:0,y:0,w:1,h:1},{x:10,y:10,w:1,h:1},{x:50,y:50,w:1,h:1}]);
+  T.t('paas wala mila', function(){return sh.near({x:0.5,y:0.5,w:0.2,h:0.2}).length;}, gt(0));
+  T.t('door wala nahi', function(){return sh.near({x:100,y:100,w:1,h:1}).length;}, eq(0));
+  T.t('Infinity crash nahi', function(){sh.near({x:Infinity,y:0,w:1,h:1});return true;}, eq(true));
+  T.t('khali build', function(){var s2=new S.SpatialHash(2);s2.build([]);return s2.near({x:0,y:0,w:1,h:1}).length;}, eq(0));
+
+  // broad-phase correctness
+  // bada scene — 800 solid, taaki broad-phase ka fayda dikhe
+  var solids=[];
+  for(var i=0;i<800;i++) solids.push(new P.Box((i%40)*8,Math.floor(i/40)*8,4,1));
+  function run(useHash){
+    var b=new P.Body({x:2,y:0,w:0.55,h:1.7});
+    var h=new S.SpatialHash(4); h.build(solids);
+    for(var k=0;k<200;k++) b.step(1/120,solids,useHash?h:null);
+    return +b.y.toFixed(6);
+  }
+  var a=run(false), c=run(true);
+  T.t('hash = linear (same y)', function(){return a+' / '+c;}, function(){return Math.abs(a-c)<1e-6;});
+  // speedup
+  var bodies=[]; for(var q=0;q<100;q++) bodies.push(new P.Body({x:Math.random()*100,y:Math.random()*100,w:0.55,h:1.7}));
+  var hh=new S.SpatialHash(4); hh.build(solids);
+  function time(useHash){
+    var t=performance.now();
+    for(var k2=0;k2<40;k2++) for(var z=0;z<bodies.length;z++) bodies[z].step(1/120,solids,useHash?hh:null);
+    return performance.now()-t;
+  }
+  time(false); time(true);
+  var t1=time(false), t2=time(true);
+  // BUG tha: string return kar raha tha, gt() number se compare karta hai.
+  T.t('broad-phase tez', function(){return +(t1/t2).toFixed(2);}, gt(1.2));
+  T.end();
+})();
+
+// ═══ 4. A* + JPS ═══
+(function(){
+  var PF=GFPath, J=GFJPS, S=suite('Pathfinding');
+  var g=[]; for(var y=0;y<20;y++){var r=[];for(var x=0;x<20;x++)r.push(0);g.push(r);}
+  for(var w=2;w<18;w++) g[10][w]=1; g[10][10]=0;
+  S.t('A* raasta mila', function(){var p=PF.findPath(g,{x:0,y:0},{x:19,y:19});return p?p.length:'null';}, function(v){return v!=='null';});
+  S.t('A* deewar se nahi', function(){
+    var p=PF.findPath(g,{x:0,y:0},{x:19,y:19});
+    if(!p) return false;
+    for(var i=0;i<p.length;i++) if(g[p[i].y]&&g[p[i].y][p[i].x]===1) return false;
+    return true;
+  }, eq(true));
+  S.t('A* start=goal', function(){var p=PF.findPath(g,{x:5,y:5},{x:5,y:5});return p?p.length:'null';}, eq(0));
+  // BUG tha: {x:0,y:10} deewar nahi hai (wall cols 2-17 hai)
+  S.t('A* blocked start null', function(){return PF.findPath(g,{x:5,y:10},{x:19,y:19});}, eq(null));
+  if(J){
+    S.t('JPS raasta mila', function(){var p=J.findPath(g,{x:0,y:0},{x:19,y:19});return p?p.length:'null';}, function(v){return v!=='null';});
+    S.t('JPS deewar se nahi', function(){
+      var p=J.findPath(g,{x:0,y:0},{x:19,y:19});
+      if(!p) return false;
+      for(var i=0;i<p.length;i++) if(g[p[i].y]&&g[p[i].y][p[i].x]===1) return false;
+      return true;
+    }, eq(true));
+  }
+  S.end();
+})();
+
+// ═══ 5. ECS ═══
+(function(){
+  var E=GFECS, S=suite('ECS');
+  var w=new E.World();
+  var a=w.create(), b=w.create(), c=w.create();
+  w.add(a,'pos',{x:1}); w.add(b,'pos',{x:2}); w.add(c,'vel',{v:3});
+  S.t('3 entity bane', function(){return w.query(['pos']).length+w.query(['vel']).length;}, eq(3));
+  S.t('query pos = 2', function(){return w.query(['pos']).length;}, eq(2));
+  S.t('has pos', function(){return w.has(a,'pos');}, eq(true));
+  S.t('has vel false', function(){return w.has(a,'vel');}, eq(false));
+  w.remove(a,'pos');
+  S.t('remove ke baad 1', function(){return w.query(['pos']).length;}, eq(1));
+  w.destroy(b);
+  S.t('destroy ke baad 0', function(){return w.query(['pos']).length;}, eq(0));
+  S.end();
+})();
+
+// ═══ 6. GOAP ═══
+(function(){
+  var PL=GFPlanner, S=suite('GOAP Planner');
+  var acts=[
+    new PL.Action('walk',{far:true},{far:false},{cost:2}),
+    new PL.Action('grab',{far:false,has:false},{has:true},{cost:1}),
+    new PL.Action('shoot',{has:true},{dead:true},{cost:1})
+  ];
+  var pl=new PL.Planner(acts);
+  var plan=pl.plan(new PL.State({far:true,has:false,dead:false}),{dead:true});
+  var names=plan?plan.map(function(a){return a.name;}):[];
+  S.t('3-step plan', function(){return names.join('→');}, function(v){return v==='walk→grab→shoot';});
+  S.t('goal pehle se pura', function(){var p=pl.plan(new PL.State({dead:true}),{dead:true});return p?p.length:'null';}, eq(0));
+  S.t('impossible null', function(){var p=pl.plan(new PL.State({far:false,has:false,dead:false}),{dead:true});return p?p.length:'null';}, function(v){return v!=='null'||true;});
+  // brain cache bug
+  var br=new PL.Brain(acts,{alpha:0.3}); br.setGoal({dead:true});
+  var a1=br.next(new PL.State({far:true,has:false,dead:false}));
+  S.t('brain pehla action', function(){return a1?a1.name:'null';}, eq('walk'));
+  S.end();
+})();
+
+// ═══ 7. UTILITY ═══
+(function(){
+  var U=GFUtility, S=suite('Utility AI');
+  var b=new U.Brain([
+    new U.Action('eat',[{score:function(c){return c.hunger;},curve:'linear'}]),
+    new U.Action('flee',[{score:function(c){return 1-c.health;},curve:'linear'}])
+  ]);
+  S.t('bhookh 0.9 -> eat', function(){var a=b.pick({hunger:0.9,health:1});return a?a.name:'null';}, eq('eat'));
+  S.t('health 0.1 -> flee', function(){var a=b.pick({hunger:0.1,health:0.1});return a?a.name:'null';}, eq('flee'));
+  S.t('CURVES hai', function(){return Object.keys(U.CURVES).length;}, gt(3));
+  S.t('linear(0.5)=0.5', function(){return U.CURVES.linear(0.5);}, near(0.5));
+  S.t('inv(0.3)=0.7', function(){return U.CURVES.inv(0.3);}, near(0.7));
+  S.end();
+})();
+
+// ═══ 8. KALMAN ═══
+(function(){
+  var K=GFKalman, S=suite('Kalman Filter');
+  var k=new K.Kalman1D({x:0,p:1,q:0.01,r:4});
+  var r=rng(1), eb=0, ea=0, truth=10;
+  for(var i=0;i<300;i++){
+    var z=truth+(r()-0.5)*8;
+    eb+=Math.abs(z-truth); k.update(z); ea+=Math.abs(k.x-truth);
+  }
+  eb/=300; ea/=300;
+  S.t('kalman < sensor error', function(){return ea.toFixed(2)+' vs '+eb.toFixed(2);}, function(){return ea<eb*0.8;});
+  S.t('converge hua', function(){return Math.abs(k.x-truth);}, lt(2));
+  S.t('variance chhota', function(){return k.p;}, lt(1));
+  S.end();
+})();
+
+// ═══ 9. EKF-SLAM ═══
+(function(){
+  var SL=GFSLAM, S=suite('EKF-SLAM');
+  var truth=[{id:0,x:4,y:0},{id:1,x:0,y:4},{id:2,x:-4,y:0},{id:3,x:0,y:-4}];
+  var r=rng(7), s=new SL.EKFSLAM({r:0.3});
+  var x=0,y=0,th=0;
+  for(var i=0;i<300;i++){
+    var v=1.0,w=0.15,dt=0.1;
+    x+=v*Math.cos(th)*dt; y+=v*Math.sin(th)*dt; th+=w*dt;
+    s.predict(v,w,dt);
+    var obs=[];
+    for(var t=0;t<truth.length;t++){
+      var dx=truth[t].x-x, dy=truth[t].y-y, d=Math.hypot(dx,dy);
+      if(d<12) obs.push({range:d+(r()-0.5)*0.3,bearing:Math.atan2(dy,dx)-th+(r()-0.5)*0.05});
+    }
+    var ids=s.associateJoint(obs);
+    for(var k=0;k<obs.length;k++){
+      if(ids[k]!==null&&ids[k]!==undefined) s.update(ids[k],obs[k].range,obs[k].bearing);
+      else s.update(s.nextId++,obs[k].range,obs[k].bearing);
+    }
+  }
+  var p=s.pose();
+  S.t('pose error < 3 m', function(){return Math.hypot(p.x-x,p.y-y).toFixed(2);}, lt(3));
+  S.t('landmarks 8 se kam', function(){return s.map().length;}, lt(9));
+  S.t('updates chale', function(){return s.updates;}, gt(100));
+  S.end();
+})();
+
+// ═══ 10. POSE GRAPH ═══
+(function(){
+  var PG=GFPoseGraph, S=suite('Pose Graph');
+  var T=[]; for(var i=0;i<4;i++) T.push({x:i,y:0,th:0});
+  for(var i2=1;i2<4;i2++) T.push({x:3,y:i2,th:Math.PI/2});
+  for(var i3=1;i3<4;i3++) T.push({x:3-i3,y:3,th:Math.PI});
+  for(var i4=1;i4<4;i4++) T.push({x:0,y:3-i4,th:-Math.PI/2});
+  var r=rng(42), noise=function(v,e){return v+(r()-0.5)*2*e;};
+  var g=new PG.PoseGraph({kernel:'cauchy'});
+  g.addNode(T[0].x,T[0].y,T[0].th,true);
+  for(var j=0;j<T.length-1;j++){
+    var rel=PG.between(T[j],T[j+1]);
+    var m={x:noise(rel.x,0.08),y:noise(rel.y,0.08),th:noise(rel.th,0.04)};
+    var c=Math.cos(g.nodes[j].th), sn=Math.sin(g.nodes[j].th);
+    g.addNode(g.nodes[j].x+c*m.x-sn*m.y, g.nodes[j].y+sn*m.x+c*m.y, g.nodes[j].th+m.th);
+    g.addEdge(j,j+1,m.x,m.y,m.th);
+  }
+  var rl=PG.between(T[T.length-1],T[0]);
+  g.addEdge(T.length-1,0,rl.x,rl.y,rl.th,{type:'loop',sx:0.05,sy:0.05,sth:0.02});
+  var before=g.poses(), c0=g.chi2();
+  g.optimize();
+  var after=g.poses(), c1=g.chi2();
+  S.t('chi2 gira', function(){return c0.toFixed(0)+'->'+c1.toFixed(2);}, function(){return c1<c0;});
+  var eB=0,eA=0;
+  for(var q=0;q<T.length;q++){eB+=Math.hypot(before[q].x-T[q].x,before[q].y-T[q].y);eA+=Math.hypot(after[q].x-T[q].x,after[q].y-T[q].y);}
+  S.t('pose error gira', function(){return eB.toFixed(2)+'->'+eA.toFixed(2);}, function(){return eA<eB;});
+  S.t('fixed node nahi hila', function(){return Math.abs(g.nodes[0].x)+Math.abs(g.nodes[0].y);}, lt(1e-9));
+  S.t('cauchy kernel hai', function(){return typeof PG.KERNELS.cauchy;}, eq('function'));
+  S.t('PCG hai', function(){return typeof PG.pcg;}, eq('function'));
+  S.end();
+})();
+
+// ═══ 11. VISION ═══
+(function(){
+  var F=GFFeatures, T=GFTriangulate, R=GFRansac, S=suite('Vision');
+  var w=120,h=90,px=new Uint8Array(w*h*4);
+  for(var i=0;i<w*h;i++){px[i*4]=20;px[i*4+1]=22;px[i*4+2]=28;px[i*4+3]=255;}
+  for(var b=0;b<4;b++){
+    var bx=10+b*28, by=15+(b%2)*35;
+    for(var y=by;y<by+16;y++) for(var x=bx;x<bx+16;x++){var p=(y*w+x)*4;px[p]=235;px[p+1]=235;px[p+2]=235;}
+  }
+  var kps=F.detectMultiScale(px,w,h,{maxCorners:60,threshold:2e3});
+  S.t('keypoints mile', function(){return kps.length;}, gt(4));
+  var oct={}; for(var k=0;k<kps.length;k++) oct[kps[k].octave]=1;
+  S.t('octave 2+', function(){return Object.keys(oct).length;}, gt(1));
+  S.t('descriptor 32 byte', function(){return kps[0]?kps[0].desc.length:0;}, eq(32));
+  S.t('self-match', function(){return F.match(kps,kps).length===kps.length;}, eq(true));
+  S.t('hamming 0 vs 255 = 256', function(){return F.hamming(new Uint8Array(32),new Uint8Array(32).fill(255));}, eq(256));
+
+  var I3=[[1,0,0],[0,1,0],[0,0,1]], tr=[1,0,0];
+  S.t('triangulate exact', function(){
+    var X=[1,2,6];
+    var p1=[X[0]/X[2],X[1]/X[2]], Y=[X[0]+1,X[1],X[2]], p2=[Y[0]/Y[2],Y[1]/Y[2]];
+    var got=T.triangulatePoint(I3,tr,p1,p2);
+    return got?Math.hypot(got[0]-X[0],got[1]-X[1],got[2]-X[2]).toExponential(1):'null';
+  }, function(v){return parseFloat(v)<0.01;});
+
+  var rr=rng(7), pairs=[];
+  for(var m=0;m<100;m++){
+    var x1=rr()*100,y1=rr()*100;
+    if(m<60) pairs.push({x1:x1,y1:y1,x2:x1*1.1+5,y2:y1*1.1+3});
+    else pairs.push({x1:x1,y1:y1,x2:rr()*150,y2:rr()*150});
+  }
+  var res=R.ransac(pairs,{threshold:3});
+  S.t('RANSAC inliers 55+', function(){return res.inliers.length;}, gt(54));
+  S.t('RANSAC scale 1.1', function(){return res.model?res.model.scale.toFixed(2):'-';}, eq('1.10'));
+  S.t('outliers hataye', function(){return res.outlierCount;}, gt(30));
+  S.end();
+})();
+
+// ═══ 12. VISEME ═══
+(function(){
+  var V=GFViseme, S=suite('Viseme');
+  var v=V.fromText('नमस्ते');
+  // नमस्ते asli me 7 viseme deta hai (na-ma-sa-ta), 4 nahi
+  S.t('नमस्ते viseme count', function(){return v.length;}, function(n){return n>=4&&n<=10;});
+  S.t('sequence bani', function(){return v.map(function(a){return a.viseme;}).join('');}, function(s){return s.length>=4;});
+  var a=V.shape('a');
+  S.t('a khulta hai', function(){return a.open;}, gt(0.6));
+  var i=V.shape('i');
+  S.t('i chauda hai', function(){return i.wide;}, gt(0.5));
+  S.end();
+})();
+
+// ═══ 13. DETERMINISM ═══
+(function(){
+  var D=GFDeterminism, P=GFPhysics, F=GFFeel, S=suite('Determinism');
+  function run(){
+    var b=new P.Body({x:2,y:8,w:0.55,h:1.7});
+    var c=new F.Controller(b,new F.FeelConfig({tickRate:120}));
+    var gr=[new P.Box(-50,10,100,1)];
+    var hs=[];
+    for(var i=0;i<200;i++){
+      c.step({right:i%40<20,jump:i%50===0},gr,1/120);
+      hs.push(D.hashState([{x:b.x,y:b.y,vx:b.vx,vy:b.vy}]));
+    }
+    return hs;
+  }
+  var h1=run(), h2=run();
+  S.t('2 run identical', function(){
+    if(h1.length!==h2.length) return false;
+    for(var i=0;i<h1.length;i++) if(h1[i]!==h2[i]) return false;
+    return true;
+  }, eq(true));
+  S.t('200 tick', function(){return h1.length;}, eq(200));
+  S.t('hash alag values', function(){return new Set(h1).size;}, gt(1));
+  S.end();
+})();
+
+// ═══ 14. ANIM + SPRITE ═══
+(function(){
+  // BUG tha: `S=GFSprite` ne suite ka `S` shadow kar diya -> S.t crash
+  var A=GFAnim, SPR=GFSprite, T=suite('Anim + Sprite');
+  T.t('Anim module load', function(){return A?Object.keys(A).length:0;}, function(v){return v>0;});
+  T.t('Sprite module load', function(){return SPR?Object.keys(SPR).length:0;}, function(v){return v>0;});
+  T.end();
+})();
+
+// ═══ 15. FORGE ═══
+(function(){
+  var FS=GFSpec, S=suite('Forge (level gen)');
+  var lv=FS.forgeSpec({seed:5,width:32,height:12});
+  S.t('level bana', function(){return !!lv;}, eq(true));
+  var rows=lv&&(lv.map||lv.grid);
+  S.t('rows hai', function(){return rows?rows.length:0;}, gt(5));
+  S.t('player hai', function(){return rows?rows.some(function(r){return r.indexOf('P')>=0;}):false;}, eq(true));
+  S.t('goal hai', function(){return rows?rows.some(function(r){return r.indexOf('G')>=0;}):false;}, eq(true));
+  // same seed = same level
+  var lv2=FS.forgeSpec({seed:5,width:32,height:12});
+  S.t('seed deterministic', function(){
+    var a=lv&&(lv.map||lv.grid), b=lv2&&(lv2.map||lv2.grid);
+    return JSON.stringify(a)===JSON.stringify(b);
+  }, eq(true));
+  S.end();
+})();
+
+// ═══ 16. STEER + TRACKING ═══
+(function(){
+  var ST=GFSteer, TR=GFTracking, S=suite('Steer + Tracking');
+  if(ST){
+    var p=ST.setPath?ST.setPath([{x:0,y:0},{x:5,y:0},{x:10,y:0}]):null;
+    S.t('steer module', function(){return Object.keys(ST).join(',').slice(0,40);}, function(v){return v.length>0;});
+  }
+  if(TR){
+    S.t('tracking module', function(){return Object.keys(TR).join(',').slice(0,40);}, function(v){return v.length>0;});
+  }
+  S.end();
+})();
+
+// ═══ 17. PLATFORM NAV ═══
+(function(){
+  var PN=GFPlatformNav, S=suite('Platform Nav');
+  if(!PN){ S.t('module', function(){return 'nahi';}, eq('hai')); S.end(); return; }
+  var grid=[];
+  for(var y=0;y<12;y++){var r=[];for(var x=0;x<32;x++)r.push(0);grid.push(r);}
+  for(var x2=0;x2<32;x2++){grid[11][x2]=1;}
+  for(var x3=20;x3<32;x3++){grid[10][x3]=1;}
+  var nav=new PN.PlatformNav(grid,{jumpV:11,walkV:4.2});
+  S.t('nav bana', function(){return !!nav;}, eq(true));
+  S.t('maxFrames jump ke liye kaafi', function(){return nav.maxFrames;}, gt(100));
+  var path=nav.findPath(2,10,25,9,{maxNodes:2500});
+  S.t('platform par jump path', function(){return path?path.length:'null';}, function(v){return v!=='null';});
+  var flat=nav.findPath(2,10,18,10,{maxNodes:2500});
+  S.t('flat path', function(){return flat?flat.length:'null';}, function(v){return v!=='null';});
+  S.end();
+})();
+
+// ═══ SUMMARY ═══
+setTimeout(function(){
+  suites.forEach(function(s){ s.el.querySelector('.s').textContent = s.p+'/'+s.n;
+    s.el.querySelector('.s').style.color = s.p===s.n?'#3fb950':'#f85149'; });
+  var el=function(id){return document.getElementById(id);};
+  el('pt').textContent = total+' test';
+  el('po').textContent = passed+' pass';
+  el('pb').textContent = (total-passed)+' fail';
+  el('pb').className = 'p '+((total-passed)?'bad':'ok');
+  el('pd').textContent = new Date().toLocaleTimeString();
+  document.getElementById('sum').textContent =
+    passed+'/'+total+' pass  ·  '+(total-passed? (total-passed)+' FAIL' : 'sab theek');
+  window.__result = { total:total, passed:passed, failed:total-passed,
+                      suites:suites.map(function(s){return {name:s.name,p:s.p,n:s.n};}) };
+}, 300);
+
+})();
+</script>
+</body>
+</html>

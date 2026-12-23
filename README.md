@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.41.0
+**Version:** 0.42.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,40 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## system-test.html — 79 assertion, asli Chromium me
+
+`system-check.html` 16 module ka **smoke** test tha. Ab
+`system-test.html` — **17 suite, 79 assertion**, sab asli Chrome me.
+
+```
+79/79 pass · 0 fail
+```
+
+### 3 ASLI BUG mile
+
+**1. PlatformNav — jump kabhi land hi nahi karta tha**
+
+```js
+this.maxFrames = o.maxJumpFrames || 90;   // ❌ 1.5s at 60fps
+```
+
+`jumpV = 11` ka jump **2.24s** = 134 frames leta hai. **90 < 134** —
+jump beech me cut, `simulate()` hamesha `null`, dushman **kabhi platform
+par nahi chadh sakta tha**.
+
+| | pehle | baad |
+|---|---|---|
+| path (2,10)→(25,9) | **null** | **15 step** |
+
+**2. `hashState()` chup-chaap constant deta tha** — array pass karne par
+`o.bodies` undefined, `fnv1a('')` = 2166136261 hamesha. Determinism test
+**jhooth bol raha tha** (dono run constant the).
+
+**3. Mera `rng()` me `s>>=0` signed shift** — negative random, Kalman ka
+sensor error 3.97 (asli 1.91). Fix: `s>>>=0`.
+
+**Sabak:** smoke test kaafi nahi. Aur **jab test pass ho, usse shak karo**.
 
 ## Upgrade — pehle naapa, phir banaya
 

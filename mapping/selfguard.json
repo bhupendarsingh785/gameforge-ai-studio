@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "18369ce4106c191f6027852c4f98f67eeb15226ac48b63ae38bc2ffb16ebf00d",
-  "size": 46257
+  "sha": "5f6e12bff57088bd110dcdf6eccdbcc63ffbf0c8ebe0ef2a82dd1f6b4357fff8",
+  "size": 47278
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -76,8 +76,8 @@
   "size": 10406
  },
  "engine/ai/platform_nav.js": {
-  "sha": "e15aa5de177cb444783654795a82b7d5c823d19181e905ad7554618a73d47067",
-  "size": 7194
+  "sha": "78f4344bf21d5055a00a8395365606616728f6dbafddc590525a802adc53a365",
+  "size": 7650
  },
  "engine/ai/posegraph.js": {
   "sha": "13041f32d3ac2fa08d4983592315e660526ea98d21fa23ed1076a7f063db4978",
@@ -112,8 +112,8 @@
   "size": 7104
  },
  "engine/determinism.js": {
-  "sha": "a602b76b2f7c51712b1f560189ec33560c258e9eb9536bb6eb3d0a4b9a6633e1",
-  "size": 6742
+  "sha": "fa8f6448ae04ce2a032b442bb07289dbc728933b62056b9446d2f3a1d48a329a",
+  "size": 7035
  },
  "engine/ecs/ecs.js": {
   "sha": "7ecdbb5aadf34a1441ee2775aeef54a454a2122fe5b3ef6622884a39700c889b",
@@ -262,6 +262,10 @@
  "knowledge/browser-suite.md": {
   "sha": "3e301fcf7ba205f5322879a3bdf3b2088037fdd3e320aacd0050f3785f5237ab",
   "size": 3105
+ },
+ "knowledge/deep-check.md": {
+  "sha": "dab64855012b98833a48e4378b6854022d82d004464056a41bbb426d1761929c",
+  "size": 3237
  },
  "knowledge/ekf-slam.md": {
   "sha": "b35778c296bbcd54e5b568e16ff9ca99056a7a1d4729ce8c3b3e9d3241239f72",
@@ -480,8 +484,8 @@
   "size": 3875
  },
  "tools/audit.py": {
-  "sha": "4634038838d4c1efedf9f3f2b2a2311de4af8ae7c93b0a68a055dc8d87688294",
-  "size": 11450
+  "sha": "4c8d745c99aa481c3a25f419445dcb1242404974849f2a6e7b600f0ff2d6dbb3",
+  "size": 12142
  },
  "tools/ghcollect.py": {
   "sha": "57016f36be751c247826f7e722d2f05351db97da91bfc6abdeb50f68f7c109aa",

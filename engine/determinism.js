@@ -61,7 +61,11 @@
    */
   function hashState(o) {
     var parts = [];
-    var bodies = (o && o.bodies) || [];
+    // FOOTGUN FIX — agar seedha array diya jaye to use bodies maano.
+    // Pehle `o.bodies` undefined hota tha, parts khaali rehta, aur
+    // fnv1a('') hamesha wahi constant (2166136261) deta tha — chup-chaap
+    // galat "deterministic" result. Test ne pakda.
+    var bodies = Array.isArray(o) ? o : ((o && o.bodies) || []);
     for (var i = 0; i < bodies.length; i++) {
       var b = bodies[i];
       if (!b) continue;

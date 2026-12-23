@@ -114,6 +114,20 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     else:
         out.append(("asli browser me game", NOT_TESTED, "SKIP_BROWSER=1"))
 
+    # DEEP CHECK — system-test.html, 79 assertion asli browser me
+    if os.environ.get("SKIP_BROWSER") != "1":
+        rc, o = run(["node", "tools/deep_check.js"], 220)
+        if rc == 0:
+            n = o.count("✅") if o else 0
+            out.append(("deep check (79 assertion)", PASS, f"{n} suite pass"))
+        elif rc == 2:
+            out.append(("deep check (79 assertion)", NOT_TESTED, "chromium nahi"))
+        else:
+            bad = [l.strip() for l in (o or "").splitlines() if "❌" in l]
+            out.append(("deep check (79 assertion)", FAIL, bad[0][:44] if bad else "fail"))
+    else:
+        out.append(("deep check (79 assertion)", NOT_TESTED, "SKIP_BROWSER=1"))
+
     # browser MATRIX — cross-browser + slow net/CPU + audio
     if os.environ.get("SKIP_BROWSER") != "1":
         rc, o = run(["node", "tools/browser_matrix.js", "--page", "games/demo/index.html",

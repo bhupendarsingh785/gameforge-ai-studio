@@ -38,7 +38,15 @@
     this.maxFall = o.maxFall || 18;
     this.cell = o.cell || 1;
     this.dt = 1 / 60;
-    this.maxFrames = o.maxJumpFrames || 90;
+    // BUG tha: maxFrames default 90 (1.5s at 60fps). Par jumpV=11 ka jump
+    // 2*11/9.81 = 2.24s leta hai = 134 frames. Isliye simulate() hamesha
+    // null deta tha — jump beech me cut ho jaata, PlatformNav koi jump
+    // link hi nahi bana pata, aur pathfinding har jump par fail hota tha.
+    // Fix: flight time se compute, margin ke saath.
+    var _dt = o.dt || (1 / 60);
+    var _jv = o.jumpV || 11;
+    this.maxFrames = o.maxJumpFrames ||
+      (Math.ceil((2 * _jv / 9.81) / _dt) + 30);
   }
 
   PlatformNav.prototype.solid = function (x, y) {

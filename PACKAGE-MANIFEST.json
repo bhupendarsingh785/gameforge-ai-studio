@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
   "version": "0.41.0",
-  "file_count": 155,
+  "file_count": 158,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -79,6 +79,7 @@
     "knowledge/broadphase-jps.md",
     "knowledge/browser-matrix.md",
     "knowledge/browser-suite.md",
+    "knowledge/deep-check.md",
     "knowledge/ekf-slam.md",
     "knowledge/github-collected/INDEX.md",
     "knowledge/github-collected/github-2026-12-22.json",
@@ -102,6 +103,7 @@
     "real-img.json",
     "schemas/game-project.schema.json",
     "system-check.html",
+    "system-test.html",
     "tests/test_advanced.js",
     "tests/test_anim_steer.js",
     "tests/test_association.js",
@@ -148,6 +150,7 @@
     "tools/browser_matrix.js",
     "tools/browser_suite.js",
     "tools/browser_test.js",
+    "tools/deep_check.js",
     "tools/ghcollect.py",
     "tools/hashcore.py",
     "tools/intelligence_map.py",
