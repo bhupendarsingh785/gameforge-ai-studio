@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "5f6e12bff57088bd110dcdf6eccdbcc63ffbf0c8ebe0ef2a82dd1f6b4357fff8",
-  "size": 47278
+  "sha": "4fd5d5d82548bd4b03a1c4c8ba24e19836e2968b8824718a6cdc8b9554115de5",
+  "size": 50215
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -56,16 +56,16 @@
   "size": 778
  },
  "engine/ai/brain.js": {
-  "sha": "1403d88d20e779cd46024f47f60895bcdb2d4389ff725f219da9e62f9e72fdc3",
-  "size": 3937
+  "sha": "703289c3958d38a47e38474f294158379577fc91c486d75bf2546a097cd138f3",
+  "size": 4391
  },
  "engine/ai/jps.js": {
   "sha": "105bf323d790c8a78a5af338714a2fb19865b4605cc9a33021a9586f427f9854",
   "size": 9468
  },
  "engine/ai/kalman.js": {
-  "sha": "aab1df6b9580d9bf0d06425a7df671e71d70c8817c27ba099a2ebb93673d3cda",
-  "size": 5622
+  "sha": "9e79067757788757b3f8f246d53ead74fbd2fe6a9403fa639e08e287a942084c",
+  "size": 6419
  },
  "engine/ai/pathfind.js": {
   "sha": "2b5c9cd767bda1fc1b1b7aeed92bdac513de5e649047bf134d1a5b652e710f10",
@@ -124,8 +124,8 @@
   "size": 11362
  },
  "engine/physics.js": {
-  "sha": "6ebfe4f9068f79ec9e90912945ef9a62e85e2b6433b461a791c6acc578cb5c76",
-  "size": 6773
+  "sha": "d634bb8f2b92a2f5cf3825c5f3c72242b119491220bb9f1df9ac763b34e61289",
+  "size": 7073
  },
  "engine/proptest.js": {
   "sha": "11d4054fa286b0791b8fd7d93eff75af2bd0e518e43ca5c98d3bf51c317c782f",
@@ -136,8 +136,8 @@
   "size": 2176
  },
  "engine/spatial.js": {
-  "sha": "59cd9d3fd9e2659e4e864da710bf60c4bd13c727e020f185c58b221b8e869f11",
-  "size": 3460
+  "sha": "52c619c20a96ee5d707699d80eeb591a5b068a6dde5dc6a362796822ca560ef4",
+  "size": 3885
  },
  "engine/sprite.js": {
   "sha": "8c55965fd731526b1a45ec41b455a187537c39af7d73761bd4625acfd987de5c",
@@ -271,6 +271,10 @@
   "sha": "b35778c296bbcd54e5b568e16ff9ca99056a7a1d4729ce8c3b3e9d3241239f72",
   "size": 2564
  },
+ "knowledge/fuzz-soak-coverage.md": {
+  "sha": "5b99d01a5039ecdc421c62b53411a04d2be963794a07c7a189a65740fe36ee00",
+  "size": 3204
+ },
  "knowledge/github-synthesis.md": {
   "sha": "ff6487ab6fafaacd4e19b8f12c84e155e259096f1f4d3bf7e68f86e88bc6fa15",
   "size": 5506
@@ -312,12 +316,20 @@
   "size": 3297
  },
  "package.json": {
-  "sha": "fda6be032c5ea3b65dad1da190cb748f95dd3a042ee02c2b8cc972d3a8f4ed7d",
-  "size": 1924
+  "sha": "dba85e2792ab877315340728214fcd6ef8a8ffd976231b676c48ef148689a5d3",
+  "size": 2103
  },
  "schemas/game-project.schema.json": {
   "sha": "04b16a34cd60c924ffc881ff31e93ceadb7f07f04b0905c5f8893af5c839dc14",
   "size": 1364
+ },
+ "tests/fuzz.js": {
+  "sha": "7daa821a55cb1138fe3a644ae1abcd776b42d131343bc3daf3698cdc8496874d",
+  "size": 10214
+ },
+ "tests/soak.js": {
+  "sha": "bbb531c69d0e235e07a189ed9186797d21e9161d1c2793612c0357a8055282e5",
+  "size": 6162
  },
  "tests/test_advanced.js": {
   "sha": "0fa714fb77b283505223b63e1f7b226ef0da284bbb23037666ed4a9e4ddb7acf",
@@ -338,6 +350,10 @@
  "tests/test_broadphase.js": {
   "sha": "f610d44fdeb0fed8e648bc578f8254143a7211d1f1f1cb804ccc4f0d03d91d2b",
   "size": 3212
+ },
+ "tests/test_coverage_gaps.js": {
+  "sha": "5e00cfd1a77633bfc61049a64a5c60cbdf8fbb2167202ce18c3fb6a531934c22",
+  "size": 4745
  },
  "tests/test_crossplatform.js": {
   "sha": "81cd21a33aeb007fc252f0f2597add30261fe00449ff568fe18e24381e37cee1",
@@ -484,8 +500,16 @@
   "size": 3875
  },
  "tools/audit.py": {
-  "sha": "4c8d745c99aa481c3a25f419445dcb1242404974849f2a6e7b600f0ff2d6dbb3",
-  "size": 12142
+  "sha": "66b530accc0a6c965d4645f875c2fe0d00910f167d10ee6ba7c2c8e5b210366e",
+  "size": 13275
+ },
+ "tools/coverage.py": {
+  "sha": "b47df33e8ae842c824b61ef5baaad9bc2bd8116b99bd179c92a262c4fa4335d0",
+  "size": 2834
+ },
+ "tools/coverage_check.py": {
+  "sha": "ed68881e2111bba54f06bdd157bd1cb84398a63ccd274196f8d454fdaedd4ee8",
+  "size": 1039
  },
  "tools/ghcollect.py": {
   "sha": "57016f36be751c247826f7e722d2f05351db97da91bfc6abdeb50f68f7c109aa",
@@ -496,8 +520,8 @@
   "size": 2786
  },
  "tools/intelligence_map.py": {
-  "sha": "ad62dc9ed03a9d7a3dc56a6e3eb72073ea5a0ee0949b5057babe6d97fa36f1e1",
-  "size": 9591
+  "sha": "d60cc423864e4df030fc192ddb0d01b40719c798fd06f993ea4a9476845c7689",
+  "size": 9807
  },
  "tools/knowledge_graph.py": {
   "sha": "7b7ec71c5127376d2d941f26e4bf1eb60490c9af88ef263ad39064b35464775c",

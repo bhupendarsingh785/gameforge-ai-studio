@@ -51,6 +51,20 @@
 
   /** Update — sensor reading aayi. */
   Kalman1D.prototype.update = function (z) {
+    // STATE GUARD PEHLE — warna `z` guard `this.x` (jo NaN hai) return
+    // kar deta tha aur NaN bahar chala jaata. Fuzz ne pakda.
+    if (!isFinite(this.x) || !isFinite(this.p)) {
+      this.x = isFinite(this.x) ? this.x : 0;
+      this.p = isFinite(this.p) && this.p > 0 ? this.p : 1;
+      this.recovered = (this.recovered || 0) + 1;
+    }
+    // INPUT GUARD — z non-finite aaye to state mat chhedo
+    if (!isFinite(z)) { this.rejected = (this.rejected || 0) + 1; return this.x; }
+    // q aur r bhi guard karo — non-finite ya negative se p bigadta hai
+    if (!isFinite(this.q) || this.q < 0) this.q = 0;
+    if (!isFinite(this.r) || this.r <= 0) this.r = 1;
+    // p ko finite aur positive rakho — warna gain NaN ho jaata hai
+    if (!isFinite(this.p) || this.p <= 0) this.p = 1;
     // K = P / (P + R)
     var k = this.p / (this.p + this.r);
     this.x = this.x + k * (z - this.x);

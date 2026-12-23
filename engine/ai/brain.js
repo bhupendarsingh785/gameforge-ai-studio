@@ -64,11 +64,18 @@
       patrol: {
         enter: function (b) { b.blackboard.dir = b.blackboard.dir || 1; },
         update: function (b, dt) {
-          b.blackboard.vx = speed * b.blackboard.dir;
-          if (sees(b)) { b.change('chase'); return; }
+          // BUG tha: vx PEHLE compute hota tha, dir reversal BAAD me.
+          // Isliye reversal wale frame par vx purani direction ka rehta,
+          // aur hitWall agle frame phir true — dir har frame palat ta,
+          // vx kabhi negative nahi hota, aur dushman deewar par HAMESHA
+          // atka rehta (naapa: x=30.3 par frozen).
+          // Fix: pehle palto, phir vx nikalo.
           if (b.blackboard.hitWall) {
-            b.blackboard.dir = -b.blackboard.dir;      // palat jao
+            b.blackboard.dir = -(b.blackboard.dir || 1);
+            b.blackboard.hitWall = false;      // ek hi baar palto
           }
+          b.blackboard.vx = speed * (b.blackboard.dir || 1);
+          if (sees(b)) { b.change('chase'); return; }
         }
       },
       chase: {

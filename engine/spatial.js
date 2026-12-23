@@ -29,6 +29,17 @@
     }
     var x0 = Math.floor(b.x / c), x1 = Math.floor((b.x + b.w) / c);
     var y0 = Math.floor(b.y / c), y1 = Math.floor((b.y + b.h) / c);
+
+    // FLOAT PRECISION GUARD — 1e300 jaise value par `x + 1 === x` ho jaata
+    // hai (float precision khatam), isliye `for (x = x0; x <= x1; x++)`
+    // KABHI khatam nahi hota -> OOM crash. Fuzz test ne pakda.
+    // Hadd: cell index ±1e6 se bahar ho to usse clamp karo.
+    var LIM = 1e6;
+    if (Math.abs(x0) > LIM || Math.abs(x1) > LIM ||
+        Math.abs(y0) > LIM || Math.abs(y1) > LIM) {
+      return [];
+    }
+
     // hadd — ek cheez bahut badi ho to poora grid na bhar de
     var MAX_CELLS = 4096;
     if ((x1 - x0 + 1) * (y1 - y0 + 1) > MAX_CELLS) {

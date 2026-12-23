@@ -133,6 +133,13 @@
       }
       this.vy = 0;
     }
+  
+    // OUTPUT GUARD — fuzz test me 165/2000 case me non-finite bacha
+    // (dt=Infinity ya solid me NaN ho to). Aakhri me phir se check.
+    if (!isFinite(this.x)) this.x = 0;
+    if (!isFinite(this.y)) this.y = 0;
+    if (!isFinite(this.vx)) this.vx = 0;
+    if (!isFinite(this.vy)) this.vy = 0;
   };
 
   /**
@@ -143,8 +150,7 @@
    * raha ho. Bina half-step ke jump height tick rate se badalti hai:
    *   30 Hz -> 1.437 m, 240 Hz -> 1.579 m (target 1.60)
    * Wajah: "gravity jodo, phir move karo" v0*dt/2 se kam peak deta hai.
-   */
-  Body.prototype.move = function (dt, solids, hash) {
+   */Body.prototype.move = function (dt, solids, hash) {
     if (!isFinite(this.x) || !isFinite(this.y) ||
         !isFinite(this.vx) || !isFinite(this.vy)) {
       this.x = isFinite(this.x) ? this.x : 0;

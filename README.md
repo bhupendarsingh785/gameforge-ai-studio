@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.42.0
+**Version:** 0.44.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,91 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Fuzz + soak + coverage — 5 aur asli bug
+
+### 1. Fuzz — 3000 random inputs
+
+`NaN`, `±Infinity`, `1e300`, `MAX_SAFE_INTEGER` har module par.
+
+**a) Spatial hash OOM** — `1e300` par `x + 1 === x` (float precision
+khatam) → `for (x = x0; x <= x1; x++)` **kabhi khatam nahi hota** → heap
+out of memory. Fix: cell index ±1e6 se bahar ho to skip.
+
+**b) Physics non-finite 165/2000** · **c) Kalman 247/2000** (q/r guard
+nahi + **guard order galat** — `z` guard pehle chalta aur NaN `x` return
+karta). Fix ke baad **0/3000**.
+
+### 2. Soak — 3 min simulated (10800 tick)
+
+**a) Enemy patrol deewar par hamesha atka:**
+```js
+b.blackboard.vx = speed * b.blackboard.dir;   // pehle vx
+if (b.blackboard.hitWall) b.blackboard.dir = -dir;   // baad me dir
+```
+**Order galat** — reversal wale frame par `vx` purani direction ka rehta,
+`hitWall` phir true, `dir` har frame palat ta, **`vx` kabhi negative nahi
+hota**. Naapa: x=30.3 par frozen. Fix ke baad x=30.00 → 26.94.
+
+**b) Map ke kinaron par deewar nahi** — koi bhi bahar gir sakta tha.
+
+### 3. Coverage — **84%**
+
+**Mera coverage script khud galat tha:** V8 ranges **nested** hote hain.
+Bahar wale function range se gina → **100% jhooth**. Sahi: **innermost
+range** per line.
+
+```
+pehle (galat): 100%   →   sahi: 61% (fuzz) → 84% (sab test)
+```
+
+`test_coverage_gaps.js` (27 assertion): physics 62→71%, ECS 21→92%.
+
+## Fuzz + soak + coverage — teen naye test
+
+### 1. Fuzz — random inputs se crash dhoondho
+
+`tests/fuzz.js` — 3000 iteration, har module par **nasty values**
+(`NaN`, `±Infinity`, `1e300`, `Number.MAX_SAFE_INTEGER`, khaali string).
+
+**3 asli bug mile:**
+
+**a) Spatial hash OOM crash** — `1e300` par `x + 1 === x` ho jaata hai
+(float precision khatam), isliye `for (x = x0; x <= x1; x++)` **kabhi
+khatam nahi hota** → heap out of memory. Fix: cell index ±1e6 se bahar
+ho to skip.
+
+**b) Physics non-finite** — 165/2000 case me NaN/Infinity bach raha tha.
+Fix: step ke aakhir me output guard.
+
+**c) Kalman non-finite** — 247/2000. Do bug: `q`/`r` ka guard nahi tha,
+aur **guard ka order galat** tha (`z` guard pehle chalta tha aur NaN `x`
+return kar deta tha). Fix ke baad **0/3000**.
+
+### 2. Soak — 3 min simulated (10800 tick)
+
+```
+✅ koi NaN nahi           ✅ koi out-of-bounds nahi
+✅ player zinda raha       ✅ memory leak nahi (+0.7 MB)
+✅ hash badalte hain       ✅ pathfinding 38/38
+✅ 122,727 tick/s
+```
+
+**Asli gap mila:** map ke kinaron par **deewar nahi** thi — koi bhi
+entity bahar gir sakta tha. Fix: kinaron par `#` joda.
+
+### 3. Coverage — **84%**
+
+`tools/coverage_check.py` — V8 coverage, **innermost range** se (pehle
+bahar wale range se 100% dikha raha tha, jo galat tha).
+
+```
+TOTAL  3387 lines  2831 hit  84%
+```
+
+`test_coverage_gaps.js` (27 assertion) ne physics 62%→71%, ECS 21%→92%
+kiya — `nearbySolids`, `Camera.setBounds`, `jumpVelocity`, `timeToApex`,
+`Loop` double-start sab cover hue.
 
 ## system-test.html — 79 assertion, asli Chromium me
 

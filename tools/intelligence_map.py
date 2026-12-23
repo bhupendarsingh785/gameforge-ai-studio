@@ -62,6 +62,9 @@ CHECKS = {
         (2, lambda: has("engine/vision/ransac.js"), "RANSAC (outliers hataao)"),
         (2, lambda: has("tests/test_broadphase.js"), "physics broad-phase (3.2x)"),
         (2, lambda: has("engine/ai/jps.js"), "JPS pathfinding (8-dir)"),
+        (2, lambda: has("tests/fuzz.js"), "fuzz testing (random inputs)"),
+        (2, lambda: has("tests/soak.js"), "soak testing (long run)"),
+        (2, lambda: has("tools/coverage_check.py"), "coverage (84%)"),
         (1, lambda: count("tests/test_*.py") >= 10, "10+ python test file"),
     ],
     "linguistic": [

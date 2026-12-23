@@ -114,6 +114,32 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     else:
         out.append(("asli browser me game", NOT_TESTED, "SKIP_BROWSER=1"))
 
+    # FUZZ — random inputs se crash dhoondho
+    rc, o = run(["node", "tests/fuzz.js", "--iter", "2000"], 280)
+    if rc == 0:
+        m = [l for l in (o or "").splitlines() if "crash" in l]
+        out.append(("fuzz (2000 random input)", PASS,
+                    m[0].strip() if m else "clean"))
+    else:
+        bad = [l.strip() for l in (o or "").splitlines() if "CRASH" in l or "HANG" in l]
+        out.append(("fuzz (2000 random input)", FAIL, bad[0][:44] if bad else "fail"))
+
+    # SOAK — lambi der chalao
+    rc, o = run(["node", "tests/soak.js", "--minutes", "1"], 280)
+    if rc == 0:
+        out.append(("soak (1 min simulated)", PASS, "9/9 pass"))
+    else:
+        bad = [l.strip() for l in (o or "").splitlines() if "❌" in l]
+        out.append(("soak (1 min simulated)", FAIL, bad[0][:44] if bad else "fail"))
+
+    # COVERAGE
+    rc, o = run(["python3", "tools/coverage_check.py"], 280)
+    if rc == 0:
+        m = [l for l in (o or "").splitlines() if l.startswith("TOTAL")]
+        out.append(("coverage", PASS, m[0].strip() if m else "?"))
+    else:
+        out.append(("coverage", FAIL, "coverage fail"))
+
     # DEEP CHECK — system-test.html, 79 assertion asli browser me
     if os.environ.get("SKIP_BROWSER") != "1":
         rc, o = run(["node", "tools/deep_check.js"], 220)

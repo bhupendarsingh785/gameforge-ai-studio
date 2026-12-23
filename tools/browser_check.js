@@ -93,12 +93,15 @@ const arg = (n, d) => { const i = process.argv.indexOf(n);
   check('hunter ne plan banaya', h && h.plan !== null, h ? String(h.plan) : '-');
 
   // 7. coin collect hota hai? (8 second khelo)
+  // JUMP HOLD lamba chahiye — 110ms ka tap 1-tile pit se bahar nahi nikalta
+  // (naapa: short tap par player x=19.45 par atak jaata hai). 400ms hold
+  // se variable-height jump poora milta hai.
   await page.keyboard.down('ArrowRight');
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 8; i++) {
     await page.keyboard.down('Space');
-    await new Promise(r => setTimeout(r, 110));
+    await new Promise(r => setTimeout(r, 400));
     await page.keyboard.up('Space');
-    await new Promise(r => setTimeout(r, 700));
+    await new Promise(r => setTimeout(r, 500));
   }
   await page.keyboard.up('ArrowRight');
   const hud2 = await page.evaluate(() => window.__game.hud);
