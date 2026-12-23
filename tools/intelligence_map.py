@@ -60,6 +60,8 @@ CHECKS = {
         (2, lambda: has("engine/vision/features.js"), "visual features (Harris+BRIEF)"),
         (2, lambda: has("engine/vision/triangulate.js"), "triangulation (2D->3D, DLT)"),
         (2, lambda: has("engine/vision/ransac.js"), "RANSAC (outliers hataao)"),
+        (2, lambda: has("tests/test_broadphase.js"), "physics broad-phase (3.2x)"),
+        (2, lambda: has("engine/ai/jps.js"), "JPS pathfinding (8-dir)"),
         (1, lambda: count("tests/test_*.py") >= 10, "10+ python test file"),
     ],
     "linguistic": [

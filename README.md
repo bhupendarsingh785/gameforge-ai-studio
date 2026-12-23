@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.40.0
+**Version:** 0.41.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,45 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Upgrade — pehle naapa, phir banaya
+
+**Profile (200 body, 500 solid, per frame):**
+
+| kaam | samay |
+|---|---|
+| spatial build | 0.623 ms |
+| **physics step** | **1.536 ms** ← sabse bada |
+| feel (50) | 0.421 ms |
+
+### 1. Physics broad-phase — 3.2-4.1× tez
+
+`Body.step()` har solid par linear scan karta tha — **200 × 500 = 1 lakh
+check per frame**, chahe body kisi ek kone me ho.
+
+```js
+Body.prototype.nearbySolids = function (hash) { ... }  // sirf paas ke
+```
+
+| | samay |
+|---|---|
+| linear scan | **1.136 ms** |
+| spatial hash | **0.279 ms** |
+
+**Correctness:** result bilkul same (1e-6 tak) — test se verify.
+
+### 2. JPS — 1.25×, par **platformer ke liye galat**
+
+**Harabor & Grastien, IJCAI 2011.** Maine pehle **JPS-4** likha — open grid
+par **path hi nahi mila**. Kyunki 4-dir me har node par turn ho sakta hai,
+pruning benefit zero. **Original JPS 8-directional hai.**
+
+JPS-8 chala (1.25×), par woh **diagonal movement** deta hai — platformer me
+gravity hai, diagonal nahi. Isliye A* hi game ka default hai; JPS
+`engine/ai/jps.js` me top-down/strategy games ke liye available hai.
+
+**Sabak:** pehle naapo, phir upgrade karo. JPS 1.25× deta hai galat
+semantics ke saath; broad-phase 3.2× deta hai **exactly same** result ke saath.
 
 ## browser_matrix.js — cross-browser + slow net/CPU + audio
 

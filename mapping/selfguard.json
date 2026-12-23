@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "9a38a24fa649a06e99be5b31b288f12619475bc14254db648bd9eca5fb25e53b",
-  "size": 44992
+  "sha": "18369ce4106c191f6027852c4f98f67eeb15226ac48b63ae38bc2ffb16ebf00d",
+  "size": 46257
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -58,6 +58,10 @@
  "engine/ai/brain.js": {
   "sha": "1403d88d20e779cd46024f47f60895bcdb2d4389ff725f219da9e62f9e72fdc3",
   "size": 3937
+ },
+ "engine/ai/jps.js": {
+  "sha": "105bf323d790c8a78a5af338714a2fb19865b4605cc9a33021a9586f427f9854",
+  "size": 9468
  },
  "engine/ai/kalman.js": {
   "sha": "aab1df6b9580d9bf0d06425a7df671e71d70c8817c27ba099a2ebb93673d3cda",
@@ -120,8 +124,8 @@
   "size": 11362
  },
  "engine/physics.js": {
-  "sha": "2d2274f1e1b39e13a653b86f653aa117a1af390fbe07abbf0e57b6dec2db8546",
-  "size": 5610
+  "sha": "6ebfe4f9068f79ec9e90912945ef9a62e85e2b6433b461a791c6acc578cb5c76",
+  "size": 6773
  },
  "engine/proptest.js": {
   "sha": "11d4054fa286b0791b8fd7d93eff75af2bd0e518e43ca5c98d3bf51c317c782f",
@@ -247,6 +251,10 @@
   "sha": "6e8b230cd7ab575903da8e6a94c06e97dbfbc31db6e23b416815a79ba7c5fddb",
   "size": 2301
  },
+ "knowledge/broadphase-jps.md": {
+  "sha": "2a46f998a1b149f021da7f7ef181d499109abf8b56b1a08e9259ed2f42e7a3f6",
+  "size": 3211
+ },
  "knowledge/browser-matrix.md": {
   "sha": "5688561854c21907358018987a397b243332b8ad889d03a70d5ccde6004887dc",
   "size": 3476
@@ -300,7 +308,7 @@
   "size": 3297
  },
  "package.json": {
-  "sha": "d22b450f35ec9a304bbc5b713e248fb222c9f6dcada750672c240fab9f043c44",
+  "sha": "fda6be032c5ea3b65dad1da190cb748f95dd3a042ee02c2b8cc972d3a8f4ed7d",
   "size": 1924
  },
  "schemas/game-project.schema.json": {
@@ -322,6 +330,10 @@
  "tests/test_audio.js": {
   "sha": "72739f9f86e60533138560e1803c267b8960006e5c11e5cd8fe41d620454160a",
   "size": 2219
+ },
+ "tests/test_broadphase.js": {
+  "sha": "f610d44fdeb0fed8e648bc578f8254143a7211d1f1f1cb804ccc4f0d03d91d2b",
+  "size": 3212
  },
  "tests/test_crossplatform.js": {
   "sha": "81cd21a33aeb007fc252f0f2597add30261fe00449ff568fe18e24381e37cee1",
@@ -468,8 +480,8 @@
   "size": 3875
  },
  "tools/audit.py": {
-  "sha": "8d04d5ec5c1bdd4e08972a88197ad7fa53fb45279a46b1b973e3e5946e209743",
-  "size": 11431
+  "sha": "4634038838d4c1efedf9f3f2b2a2311de4af8ae7c93b0a68a055dc8d87688294",
+  "size": 11450
  },
  "tools/ghcollect.py": {
   "sha": "57016f36be751c247826f7e722d2f05351db97da91bfc6abdeb50f68f7c109aa",
@@ -480,8 +492,8 @@
   "size": 2786
  },
  "tools/intelligence_map.py": {
-  "sha": "ab2a2ad97d99f888c91efb38a6f89f290f5675ea3ea0fb3e79f90b136e8455dc",
-  "size": 9434
+  "sha": "ad62dc9ed03a9d7a3dc56a6e3eb72073ea5a0ee0949b5057babe6d97fa36f1e1",
+  "size": 9591
  },
  "tools/knowledge_graph.py": {
   "sha": "7b7ec71c5127376d2d941f26e4bf1eb60490c9af88ef263ad39064b35464775c",

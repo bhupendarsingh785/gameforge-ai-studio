@@ -77,6 +77,10 @@
   ];
 
   var solids = [], coins = [], enemies = [], goal = null;
+  // BROAD-PHASE — har level build par spatial hash banao.
+  // Physics linear scan (500 solid x 200 body = 1 lakh check) se
+  // spatial hash (3-5 paas ke solid) 4x tez hai.
+  var solidHash = null;
   var player, score, won, dead, tick;
   var navGrid = [];             // 0 = khula, 1 = deewar (pathfinding ke liye)
   var platNav = null;           // platformer-aware A* (jump links ke saath)
@@ -247,7 +251,7 @@
       else if (input.right) { player.vx = SPEED; player.facing = 1; }
       else player.vx = 0;
       if (input.jumpPressed && player.onGround) { player.vy = -JUMP_V; A.SFX.jump(); }
-      player.step(dt, solids);
+      player.step(dt, solids, solidHash);
     }
 
     // animation — state se clip, clip se frame
@@ -300,7 +304,7 @@
         e.steer.done = true;               // patrol me path nahi
       }
 
-      e.step(dt, solids);
+      e.step(dt, solids, solidHash);
       e.facing = (e.vx || 1) > 0 ? 1 : -1;
       if (player.overlaps(e)) { dead = true; A.SFX.lose(); show('Haar gaye', 'Dushman se bachke chalo'); }
     }

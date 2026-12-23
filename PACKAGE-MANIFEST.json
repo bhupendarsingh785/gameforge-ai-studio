@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
-  "version": "0.37.0",
-  "file_count": 152,
+  "version": "0.41.0",
+  "file_count": 155,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -25,6 +25,7 @@
     "docs/ROADMAP.md",
     "docs/UPSTREAM_INTEGRATION_POLICY.md",
     "engine/ai/brain.js",
+    "engine/ai/jps.js",
     "engine/ai/kalman.js",
     "engine/ai/pathfind.js",
     "engine/ai/planner.js",
@@ -75,6 +76,7 @@
     "knowledge/apni-suraksha.md",
     "knowledge/asli-browser-test.md",
     "knowledge/asli-photo-test.md",
+    "knowledge/broadphase-jps.md",
     "knowledge/browser-matrix.md",
     "knowledge/browser-suite.md",
     "knowledge/ekf-slam.md",
@@ -104,6 +106,7 @@
     "tests/test_anim_steer.js",
     "tests/test_association.js",
     "tests/test_audio.js",
+    "tests/test_broadphase.js",
     "tests/test_crossplatform.js",
     "tests/test_determinism.js",
     "tests/test_extended_pipeline.py",
