@@ -270,7 +270,6 @@
         }
 
         // JtOmega (3 x 6)
-        var JtO = Z3();
         // pehle JtOmega = info * J  (3x6) -> hum alag karte hain
         // JtOmega = info * J  (3 x 6)
         // BUG tha: inner loop `c < 3` tha, par state 6 dimension ka hai.
@@ -392,7 +391,6 @@
 
     // R_z^T * R_i^T   (2x2)
     // R_i^T = [[ci, si], [-si, ci]] ; R_z^T = [[cz, sz], [-sz, cz]]
-    var r00 = cz * ci - sz * si;      // cz*ci + sz*(-si)... careful
     // matrix multiply: R_z^T (2x2) * R_i^T (2x2)
     // R_z^T = [[cz, sz], [-sz, cz]]
     // R_i^T = [[ci, si], [-si, ci]]

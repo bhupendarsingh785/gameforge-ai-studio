@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "31f8fdefed055a63e5a0598ed6efdc38185f1582d34046cd91bbeeb560c973ea",
-  "size": 51523
+  "sha": "087ed05cd177b38c5e836426b1af7bcb1013706d5360878afa17b84f23f73143",
+  "size": 53822
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -72,16 +72,16 @@
   "size": 4438
  },
  "engine/ai/planner.js": {
-  "sha": "1cc1ce55ee50ff4d9ee0ff6eab4838df1ddac8bfac53c35f35832bec88b67f52",
-  "size": 10406
+  "sha": "7fcf6c50be5e3f0ca073ed8a1bffab634ac842b132f7b9f497f7d6e5cd415bd2",
+  "size": 10385
  },
  "engine/ai/platform_nav.js": {
   "sha": "78f4344bf21d5055a00a8395365606616728f6dbafddc590525a802adc53a365",
   "size": 7650
  },
  "engine/ai/posegraph.js": {
-  "sha": "13041f32d3ac2fa08d4983592315e660526ea98d21fa23ed1076a7f063db4978",
-  "size": 18980
+  "sha": "fea32f689267ee803016ea3dbe8619f69dfc893b3eefb67e036a6f380d098749",
+  "size": 18887
  },
  "engine/ai/slam.js": {
   "sha": "20b0054696fc5797c5ff78943c7db7b400c700f376a3c7cdc9f7b8e709f81d00",
@@ -120,8 +120,8 @@
   "size": 3484
  },
  "engine/feel.js": {
-  "sha": "ee3191560930177e864bda3127028f01467f838144450a661f60c00a0eb7e971",
-  "size": 11362
+  "sha": "3ea73e275a598bf4917ed5e97c730f9fcfb0ec0141c94dcd2fec94025875ba0d",
+  "size": 11292
  },
  "engine/physics.js": {
   "sha": "d634bb8f2b92a2f5cf3825c5f3c72242b119491220bb9f1df9ac763b34e61289",
@@ -136,8 +136,8 @@
   "size": 2176
  },
  "engine/spatial.js": {
-  "sha": "52c619c20a96ee5d707699d80eeb591a5b068a6dde5dc6a362796822ca560ef4",
-  "size": 3885
+  "sha": "fedb867aab6d9e6f06e418bb27cc58683fe21d972e4a313e253b9d99778670d9",
+  "size": 3864
  },
  "engine/sprite.js": {
   "sha": "8c55965fd731526b1a45ec41b455a187537c39af7d73761bd4625acfd987de5c",
@@ -267,6 +267,10 @@
   "sha": "dab64855012b98833a48e4378b6854022d82d004464056a41bbb426d1761929c",
   "size": 3237
  },
+ "knowledge/deepscan-truthcheck.md": {
+  "sha": "713272894128c6e6fc7b0f2a340deaf0b8274fc55c2493e969406b0bbb7befa0",
+  "size": 3004
+ },
  "knowledge/ekf-slam.md": {
   "sha": "b35778c296bbcd54e5b568e16ff9ca99056a7a1d4729ce8c3b3e9d3241239f72",
   "size": 2564
@@ -320,8 +324,8 @@
   "size": 3297
  },
  "package.json": {
-  "sha": "7d4835c901154bccbe8814ecbcc02ee0ceb42dcc235a97f29fdb463943656fac",
-  "size": 2189
+  "sha": "8fb8afdfd5f6335984cdbb3bfe9bd620a964a6b8f366c64efe8810c9cf854a22",
+  "size": 2277
  },
  "schemas/game-project.schema.json": {
   "sha": "04b16a34cd60c924ffc881ff31e93ceadb7f07f04b0905c5f8893af5c839dc14",
@@ -352,8 +356,8 @@
   "size": 2219
  },
  "tests/test_broadphase.js": {
-  "sha": "f610d44fdeb0fed8e648bc578f8254143a7211d1f1f1cb804ccc4f0d03d91d2b",
-  "size": 3212
+  "sha": "a34d2623dfcb9507534730e87b0be0fe4031195537baa246a1f25e7d07b38e3d",
+  "size": 3236
  },
  "tests/test_coverage_gaps.js": {
   "sha": "289c938ff395b4ef8f4e6a2b76fd6f24589164871d5b6c5a130140f17bf30df1",
@@ -504,8 +508,8 @@
   "size": 3875
  },
  "tools/audit.py": {
-  "sha": "468ab5fba0c97088d0b884e3c68ff0108bb5fef72b2b6093ce5da2858bbeaadd",
-  "size": 14225
+  "sha": "0d8fed2098fe87897c93c3694a34514bef119faae4f4456a487d43feef6ff029",
+  "size": 15017
  },
  "tools/coverage.py": {
   "sha": "b47df33e8ae842c824b61ef5baaad9bc2bd8116b99bd179c92a262c4fa4335d0",

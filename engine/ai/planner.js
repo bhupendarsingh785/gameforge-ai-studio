@@ -138,7 +138,6 @@
    */
   Planner.prototype.plan = function (start, goal) {
     if (start.goalMet(goal)) return [];
-    var self = this;
     var open = [{ state: start, plan: [], cost: 0, h: heuristic(start, goal) }];
     var seen = {};
     seen[start.key()] = 0;

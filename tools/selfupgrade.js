@@ -27,8 +27,6 @@ const fs = require('fs');
 const CHROME = ['/usr/local/bin/chromium', '/usr/local/bin/google-chrome',
                 '/usr/local/bin/google-chrome-stable', '/usr/bin/chromium',
                 '/usr/bin/google-chrome'].find(p => fs.existsSync(p));
-const arg = (n, d) => { const i = process.argv.indexOf(n);
-  return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : d; };
 const flag = (n) => process.argv.includes(n);
 const ROOT = process.cwd();
 const MAPDIR = path.join(ROOT, 'mapping');

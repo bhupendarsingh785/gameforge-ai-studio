@@ -329,8 +329,7 @@ const NET = {
       const names = Object.keys(window.GFAudio.SFX);
       for (const n of names.slice(0, 6)) {
         try {
-          const before = performance.now();
-          window.GFAudio.SFX[n]();
+            window.GFAudio.SFX[n]();
           out.tried.push(n);
           await new Promise(r => setTimeout(r, 120));
           const buf = new Float32Array(an.fftSize);

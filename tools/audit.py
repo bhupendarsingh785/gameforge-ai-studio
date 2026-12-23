@@ -132,6 +132,24 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
         bad = [l.strip() for l in (o or "").splitlines() if "❌" in l]
         out.append(("soak (1 min simulated)", FAIL, bad[0][:44] if bad else "fail"))
 
+    # DEEPSCAN — har file, adhura code
+    rc, o = run(["node", "tools/deepscan.js"], 200)
+    m = [l for l in (o or "").splitlines() if "error ·" in l]
+    if m:
+        e = int(m[0].split("error")[0].strip())
+        out.append(("deepscan (adhura code)", PASS if e == 0 else FAIL, m[0].strip()))
+    else:
+        out.append(("deepscan (adhura code)", NOT_TESTED, "nahi chala"))
+
+    # TRUTHCHECK — docs sach bolte hain?
+    rc, o = run(["node", "tools/truthcheck.js"], 290)
+    m = [l for l in (o or "").splitlines() if "sach ·" in l]
+    if m:
+        f = int(m[0].split("·")[1].replace("jhooth", "").strip())
+        out.append(("truthcheck (docs sach)", PASS if f == 0 else FAIL, m[0].strip()))
+    else:
+        out.append(("truthcheck (docs sach)", NOT_TESTED, "nahi chala"))
+
     # MUTATION — test asli me pakadte hain?
     rc, o = run(["node", "tools/mutate.js", "--max", "6"], 280)
     m = [l for l in (o or "").splitlines() if "MUTATION SCORE" in l]

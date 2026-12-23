@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
-  "version": "0.45.0",
-  "file_count": 167,
+  "version": "0.46.0",
+  "file_count": 170,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -80,6 +80,7 @@
     "knowledge/browser-matrix.md",
     "knowledge/browser-suite.md",
     "knowledge/deep-check.md",
+    "knowledge/deepscan-truthcheck.md",
     "knowledge/ekf-slam.md",
     "knowledge/fuzz-soak-coverage.md",
     "knowledge/github-collected/INDEX.md",
@@ -158,6 +159,7 @@
     "tools/coverage.py",
     "tools/coverage_check.py",
     "tools/deep_check.js",
+    "tools/deepscan.js",
     "tools/ghcollect.py",
     "tools/hashcore.py",
     "tools/intelligence_map.py",
@@ -168,6 +170,7 @@
     "tools/robot_budget.py",
     "tools/selfguard.py",
     "tools/selfupgrade.js",
+    "tools/truthcheck.js",
     "tools/upgrade.py",
     "tools/verify_upstreams.py"
   ]

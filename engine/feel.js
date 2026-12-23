@@ -151,7 +151,6 @@
 
     var jumpNow = !!input.jump;
     var pressed = jumpNow && !this._prevJump;
-    var released = !jumpNow && this._prevJump;
 
     // ── coyote: sirf jab zameen par ho AUR upar na ja raha ho ──────────
     // (upar jaate waqt refresh karna double-jump de deta hai)
@@ -226,7 +225,6 @@
     // 30 Hz par 10% kam. Half-step se height HAR tick rate par same:
     //   vy += 0.5*g*dt  ->  move  ->  vy += 0.5*g*dt
     var wasGround = b.onGround;
-    var prevVy = b.vy;
     b.vy += 0.5 * g * dt;
     if (b.vy > c.maxFall) b.vy = c.maxFall;
     b.move(dt, solids);              // gravity NAHI — sirf move + collide

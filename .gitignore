@@ -13,3 +13,5 @@ examples/generated/
 mapping/mutation.json
 mapping/selfupgrade.json
 mapping/upgrade-history.json
+mapping/deepscan.json
+mapping/truthcheck.json

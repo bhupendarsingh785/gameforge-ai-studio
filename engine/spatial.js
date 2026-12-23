@@ -99,7 +99,6 @@
   /** Pair dhundo — callback sirf un jodiyon par jo takrate hain. */
   SpatialHash.prototype.eachPair = function (cb) {
     var seen = new Set();
-    var self = this;
     this.map.forEach(function (arr) {
       for (var i = 0; i < arr.length; i++) {
         for (var j = i + 1; j < arr.length; j++) {

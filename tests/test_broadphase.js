@@ -13,14 +13,14 @@ function scene() {
 
 console.log('=== CORRECTNESS — hash aur linear same result ===');
 {
-  function run(useHash) {
+  function runStep(useHash) {
     const solids = scene();
     const b = new P.Body({ x: 2, y: 0, w: 0.55, h: 1.7 });
     const sh = new S.SpatialHash(4); sh.build(solids);
     for (let k = 0; k < 200; k++) b.step(1 / 120, solids, useHash ? sh : null);
     return { x: +b.x.toFixed(6), y: +b.y.toFixed(6), g: b.onGround };
   }
-  const a = run(false), c = run(true);
+  const a = runStep(false), c = runStep(true);
   ok('y same', Math.abs(a.y - c.y) < 1e-6, a.y + ' vs ' + c.y);
   ok('onGround same', a.g === c.g, String(a.g));
   ok('x same', Math.abs(a.x - c.x) < 1e-6, a.x + ' vs ' + c.x);
@@ -28,7 +28,7 @@ console.log('=== CORRECTNESS — hash aur linear same result ===');
 
 console.log('\n=== CORRECTNESS — move() bhi ===');
 {
-  function run(useHash) {
+  function runMove(useHash) {
     const solids = scene();
     const b = new P.Body({ x: 2, y: 0, w: 0.55, h: 1.7 });
     const sh = new S.SpatialHash(4); sh.build(solids);
@@ -36,7 +36,7 @@ console.log('\n=== CORRECTNESS — move() bhi ===');
     for (let k = 0; k < 120; k++) { b.vx = 1; b.move(1 / 120, solids, useHash ? sh : null); }
     return { x: +b.x.toFixed(6), y: +b.y.toFixed(6) };
   }
-  const a = run(false), c = run(true);
+  const a = runMove(false), c = runMove(true);
   ok('move() same', Math.abs(a.x - c.x) < 1e-6 && Math.abs(a.y - c.y) < 1e-6,
      JSON.stringify(a) + ' vs ' + JSON.stringify(c));
 }

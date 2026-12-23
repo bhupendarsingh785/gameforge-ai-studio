@@ -57,7 +57,6 @@ const arg = (n, d) => { const i = process.argv.indexOf(n);
   check('game load hua', g);
 
   // 2. loop chalta hai? (fps > 0)
-  const hud0 = await page.evaluate(() => window.__game.hud);
   await new Promise(r => setTimeout(r, 700));
   const hud1 = await page.evaluate(() => window.__game.hud);
   check('loop chalta hai (fps>0)', hud1.fps > 10, hud1.fps + ' fps');

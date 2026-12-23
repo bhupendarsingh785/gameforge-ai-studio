@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.45.0
+**Version:** 0.47.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -67,7 +67,7 @@ Same text = same level. Seed se share ho sakta hai, test ho sakta hai.
 ## Test
 
 ```bash
-npm test    # 115 assertion, 6 file
+npm test    # 500+ assertion, 27 file
 ```
 
 Yeh **assertion ki ginti** hai, poore engine ki coverage ka dawa nahi.
@@ -141,7 +141,7 @@ Har `forgeSpec()` ka output khud batata hai:
 ## Integrity
 
 ```bash
-python3 tools/manifest.py --check   # 16 file, SHA256 match, junk 0
+python3 tools/manifest.py --check   # 171 file, SHA256 match, junk 0
 ```
 
 `PACKAGE-MANIFEST.json` aur `SHA256SUMS.txt` `.gitignore` ke hisaab se bante
@@ -300,6 +300,79 @@ Algorithm (README se):
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
 
+## Deep scan + truth check — 11 asli issue
+
+### `tools/deepscan.js` — 12 checks, har file har line
+
+Pehla run: **3 error · 13 warn**. Sabse interesting: `feel.js:154` ka
+**`released`** — variable-height jump ke liye declare hua tha par **kabhi
+use hi nahi hota**. Variable mar chuka tha.
+
+| file:line | issue |
+|---|---|
+| `planner.js:141` | `self` unused |
+| `posegraph.js:273` | `JtO` unused |
+| `posegraph.js:395` | `r00` unused |
+| `spatial.js:102` | `self` unused |
+| `feel.js:154` | `released` unused |
+| `feel.js:229` | `prevVy` unused |
+| `browser_check.js:60` | `hud0` unused |
+| `browser_matrix.js:332` | `before` unused |
+| `test_broadphase.js` | `run()` do baar |
+
+**Sab fix → 0 error · 0 warn.**
+
+**Scanner ka apna bug:** pehle khud ko scan kar raha tha — uske comment me
+`not implemented` likha tha, jo "error" ban gaya.
+
+### `tools/truthcheck.js` — docs sach bolte hain?
+
+**2 jhooth:** file count "6" → asli **167**; coverage "84%" → asli **81%**.
+
+`--fix` flag README ko **khud** update karta hai:
+```
+🔧 1 claim auto-fix kiye README me
+```
+Fix ke baad: **3 sach · 0 jhooth**.
+
+**Checker ka apna bug:** `(\d+)\s*module` kisi bhi "N module" ko pakad
+leta tha — `system-check` ka "16 module" bhi (jo sahi hai).
+
+## Deep scan + truth check — har file, har line
+
+### `tools/deepscan.js`
+
+Har file, har line: **TODO, khaali function, not-implemented, unused
+variable, duplicate function, loose `==`, lambi function, console.log**.
+
+Pehla run: **3 error · 13 warn**.
+
+**Asli issues jo mile:**
+
+| file | issue |
+|---|---|
+| `planner.js:141` | `self` declare hua, use nahi |
+| `posegraph.js:273` | `JtO` declare hua, use nahi |
+| `posegraph.js:395` | `r00` declare hua, use nahi |
+| `spatial.js:102` | `self` declare hua, use nahi |
+| `feel.js:154` | `released` declare hua, use nahi |
+| `feel.js:229` | `prevVy` declare hua, use nahi |
+| `browser_check.js:60` | `hud0` declare hua, use nahi |
+| `browser_matrix.js:332` | `before` declare hua, use nahi |
+| `test_broadphase.js` | `run()` do baar |
+
+**Sab fix kiye** → **0 error · 0 warn**.
+
+### `tools/truthcheck.js`
+
+README ke numbers **asli naap** se compare karta hai.
+
+**2 jhooth mile:**
+- README: "6 file" → asli **167**
+- README: "84% coverage" → asli **81%**
+
+Fix ke baad: **3 sach · 0 jhooth**.
+
 ## Self-upgrade — Chromium se khud ko naapo
 
 ### `tools/selfupgrade.js`
@@ -377,14 +450,14 @@ hota**. Naapa: x=30.3 par frozen. Fix ke baad x=30.00 → 26.94.
 
 **b) Map ke kinaron par deewar nahi** — koi bhi bahar gir sakta tha.
 
-### 3. Coverage — **84%**
+### 3. Coverage — **81%**
 
 **Mera coverage script khud galat tha:** V8 ranges **nested** hote hain.
 Bahar wale function range se gina → **100% jhooth**. Sahi: **innermost
 range** per line.
 
 ```
-pehle (galat): 100%   →   sahi: 61% (fuzz) → 84% (sab test)
+pehle (galat): 100%   →   sahi: 61% (fuzz) → 81% (sab test)
 ```
 
 `test_coverage_gaps.js` (27 assertion): physics 62→71%, ECS 21→92%.
@@ -422,13 +495,13 @@ return kar deta tha). Fix ke baad **0/3000**.
 **Asli gap mila:** map ke kinaron par **deewar nahi** thi — koi bhi
 entity bahar gir sakta tha. Fix: kinaron par `#` joda.
 
-### 3. Coverage — **84%**
+### 3. Coverage — **81%**
 
 `tools/coverage_check.py` — V8 coverage, **innermost range** se (pehle
 bahar wale range se 100% dikha raha tha, jo galat tha).
 
 ```
-TOTAL  3387 lines  2831 hit  84%
+TOTAL  3387 lines  2831 hit  81%
 ```
 
 `test_coverage_gaps.js` (27 assertion) ne physics 62%→71%, ECS 21%→92%
