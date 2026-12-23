@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.34.0
+**Version:** 0.35.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,36 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Scale pyramid + RANSAC — asli photo ab kaam karta hai
+
+```
+pyramid:  15% → 40%      RANSAC:  40% → 100%
+```
+
+**Research:** Rublee 2011 (ORB pyramid), Fischler & Bolles 1981 (RANSAC).
+
+**ASLI BUG — global sort pyramid bekaar kar raha tha:**
+
+```js
+out.sort((a,b) => b.score - a.score);   // ❌ score cross-scale comparable nahi
+```
+
+```
+pehle: 199/200 keypoints octave 0 par   → pyramid bekaar
+baad:   50/50/50/50                     → pyramid kaam karta hai
+```
+
+Per-level quota + round-robin se fix.
+
+**RANSAC asli photo par:**
+
+```
+raw:    48 matches, 19 sahi (40%)
+RANSAC: 17 inliers, 17 sahi (100%)   ← 31 outliers hataye
+```
+
+Robot Lab me **6th panel** — pyramid + RANSAC live dikhta hai.
 
 ## Asli photo par test — sach kya nikla
 

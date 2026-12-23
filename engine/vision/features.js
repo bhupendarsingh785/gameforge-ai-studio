@@ -234,6 +234,102 @@
     return out;
   }
 
+  // ── SCALE PYRAMID ─────────────────────────────────────────────────
+  /**
+   * Asli photo test se pata chala: 9% scale change par match 46% -> 15%.
+   * **BRIEF scale-invariant nahi hai.**
+   *
+   * ORB ka hal: image pyramid. Har level 1.2x chhota. Har level par
+   * corner detect karo, phir original coordinates me wapas laao.
+   *
+   *   level 0: 1.0x     level 1: 1/1.2    level 2: 1/1.44 ...
+   *
+   * Descriptor usi level par nikalta hai jahan corner mila — isliye
+   * har corner apne **apne scale** par describe hota hai. Isse 9% scale
+   * change bhi pakda jaata hai.
+   *
+   * @param {Uint8Array} pixels RGBA
+   * @param {number} w, h
+   * @param {number} scale  factor (< 1)
+   * @returns {{pixels, w, h}}
+   */
+  function downscale(pixels, w, h, scale) {
+    var nw = Math.max(1, Math.round(w * scale));
+    var nh = Math.max(1, Math.round(h * scale));
+    var out = new Uint8Array(nw * nh * 4);
+    for (var y = 0; y < nh; y++) {
+      var sy = Math.min(h - 1, Math.floor(y / scale));
+      for (var x = 0; x < nw; x++) {
+        var sx = Math.min(w - 1, Math.floor(x / scale));
+        var si = (sy * w + sx) * 4;
+        var di = (y * nw + x) * 4;
+        out[di] = pixels[si]; out[di + 1] = pixels[si + 1];
+        out[di + 2] = pixels[si + 2]; out[di + 3] = pixels[si + 3];
+      }
+    }
+    return { pixels: out, w: nw, h: nh };
+  }
+
+  /**
+   * MULTI-SCALE detect + describe.
+   *
+   * @param {object} o {levels, scaleFactor, maxCorners, threshold, ...}
+   * @returns {Array} keypoints — sab ORIGINAL coordinates me, `octave` ke saath
+   */
+  function detectMultiScale(pixels, w, h, o) {
+    o = o || {};
+    var levels = o.levels === undefined ? 4 : o.levels;
+    var sf = o.scaleFactor === undefined ? 1.2 : o.scaleFactor;
+    var maxC = o.maxCorners === undefined ? 200 : o.maxCorners;
+    // har level par proportional corners — bada level zyada
+    var out = [];
+
+    var cur = { pixels: pixels, w: w, h: h };
+    for (var lv = 0; lv < levels; lv++) {
+      if (cur.w < 32 || cur.h < 32) break;
+      var perLevel = Math.max(10, Math.round(maxC * (1 / (1 + lv * 0.4))));
+      var kps = detectAndDescribe(cur.pixels, cur.w, cur.h, {
+        maxCorners: perLevel,
+        threshold: o.threshold,
+        k: o.k, radius: o.radius, spread: o.spread,
+        orientation: o.orientation, channels: 4,
+        pairs: o.pairs, patchRadius: o.patchRadius
+      });
+      // wapas original coordinates me
+      var inv = Math.pow(sf, lv);
+      for (var i = 0; i < kps.length; i++) {
+        kps[i].x *= inv;
+        kps[i].y *= inv;
+        kps[i].octave = lv;
+        kps[i].kpScale = inv;        // is corner ka scale
+        out.push(kps[i]);
+      }
+      cur = downscale(cur.pixels, cur.w, cur.h, 1 / sf);
+    }
+    // BUG tha: global sort by score kar raha tha — par score alag scale
+    // par COMPARABLE nahi hai. Level 0 ke saare corners jeet jaate the
+    // (199/200 octave 0 par), pyramid bekaar ho jaata tha.
+    // Fix: har level se quota, phir interleave (round-robin).
+    var byLevel = {};
+    for (var j = 0; j < out.length; j++) {
+      var lv2 = out[j].octave;
+      if (!byLevel[lv2]) byLevel[lv2] = [];
+      byLevel[lv2].push(out[j]);
+    }
+    for (var k3 in byLevel) byLevel[k3].sort(function (a, b) { return b.score - a.score; });
+    var merged = [];
+    var keys2 = Object.keys(byLevel).map(Number).sort(function (a, b) { return a - b; });
+    var added = true;
+    while (added && merged.length < maxC) {
+      added = false;
+      for (var ki = 0; ki < keys2.length && merged.length < maxC; ki++) {
+        var arr = byLevel[keys2[ki]];
+        if (arr && arr.length) { merged.push(arr.shift()); added = true; }
+      }
+    }
+    return merged;
+  }
+
   /** Hamming distance — do descriptor kitne alag. */
   function hamming(a, b) {
     var d = 0;
@@ -278,6 +374,9 @@
     o = o || {};
     var maxDist = o.maxDist === undefined ? 64 : o.maxDist;
     var ratio = o.ratio === undefined ? 0.8 : o.ratio;
+    // SCALE PRIOR — agar dono keypoint ke paas kpScale hai, to alag scale
+    // wale match ko thoda dand do. Isse galat scale wale match girte hain.
+    var scaleTol = o.scaleTol === undefined ? 2.2 : o.scaleTol;
     var out = [];
     for (var i = 0; i < fa.length; i++) {
       var best = -1, bestD = 1e9, secondD = 1e9;
@@ -287,6 +386,11 @@
         else if (d < secondD) secondD = d;
       }
       if (best < 0 || bestD > maxDist) continue;
+      // scale check
+      if (scaleTol > 0 && fa[i].kpScale && fb[best].kpScale) {
+        var sr = fa[i].kpScale / fb[best].kpScale;
+        if (sr > scaleTol || sr < 1 / scaleTol) continue;
+      }
       // ratio test — ambiguous match chhod do
       if (secondD < 1e9 && bestD > ratio * secondD) continue;
       out.push({ a: i, b: best, dist: bestD });
@@ -295,6 +399,7 @@
   }
 
   var api = { gray: gray, gradients: gradients, harris: harris,
+              downscale: downscale, detectMultiScale: detectMultiScale,
               icAngle: icAngle, brief: brief, hamming: hamming, match: match,
               detectAndDescribe: detectAndDescribe, makePairs: makePairs };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

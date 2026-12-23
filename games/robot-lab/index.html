@@ -48,6 +48,12 @@
   </div>
 
   <div class="card">
+    <h2>6. Pyramid + RANSAC — asli photo matching</h2>
+    <canvas id="c6" width="300" height="220"></canvas>
+    <div class="stat" id="s6">…</div>
+  </div>
+
+  <div class="card">
     <h2>5. Viseme — Hindi se mouth shape</h2>
     <canvas id="c5" width="300" height="220"></canvas>
     <div class="stat" id="s5">…</div>
@@ -61,11 +67,12 @@
 <script src="../../engine/vision/features.js"></script>
 <script src="../../engine/vision/triangulate.js"></script>
 <script src="../../engine/viseme.js"></script>
+<script src="../../engine/vision/ransac.js"></script>
 <script>
 (function () {
   'use strict';
   var K = window.GFKalman, S = window.GFSLAM, PG = window.GFPoseGraph,
-      F = window.GFFeatures, T = window.GFTriangulate, V = window.GFViseme;
+      F = window.GFFeatures, T = window.GFTriangulate, V = window.GFViseme, RS = window.GFRansac;
 
   function rng(seed) { var s = seed >>> 0 || 1;
     return function () { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5;
@@ -293,6 +300,71 @@
     }
     stat('s4', '24 point · 3D error <b>' + err.toFixed(4) + ' m</b> · '
          + '<span class="ok">' + (err < 0.01 ? 'exact' : 'approx') + '</span>');
+  })();
+
+  // ── 6. PYRAMID + RANSAC ─────────────────────────────────────────
+  (function pyramidDemo() {
+    var cv = document.getElementById('c6'), g = cv.getContext('2d');
+    if (!F || !RS) { stat('s6', '<span class="bad">features/ransac load nahi</span>'); return; }
+    var w = 150, h = 110;
+    var r = rng(3);
+    function scene(scale) {
+      var px = new Uint8Array(w * h * 4);
+      for (var i = 0; i < w * h; i++) { var v = 20 + r() * 30;
+        px[i*4]=v; px[i*4+1]=v; px[i*4+2]=v; px[i*4+3]=255; }
+      var boxes = [[12,12],[55,18],[100,14],[20,62],[70,70],[110,78]];
+      for (var b = 0; b < boxes.length; b++) {
+        var bx = Math.round(boxes[b][0] * scale), by = Math.round(boxes[b][1] * scale);
+        var s2 = Math.round(16 * scale);
+        for (var y = by; y < by + s2 && y < h; y++)
+          for (var x = bx; x < bx + s2 && x < w; x++) {
+            var i2 = (y * w + x) * 4;
+            var vv = ((Math.floor((x - bx) / 3) + Math.floor((y - by) / 3)) % 2) ? 235 : 55;
+            px[i2]=vv; px[i2+1]=vv; px[i2+2]=vv;
+          }
+      }
+      return px;
+    }
+    var A = scene(1.0), B = scene(1.18);
+    var ka = F.detectMultiScale(A, w, h, { maxCorners: 140, threshold: 3e3 });
+    var kb = F.detectMultiScale(B, w, h, { maxCorners: 140, threshold: 3e3 });
+    var m = F.match(ka, kb, { maxDist: 64, ratio: 0.8 });
+
+    // A upar, B neeche — matches lines
+    g.clearRect(0, 0, 300, 220);
+    var ia = g.createImageData(w, h); ia.data.set(A); g.putImageData(ia, 5, 5);
+    var ib = g.createImageData(w, h); ib.data.set(B); g.putImageData(ib, 145, 105);
+
+    var pairs = m.map(function (mm) {
+      return { x1: ka[mm.a].x, y1: ka[mm.a].y, x2: kb[mm.b].x, y2: kb[mm.b].y };
+    });
+    var res = pairs.length ? RS.ransac(pairs, { threshold: 5 }) : null;
+
+    // raw matches — laal
+    g.strokeStyle = 'rgba(248,81,73,0.35)'; g.lineWidth = 1;
+    for (var q = 0; q < pairs.length; q++) {
+      g.beginPath(); g.moveTo(5 + pairs[q].x1, 5 + pairs[q].y1);
+      g.lineTo(145 + pairs[q].x2, 105 + pairs[q].y2); g.stroke();
+    }
+    // RANSAC inliers — hara
+    if (res) {
+      g.strokeStyle = '#3fb950'; g.lineWidth = 1.4;
+      for (var k = 0; k < res.inliers.length; k++) {
+        var p2 = pairs[res.inliers[k]];
+        g.beginPath(); g.moveTo(5 + p2.x1, 5 + p2.y1);
+        g.lineTo(145 + p2.x2, 105 + p2.y2); g.stroke();
+        g.fillStyle = '#3fb950';
+        g.beginPath(); g.arc(5 + p2.x1, 5 + p2.y1, 2, 0, 7); g.fill();
+        g.beginPath(); g.arc(145 + p2.x2, 105 + p2.y2, 2, 0, 7); g.fill();
+      }
+    }
+    var oct = {};
+    for (var o = 0; o < ka.length; o++) oct[ka[o].octave] = (oct[ka[o].octave] || 0) + 1;
+    stat('s6', 'A <b>' + ka.length + '</b> kp (oct ' + JSON.stringify(oct)
+         + ') · raw matches <b>' + m.length + '</b>'
+         + (res ? ' · RANSAC <b>' + res.inliers.length + '</b> inlier, '
+            + res.outlierCount + ' out' : '')
+         + (res && res.model ? ' · scale <b>' + res.model.scale.toFixed(3) + '</b>' : ''));
   })();
 
   // ── 5. VISEME ───────────────────────────────────────────────────
