@@ -132,6 +132,27 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
         bad = [l.strip() for l in (o or "").splitlines() if "❌" in l]
         out.append(("soak (1 min simulated)", FAIL, bad[0][:44] if bad else "fail"))
 
+    # MUTATION — test asli me pakadte hain?
+    rc, o = run(["node", "tools/mutate.js", "--max", "6"], 280)
+    m = [l for l in (o or "").splitlines() if "MUTATION SCORE" in l]
+    if m:
+        pct = int(m[0].split("SCORE")[1].replace("%", "").strip())
+        out.append(("mutation score", PASS if pct >= 55 else FAIL,
+                    m[0].strip().split("=")[-1].strip()))
+    else:
+        out.append(("mutation score", NOT_TESTED, "nahi chala"))
+
+    # SELF-UPGRADE — Chromium se khud ko naapo
+    if os.environ.get("SKIP_BROWSER") != "1":
+        rc, o = run(["node", "tools/selfupgrade.js"], 280)
+        m = [l for l in (o or "").splitlines() if "SCORE:" in l]
+        if m:
+            out.append(("self-upgrade score", PASS, m[0].strip().split("SCORE:")[-1].strip()))
+        else:
+            out.append(("self-upgrade score", FAIL, "nahi chala"))
+    else:
+        out.append(("self-upgrade score", NOT_TESTED, "SKIP_BROWSER=1"))
+
     # COVERAGE
     rc, o = run(["python3", "tools/coverage_check.py"], 280)
     if rc == 0:

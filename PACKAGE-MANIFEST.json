@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
-  "version": "0.43.0",
-  "file_count": 164,
+  "version": "0.45.0",
+  "file_count": 167,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -90,6 +90,7 @@
     "knowledge/robust-sparse-visual.md",
     "knowledge/sab-browser.md",
     "knowledge/scale-pyramid-ransac.md",
+    "knowledge/selfupgrade.md",
     "knowledge/slam-association.md",
     "knowledge/system-check-page.md",
     "knowledge/triangulation.md",
@@ -162,9 +163,11 @@
     "tools/intelligence_map.py",
     "tools/knowledge_graph.py",
     "tools/manifest.py",
+    "tools/mutate.js",
     "tools/page_check.js",
     "tools/robot_budget.py",
     "tools/selfguard.py",
+    "tools/selfupgrade.js",
     "tools/upgrade.py",
     "tools/verify_upstreams.py"
   ]

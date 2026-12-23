@@ -117,6 +117,149 @@ console.log('\n=== Input (DOM ke bina) ===');
   ok('_keys bana', typeof inp._keys === 'object');
 }
 
+console.log('\n=== MUTATION KILLERS — exact values ===');
+{
+  // Box.right() — mutation `+` -> `-` ko pakadta hai
+  const b = new P.Box(10, 20, 3, 4);
+  ok('right() = x + w', b.right() === 13, String(b.right()));
+  ok('bottom() = y + h', b.bottom && b.bottom() === 24, b.bottom ? String(b.bottom()) : 'n/a');
+
+  // overlap boundary — `>` -> `>=` ko pakadta hai
+  const a1 = new P.Box(0, 0, 2, 2);
+  const touching = new P.Box(2, 0, 2, 2);   // bilkul kinare par
+  ok('touching overlap NAHI', a1.overlaps(touching) === false, String(a1.overlaps(touching)));
+  const inside = new P.Box(1, 1, 2, 2);
+  ok('andar wala overlap HAAN', a1.overlaps(inside) === true, String(a1.overlaps(inside)));
+  const corner = new P.Box(1.9, 1.9, 2, 2);
+  ok('corner overlap HAAN', a1.overlaps(corner) === true, String(a1.overlaps(corner)));
+
+  // penetration — `-` -> `+` ko pakadta hai
+  const pen = a1.penetration(inside);
+  ok('penetration.x sahi', Math.abs(pen.x - 1) < 1e-9, String(pen.x));
+  ok('penetration.y sahi', Math.abs(pen.y - 1) < 1e-9, String(pen.y));
+
+  // Body defaults — `||` -> `&&` ko pakadta hai
+  const bd = new P.Body({});
+  ok('default x = 0', bd.x === 0, String(bd.x));
+  ok('default y = 0', bd.y === 0, String(bd.y));
+  ok('default w = 0.6', bd.w === 0.6, String(bd.w));
+  ok('default h = 1.7', bd.h === 1.7, String(bd.h));
+
+  // solid default — `!==` -> `===` ko pakadta hai
+  const bd2 = new P.Body({ x: 1 });
+  ok('solid default true', bd2.solid === true, String(bd2.solid));
+  const bd3 = new P.Body({ x: 1, solid: false });
+  ok('solid false respect', bd3.solid === false, String(bd3.solid));
+}
+
+console.log('\n=== KALMAN MUTATION KILLERS ===');
+{
+  const K = require('../engine/ai/kalman.js');
+  // constructor defaults — `=== undefined ? 0 : o.x` mutation ko pakadta
+  const k0 = new K.Kalman1D({});
+  ok('default x = 0', k0.x === 0, String(k0.x));
+  ok('default p = 1', k0.p === 1, String(k0.p));
+  const kx = new K.Kalman1D({ x: 5, p: 2 });
+  ok('x respect', kx.x === 5, String(kx.x));
+  ok('p respect', kx.p === 2, String(kx.p));
+  // x=0 explicitly diya to 0 hi rahe (undefined check)
+  const kz = new K.Kalman1D({ x: 0 });
+  ok('x=0 respect', kz.x === 0, String(kz.x));
+
+  // q guard — `q < 0` mutation ko pakadta
+  const kq = new K.Kalman1D({ q: -5 });
+  kq.update(1);
+  ok('negative q -> 0', kq.q === 0, String(kq.q));
+  const kq2 = new K.Kalman1D({ q: 0 });
+  kq2.update(1);
+  ok('q=0 valid', kq2.q === 0, String(kq2.q));
+
+  // r guard — `r <= 0` mutation ko pakadta
+  const kr = new K.Kalman1D({ r: 0 });
+  kr.update(1);
+  ok('r=0 -> 1', kr.r === 1, String(kr.r));
+  const kr2 = new K.Kalman1D({ r: -3 });
+  kr2.update(1);
+  ok('negative r -> 1', kr2.r === 1, String(kr2.r));
+  const kr3 = new K.Kalman1D({ r: 4 });
+  kr3.update(1);
+  ok('r=4 valid', kr3.r === 4, String(kr3.r));
+
+  // p guard
+  const kp = new K.Kalman1D({ p: 0 });
+  kp.update(1);
+  ok('p=0 -> 1', kp.p > 0, String(kp.p));
+
+  // update asli kaam karta hai
+  const ku = new K.Kalman1D({ x: 0, p: 1, q: 0.01, r: 4 });
+  ku.update(10);
+  ok('update x badhaya', ku.x > 0 && ku.x < 10, ku.x.toFixed(2));
+  ok('update p ghata', ku.p < 1, ku.p.toFixed(3));
+
+  // predict
+  if (ku.predict) {
+    const before = ku.x;
+    ku.predict(1.0, 0.1);
+    ok('predict aage badhaya', ku.x !== before, ku.x.toFixed(2));
+  }
+}
+
+console.log('\n=== PLANNER MUTATION KILLERS ===');
+{
+  const PL = require('../engine/ai/planner.js');
+  // Action.risk default — `=== undefined ? 0` mutation ko pakadta
+  const a0 = new PL.Action('x', { p: 1 }, { q: 1 });
+  ok('risk default 0', a0.risk === 0, String(a0.risk));
+  const a1 = new PL.Action('x', { p: 1 }, { q: 1 }, { risk: 0.5 });
+  ok('risk respect', a1.risk === 0.5, String(a1.risk));
+
+  // value floor 0.05 — `< 0.05` mutation ko pakadta
+  const a2 = new PL.Action('y', { p: 1 }, { q: 1 });
+  a2.value = 0.001;
+  a2.learn(false, 0, 1);            // bahut fail
+  ok('value floor 0.05', a2.value >= 0.05, a2.value.toFixed(3));
+
+  // maxDepth — `>= maxDepth` mutation ko pakadta
+  const acts = [
+    new PL.Action('s1', { a: 1 }, { b: 1 }, { cost: 1 }),
+    new PL.Action('s2', { b: 1 }, { c: 1 }, { cost: 1 }),
+    new PL.Action('s3', { c: 1 }, { d: 1 }, { cost: 1 }),
+    new PL.Action('s4', { d: 1 }, { e: 1 }, { cost: 1 })
+  ];
+  const pl1 = new PL.Planner(acts, { maxDepth: 2 });
+  const p1 = pl1.plan(new PL.State({ a: 1, b: 0, c: 0, d: 0, e: 0 }), { e: 1 });
+  ok('maxDepth 2 me 4-step nahi', p1 === null || p1.length <= 2,
+     p1 ? p1.length + ' step' : 'null');
+  const pl2 = new PL.Planner(acts, { maxDepth: 6 });
+  const p2 = pl2.plan(new PL.State({ a: 1, b: 0, c: 0, d: 0, e: 0 }), { e: 1 });
+  ok('maxDepth 6 me 4-step mila', p2 && p2.length === 4, p2 ? p2.length + ' step' : 'null');
+
+  // maxNodes — `expanded < maxNodes` mutation ko pakadta
+  const pl3 = new PL.Planner(acts, { maxNodes: 1 });
+  const p3 = pl3.plan(new PL.State({ a: 1, b: 0, c: 0, d: 0, e: 0 }), { e: 1 });
+  ok('maxNodes 1 me plan nahi', p3 === null, p3 ? p3.length + ' step' : 'null');
+
+  // State.key deterministic — keys sort honi chahiye
+  const s1 = new PL.State({ b: 1, a: 0 });
+  const s2 = new PL.State({ a: 0, b: 1 });
+  ok('state key same (order alag)', s1.key() === s2.key(), s1.key());
+  const s3 = new PL.State({ a: 1, b: 0 });
+  ok('state key alag (value alag)', s1.key() !== s3.key());
+
+  // Brain planIndex — `>= plan_.length` mutation ko pakadta
+  const br = new PL.Brain(acts, { alpha: 0.3 });
+  br.setGoal({ e: 1 });
+  const st = new PL.State({ a: 1, b: 0, c: 0, d: 0, e: 0 });
+  const first = br.next(st);
+  ok('brain pehla action', first && first.name === 's1', first ? first.name : 'null');
+  br.report(true);
+  // state update karo — action ka effect lagao, warna precondition
+  // check (jo maine cache bug ke liye joda) replan kar dega
+  const st2 = st.apply({ b: 1 });
+  const second = br.next(st2);
+  ok('report ke baad agla', second && second.name === 's2', second ? second.name : 'null');
+}
+
 console.log('\n' + '='.repeat(48));
 console.log(`${pass}/${pass + fail} pass`);
 process.exit(fail ? 1 : 0);

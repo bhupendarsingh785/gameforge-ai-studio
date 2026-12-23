@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.44.0
+**Version:** 0.45.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,56 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Self-upgrade — Chromium se khud ko naapo
+
+### `tools/selfupgrade.js`
+
+Chromium kholo, har page chalao, har suite ka score naapo, kamzori
+dhoondho, **upgrade plan** likho, rate track karo.
+
+```
+-- pages --
+  ✅ demo           60 fps      ✅ robot-lab      6 panel
+  ✅ system-check   16 module   ✅ system-test    79/79
+  perf: 60 fps, p95 17.3ms, 0 long
+```
+
+### ASLI SABAK — 100/100 jhooth tha
+
+Pehla run: **SCORE 100/100**. Sab pass. **Par iska matlab yeh nahi ki
+test kuch pakadte hain.**
+
+### `tools/mutate.js` — mutation testing
+
+**DeMillo, Lipton, Sayward 1978.** Code todo, dekho test pakadta hai kya.
+
+```
+23/72 mutant killed = 32%
+```
+
+**Mere test 68% mutations nahi pakadte the.**
+
+**Do bug mera mutator me:**
+1. **Comments me bhi mutate** ho raha tha — code nahi hai, test pakad
+   hi nahi sakta. Sirf score giraata tha.
+2. **Global cap** — aakhri 3 files ko **0 mutant** mila (0/0 = bekaar).
+
+**Killer tests likhe** — exact values, boundaries:
+```
+Box.right() === 13          touching overlap === false
+penetration.x === 1         Body default w === 0.6
+solid default === true      Kalman negative q -> 0
+```
+
+**32% → 56%** · Kalman 15→80%, physics 80%.
+
+### Score ab honest
+
+```
+pehle: 100/100  (mutation include nahi tha)
+ab:     87/100  (mutation 56%, weight 30%)
+```
 
 ## Fuzz + soak + coverage — 5 aur asli bug
 

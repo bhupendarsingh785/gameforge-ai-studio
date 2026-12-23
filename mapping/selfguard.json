@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "4fd5d5d82548bd4b03a1c4c8ba24e19836e2968b8824718a6cdc8b9554115de5",
-  "size": 50215
+  "sha": "31f8fdefed055a63e5a0598ed6efdc38185f1582d34046cd91bbeeb560c973ea",
+  "size": 51523
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -299,6 +299,10 @@
   "sha": "fac35bb99239dab84c38c2b2a46a1dcdc52c2372b128e99cf9d8bdb132bcfa73",
   "size": 2485
  },
+ "knowledge/selfupgrade.md": {
+  "sha": "70d69e5a067ec94a787e5e08b49b4549c065eb2dd036ed3b26ca57b29204d247",
+  "size": 3657
+ },
  "knowledge/slam-association.md": {
   "sha": "9a7726f370610d6f87423174b59e4c82d67b05b524f3f0e5990a3c9b04e28eac",
   "size": 2976
@@ -316,8 +320,8 @@
   "size": 3297
  },
  "package.json": {
-  "sha": "dba85e2792ab877315340728214fcd6ef8a8ffd976231b676c48ef148689a5d3",
-  "size": 2103
+  "sha": "7d4835c901154bccbe8814ecbcc02ee0ceb42dcc235a97f29fdb463943656fac",
+  "size": 2189
  },
  "schemas/game-project.schema.json": {
   "sha": "04b16a34cd60c924ffc881ff31e93ceadb7f07f04b0905c5f8893af5c839dc14",
@@ -352,8 +356,8 @@
   "size": 3212
  },
  "tests/test_coverage_gaps.js": {
-  "sha": "5e00cfd1a77633bfc61049a64a5c60cbdf8fbb2167202ce18c3fb6a531934c22",
-  "size": 4745
+  "sha": "289c938ff395b4ef8f4e6a2b76fd6f24589164871d5b6c5a130140f17bf30df1",
+  "size": 10698
  },
  "tests/test_crossplatform.js": {
   "sha": "81cd21a33aeb007fc252f0f2597add30261fe00449ff568fe18e24381e37cee1",
@@ -500,8 +504,8 @@
   "size": 3875
  },
  "tools/audit.py": {
-  "sha": "66b530accc0a6c965d4645f875c2fe0d00910f167d10ee6ba7c2c8e5b210366e",
-  "size": 13275
+  "sha": "468ab5fba0c97088d0b884e3c68ff0108bb5fef72b2b6093ce5da2858bbeaadd",
+  "size": 14225
  },
  "tools/coverage.py": {
   "sha": "b47df33e8ae842c824b61ef5baaad9bc2bd8116b99bd179c92a262c4fa4335d0",

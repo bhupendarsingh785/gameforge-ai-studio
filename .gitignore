@@ -10,3 +10,6 @@ dist/
 build/
 *.egg-info/
 examples/generated/
+mapping/mutation.json
+mapping/selfupgrade.json
+mapping/upgrade-history.json
