@@ -6,6 +6,8 @@
  *
  * 8 metrics: Accuracy, Reliability, Reasoning, Research Quality,
  * Risk Awareness, Efficiency, Consistency, Recovery.
+ *
+ * SIDE EFFECT: mapping/asei-decisions.json likhta hai.
  */
 'use strict';
 const fs = require('fs');

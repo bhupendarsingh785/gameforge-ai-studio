@@ -11,6 +11,8 @@
  * Yeh tool: docs ke numbers **asli naap** se compare karta hai.
  *
  *   node tools/truthcheck.js
+ *
+ * SIDE EFFECT: mapping/truthcheck.json + --fix par README.
  */
 const fs = require('fs');
 const path = require('path');

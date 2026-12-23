@@ -18,6 +18,8 @@
  *   7. **SWALLOWED ERROR**  — catch khaali, koi reason nahi — error chhup gaya
  *
  *   node tools/complete.js [--json]
+ *
+ * SIDE EFFECT: mapping/complete.json likhta hai.
  */
 'use strict';
 const fs = require('fs');

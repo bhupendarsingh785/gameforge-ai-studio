@@ -6,6 +6,8 @@
  * tha). Yeh tool sirf batata hai ki kaun sa variable const ho sakta hai.
  *
  *   node asei/astreport.js <file> [--apply]
+ *
+ * SIDE EFFECT: mapping/ me kuch nahi likhta (sirf --apply par target file).
  */
 'use strict';
 const fs = require('fs');

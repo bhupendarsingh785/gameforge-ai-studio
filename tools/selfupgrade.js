@@ -19,6 +19,8 @@
  * `mapping/upgrade-history.json` — har run ka score, rate dikhane ke liye
  *
  *   node tools/selfupgrade.js [--headless] [--json]
+ *
+ * SIDE EFFECT: mapping/selfupgrade.json likhta hai.
  */
 const puppeteer = require('puppeteer-core');
 const path = require('path');

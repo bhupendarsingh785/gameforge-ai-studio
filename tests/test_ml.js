@@ -232,6 +232,39 @@ console.log('\n=== PPO — gehra ===');
   ok('PPO khaali update null', p.update() === null);
 }
 
+console.log('\n=== RISK — features ===');
+{
+  const F = require('../engine/ml/features.js');
+  const src = 'function a(){ if(x){ for(let i=0;i<10;i++){ y++; } } }';
+  const f = F.fileFeatures(src, 'x.js', true);
+  ok('LOC gina', f.loc > 0, f.loc + '');
+  ok('functions gine', f.fns >= 1, f.fns + '');
+  ok('branches gine', f.branches > 0, f.branches + '');
+  ok('nesting gina', f.maxNesting > 0, f.maxNesting + '');
+  ok('complexity', f.complexity > 0, f.complexity + '');
+  ok('hasTest', f.hasTest === 1);
+  const v = F.toVector(f);
+  ok('vector 11', v.length === 11, v.length + '');
+  ok('vector finite', v.every(x => isFinite(x)));
+}
+
+console.log('\n=== RISK — dataset + train ===');
+{
+  const R = require('../engine/ml/risk.js');
+  const data = R.buildDataset(process.cwd());
+  ok('dataset bana', data.length > 10, data.length + ' file');
+  ok('label 0..1', data.every(d => d.label >= 0 && d.label <= 1));
+  ok('vec 11', data.every(d => d.vec.length === 11));
+
+  // chhote data par linear chunna chahiye
+  const m = R.trainAuto(data, {});
+  ok('chhote data -> linear', m.kind === 'linear', m.kind);
+  ok('MAE < 0.2', m.stats.mae < 0.2, m.stats.mae);
+  ok('rankAcc > 0.5', m.stats.rankAcc > 0.5, m.stats.rankAcc);
+  const p = m.predict(data[0].vec);
+  ok('predict 0..1', p >= 0 && p <= 1, p.toFixed(3));
+}
+
 console.log('\n' + '='.repeat(48));
 console.log(`${pass}/${pass + fail} pass`);
 process.exit(fail ? 1 : 0);

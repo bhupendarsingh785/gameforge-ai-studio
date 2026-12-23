@@ -24,6 +24,8 @@
  *  12. `var` in loop with closure
  *
  *   node tools/deepscan.js [--fix-hints]
+ *
+ * SIDE EFFECT: mapping/deepscan.json likhta hai.
  */
 const fs = require('fs');
 const path = require('path');

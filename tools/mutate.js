@@ -20,6 +20,8 @@
  * Selection". **Jia & Harman 2011** — survey of mutation testing.
  *
  *   node tools/mutate.js [--file engine/ai/kalman.js] [--max 30]
+ *
+ * SIDE EFFECT: mapping/mutation.json + source file (restore ke saath).
  */
 const { execSync } = require('child_process');
 const fs = require('fs');

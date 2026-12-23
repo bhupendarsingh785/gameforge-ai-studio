@@ -28,6 +28,8 @@
  * Yeh **fail-closed** hai: jo list me nahi, woh nahi.
  *
  *   node asei/auto.js [--json] [--quiet]
+ *
+ * SIDE EFFECT: mapping/auto-report.json likhta hai.
  */
 'use strict';
 const fs = require('fs');
@@ -53,6 +55,7 @@ const AUTO_STEPS = [
   // --max 6 rakha hai taaki auto loop 300s me rahe.
   { id: 'duplicate', cmd: 'node tools/duplicate.js --json', timeout: 150000 },
   { id: 'complete', cmd: 'node tools/complete.js --json', timeout: 150000 },
+  { id: 'risk', cmd: 'node asei/risk.js --json --top 3', timeout: 200000 },
   { id: 'testgen', cmd: 'node asei/testgen.js --json', timeout: 200000 },
   { id: 'upgrade', cmd: 'node asei/selfupgrade.js --max 6 --json', timeout: 280000 }
 ];
@@ -126,6 +129,12 @@ for (const step of AUTO_STEPS) {
       const errs = (d.findings || []).filter(f => f.sev === 'error').length;
       pass = errs === 0;
       detail = `${d.total || 0} finding, ${errs} error`;
+    } catch (e) { detail = 'parse fail'; }
+  } else if (step.id === 'risk') {
+    try {
+      const d = JSON.parse(r.out.trim() || '{}');
+      pass = (d.files || 0) > 0;
+      detail = `${d.model} MAE ${(d.stats||{}).mae}`;
     } catch (e) { detail = 'parse fail'; }
   } else if (step.id === 'testgen') {
     try {

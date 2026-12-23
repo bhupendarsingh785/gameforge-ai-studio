@@ -16,6 +16,8 @@
  *
  *   node tools/browser_suite.js [--page system-check.html] [--out DIR]
  *                               [--video] [--baseline]
+ *
+ * SIDE EFFECT: screenshots likhta hai (/tmp/shots).
  */
 const puppeteer = require('puppeteer-core');
 const path = require('path');

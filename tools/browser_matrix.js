@@ -23,6 +23,8 @@
  *   - Demo me SFX chalta hai (coin, jump, land)
  *
  *   node tools/browser_matrix.js [--page games/demo/index.html] [--out DIR]
+ *
+ * SIDE EFFECT: mapping/browser-matrix.json likhta hai.
  */
 const puppeteer = require('puppeteer-core');
 const path = require('path');

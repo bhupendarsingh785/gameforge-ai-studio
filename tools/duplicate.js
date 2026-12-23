@@ -21,6 +21,8 @@
  * kisi ek dependency par na atke.
  *
  *   node tools/duplicate.js [--json] [--before <name>]
+ *
+ * SIDE EFFECT: mapping/duplicate.json likhta hai.
  */
 'use strict';
 const path = require('path');

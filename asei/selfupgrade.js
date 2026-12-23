@@ -34,6 +34,8 @@
  * - Har action `mapping/selfupgrade-log.json` me
  *
  *   node asei/selfupgrade.js [--dry] [--json] [--max 5]
+ *
+ * SIDE EFFECT: mapping/selfupgrade-log.json + source file (verify ke baad).
  */
 'use strict';
 const fs = require('fs');

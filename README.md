@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.64.0
+**Version:** 0.65.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -141,7 +141,7 @@ Har `forgeSpec()` ka output khud batata hai:
 ## Integrity
 
 ```bash
-python3 tools/manifest.py --check   # 215 file, SHA256 match, junk 0
+python3 tools/manifest.py --check   # 220 file, SHA256 match, junk 0
 ```
 
 `PACKAGE-MANIFEST.json` aur `SHA256SUMS.txt` `.gitignore` ke hisaab se bante
@@ -299,6 +299,51 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## ML poore system me — risk prediction
+
+"Badi file = risky" — **galat rule**. `posegraph.js` 557 line par 18 test
+pass; `core.js` 160 line par coverage kam.
+
+**Risk kai cheezon ka mix hai** — wahi ML ka kaam.
+
+### `engine/ml/features.js` + `risk.js`
+
+11 features (Halstead + McCabe): LOC, functions, branches, maxNesting,
+tryCatch, asyncOps, globals, magicNumbers, commentRatio, hasTest, dupScore.
+
+**Labels asli signals se:**
+```
+label = 0.5·churn + 0.3·bugs + 0.2·(1−coverage)
+```
+churn = git me kitni baar badli (Hassan 2009) · bugs = knowledge notes ·
+coverage = kam = risk
+
+### ASLI ML SABAK — linear ne neural ko haraya
+
+59 file par:
+
+| model | MAE | rankAcc |
+|---|---|---|
+| neural (3000 ep) | 0.088 | 0.606 |
+| **linear** | **0.082** | **0.632** |
+
+**Small data par linear behtar.** `trainAuto()` — data < 200 to linear,
+warna neural. Guess nahi, naap ke.
+
+### Naapa
+
+```
+59 file · linear · MAE 0.083 · rankAcc 0.636
+0.381 engine/ai/slam.js       (churn 0.67)
+0.374 tools/browser_matrix.js (churn 0.56)
+0.372 engine/ai/posegraph.js  (churn 0.78, bugs 0.2)
+```
+
+### Galti jo maine phir ki
+
+`risk.js` me **apna `rnd` likh diya** — `util.makeRng` pehle se tha.
+**Duplicate detector ne turant pakda.** Isliye ab bachav hai.
 
 ## Poore system ka ekikritikaran — 4 gap
 

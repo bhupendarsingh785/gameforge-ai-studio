@@ -161,6 +161,19 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     else:
         out.append(("asei orchestrator", FAIL, "exit " + str(rc)))
 
+    # RISK ML — kaun sa file sabse risky (ML prediction)
+    rc, o = run(["node", "asei/risk.js", "--json", "--top", "3"], 200)
+    try:
+        import json as _j
+        d = _j.loads((o or "{}").strip() or "{}")
+        st = d.get("stats") or {}
+        top = (d.get("top") or [])
+        names = ", ".join(t["file"].split("/")[-1] for t in top[:2])
+        out.append(("risk ml (top 3)", PASS if d.get("files", 0) > 0 else FAIL,
+                    f"{d.get('model')} MAE {st.get('mae')} — {names}"))
+    except Exception:
+        out.append(("risk ml (top 3)", NOT_TESTED, "parse fail"))
+
     # BROWSER TEST — ASLI Chromium, har second screenshot + state
     rc, o = run(["node", "tools/browser_test.js"], 200)
     m = [l for l in (o or "").splitlines() if "pass" in l.lower() and "/" in l]
@@ -242,6 +255,19 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
                     f"{p_}/{t_} rule" + (f" — fail: {fails}" if fails else "")))
     except Exception:
         out.append(("rules (§20, 20 gate)", NOT_TESTED, "parse fail"))
+
+    # RISK ML — kaun sa file sabse risky (ML prediction)
+    rc, o = run(["node", "asei/risk.js", "--json", "--top", "3"], 200)
+    try:
+        import json as _j
+        d = _j.loads((o or "{}").strip() or "{}")
+        st = d.get("stats") or {}
+        top = (d.get("top") or [])
+        names = ", ".join(t["file"].split("/")[-1] for t in top[:2])
+        out.append(("risk ml (top 3)", PASS if d.get("files", 0) > 0 else FAIL,
+                    f"{d.get('model')} MAE {st.get('mae')} — {names}"))
+    except Exception:
+        out.append(("risk ml (top 3)", NOT_TESTED, "parse fail"))
 
     # BROWSER TEST — ASLI Chromium, har second screenshot + state
     rc, o = run(["node", "tools/browser_test.js"], 200)

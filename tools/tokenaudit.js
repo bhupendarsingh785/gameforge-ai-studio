@@ -18,6 +18,8 @@
  *   7. **Operator confusion** — `=+` vs `+=`, `a+++b`
  *
  *   node tools/tokenaudit.js [--json]
+ *
+ * SIDE EFFECT: mapping/tokenaudit.json likhta hai.
  */
 'use strict';
 const fs = require('fs');
