@@ -1,6 +1,6 @@
 {
   "name": "gameforge-ai-studio",
-  "version": "0.35.0",
+  "version": "0.37.0",
   "description": "AI-assisted game creation: 2D browser engine + typed project schema, safe agent tools, Godot generation, build planning",
   "scripts": {
     "test": "node tests/test_game.js && node tests/test_forge.js && node tests/test_advanced.js && node tests/test_anim_steer.js && node tests/test_regressions.js && node tests/test_input.js && node tests/test_platform_nav.js && node tests/test_feel.js && node tests/test_loop.js && node tests/test_audio.js && node tests/test_sprite.js && node tests/test_determinism.js && node tests/test_properties.js && node tests/test_tickrate.js && node tests/test_crossplatform.js",

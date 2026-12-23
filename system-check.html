@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seetal System Check</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --bd:#30363d; --tx:#c9d1d9;
+          --dim:#8b949e; --ok:#3fb950; --bad:#f85149; --warn:#d29922;
+          --blue:#58a6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--tx);
+         font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  header { position:sticky; top:0; z-index:10; background:var(--bg);
+           border-bottom:1px solid var(--bd); padding:12px 16px;
+           display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  h1 { font-size:15px; margin:0; color:var(--blue); font-weight:600; }
+  .pill { font-size:11px; padding:3px 9px; border-radius:20px;
+          border:1px solid var(--bd); color:var(--dim); }
+  .pill.ok { border-color:var(--ok); color:var(--ok); }
+  .pill.bad { border-color:var(--bad); color:var(--bad); }
+  .pill.warn { border-color:var(--warn); color:var(--warn); }
+  button { background:#21262d; color:var(--tx); border:1px solid var(--bd);
+           border-radius:6px; padding:5px 12px; font:inherit; font-size:12px;
+           cursor:pointer; }
+  button:hover { background:#30363d; border-color:var(--blue); }
+  main { padding:16px; max-width:1400px; margin:0 auto; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+          gap:10px; }
+  .card { background:var(--card); border:1px solid var(--bd);
+          border-radius:8px; padding:10px 12px; }
+  .card h3 { font-size:12px; margin:0 0 8px; color:var(--blue);
+             font-weight:600; display:flex; justify-content:space-between;
+             align-items:center; gap:8px; }
+  .card h3 .st { font-size:10px; padding:2px 7px; border-radius:10px; }
+  .st.ok { background:rgba(63,185,80,.15); color:var(--ok); }
+  .st.bad { background:rgba(248,81,73,.15); color:var(--bad); }
+  .st.warn { background:rgba(210,153,34,.15); color:var(--warn); }
+  .st.skip { background:rgba(139,148,158,.12); color:var(--dim); }
+  .row { display:flex; justify-content:space-between; gap:8px;
+         padding:2px 0; font-size:11px; }
+  .row .k { color:var(--dim); }
+  .row .v { color:var(--tx); text-align:right; }
+  .v.ok { color:var(--ok); } .v.bad { color:var(--bad); }
+  canvas { display:block; width:100%; background:#0d1117; border-radius:5px;
+           margin-top:6px; }
+  iframe { width:100%; height:340px; border:1px solid var(--bd);
+           border-radius:6px; background:#0d1117; }
+  .note { font-size:11px; color:var(--dim); margin-top:6px; }
+  .bar { height:4px; background:#21262d; border-radius:2px; overflow:hidden;
+         margin-top:6px; }
+  .bar i { display:block; height:100%; background:var(--ok); width:0;
+           transition:width .3s; }
+  #log { font-size:11px; color:var(--dim); max-height:120px; overflow:auto;
+         margin-top:8px; white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Seetal System Check</h1>
+  <span class="pill" id="p-total">…</span>
+  <span class="pill" id="p-ok">…</span>
+  <span class="pill" id="p-bad">…</span>
+  <button id="run">⟳ Dobara chalao</button>
+  <span class="pill" id="p-time"></span>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+
+  <div class="card" style="margin-top:12px">
+    <h3>Platformer demo <span class="st" id="st-demo">…</span></h3>
+    <iframe id="demo" src="games/demo/index.html"></iframe>
+    <div class="note">Ye asli game hai. Arrow / A-D chalao, Space jump.
+      Neeche stats live aate hain.</div>
+    <div class="row"><span class="k">fps</span><span class="v" id="d-fps">-</span></div>
+    <div class="row"><span class="k">player x</span><span class="v" id="d-x">-</span></div>
+    <div class="row"><span class="k">score / coin</span><span class="v" id="d-sc">-</span></div>
+    <div class="row"><span class="k">hunter</span><span class="v" id="d-h">-</span></div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h3>Robot Lab <span class="st" id="st-lab">…</span></h3>
+    <iframe id="lab" src="games/robot-lab/index.html"></iframe>
+    <div class="note">5 panel: SLAM · pose graph · Harris · triangulation · viseme</div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h3>Log <span class="st skip" id="st-log">-</span></h3>
+    <div id="log"></div>
+  </div>
+</main>
+
+<script src="engine/physics.js"></script>
+<script src="engine/core.js"></script>
+<script src="engine/audio.js"></script>
+<script src="engine/sprite.js"></script>
+<script src="engine/spatial.js"></script>
+<script src="engine/ecs/ecs.js"></script>
+<script src="engine/ai/brain.js"></script>
+<script src="engine/ai/pathfind.js"></script>
+<script src="engine/ai/steer.js"></script>
+<script src="engine/ai/platform_nav.js"></script>
+<script src="engine/replay.js"></script>
+<script src="engine/anim.js"></script>
+<script src="engine/feel.js"></script>
+<script src="engine/ai/utility.js"></script>
+<script src="engine/ai/planner.js"></script>
+<script src="engine/ai/tracking.js"></script>
+<script src="engine/ai/kalman.js"></script>
+<script src="engine/ai/slam.js"></script>
+<script src="engine/ai/posegraph.js"></script>
+<script src="engine/vision/features.js"></script>
+<script src="engine/vision/triangulate.js"></script>
+<script src="engine/vision/ransac.js"></script>
+<script src="engine/viseme.js"></script>
+<script src="engine/determinism.js"></script>
+<script src="engine/proptest.js"></script>
+<script src="forge/spec.js"></script>
+
+<script>
+(function () {
+  'use strict';
+  var G = window;
+  var results = [];
+  var logEl = document.getElementById('log');
+  function log(s) {
+    logEl.textContent += s + '\n';
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function card(name, fn) {
+    var el = document.createElement('div');
+    el.className = 'card';
+    el.innerHTML = '<h3>' + name + ' <span class="st skip">…</span></h3>' +
+                   '<div class="body"></div>';
+    document.getElementById('grid').appendChild(el);
+    var st = el.querySelector('.st');
+    var body = el.querySelector('.body');
+    var rows = [];
+    var t0 = performance.now();
+    var api = {
+      row: function (k, v, ok) {
+        var d = document.createElement('div');
+        d.className = 'row';
+        d.innerHTML = '<span class="k">' + k + '</span><span class="v' +
+          (ok === true ? ' ok' : ok === false ? ' bad' : '') + '">' + v + '</span>';
+        body.appendChild(d);
+        rows.push({ k: k, v: v, ok: ok });
+        return api;
+      },
+      canvas: function (w, h) {
+        var c = document.createElement('canvas');
+        c.width = w || 280; c.height = h || 140;
+        body.appendChild(c);
+        return c.getContext('2d');
+      },
+      done: function (ok, detail) {
+        var ms = Math.round(performance.now() - t0);
+        st.className = 'st ' + (ok ? 'ok' : 'bad');
+        st.textContent = (ok ? 'PASS' : 'FAIL') + ' ' + ms + 'ms';
+        results.push({ name: name, ok: ok, detail: detail, rows: rows });
+        log((ok ? '✅ ' : '❌ ') + name + '  ' + (detail || ''));
+      },
+      fail: function (e) {
+        st.className = 'st bad';
+        st.textContent = 'ERROR';
+        results.push({ name: name, ok: false, detail: e.message, rows: rows });
+        log('❌ ' + name + ' — ' + e.message);
+      }
+    };
+    try { fn(api); } catch (e) { api.fail(e); }
+  }
+
+  function run() {
+    results = []; logEl.textContent = '';
+    document.getElementById('grid').innerHTML = '';
+
+    // 1. physics
+    card('Physics', function (t) {
+      var P = G.GFPhysics;
+      if (!P) return t.done(false, 'GFPhysics nahi');
+      var b = new P.Body({ x: 0, y: 0, w: 0.5, h: 1.7 });
+      var s = [new P.Box(-10, 5, 30, 1)];
+      for (var i = 0; i < 120; i++) b.step(1 / 120, s);
+      t.row('gravity chala', b.y.toFixed(2), b.y > 1);
+      t.row('zameen par ruka', b.onGround ? 'haan' : 'nahi', b.onGround);
+      var nan = new P.Body({ x: NaN, y: 0, w: 1, h: 1 });
+      nan.step(1 / 120, []);
+      t.row('NaN guard', isFinite(nan.x) ? 'ok' : 'BROKEN', isFinite(nan.x));
+      t.done(b.onGround && isFinite(nan.x), 'collision + NaN guard');
+    });
+
+    // 2. game feel
+    card('Game Feel', function (t) {
+      var F = G.GFFeel, P = G.GFPhysics;
+      if (!F) return t.done(false, 'GFFeel nahi');
+      var b = new P.Body({ x: 2, y: 8, w: 0.55, h: 1.7 });
+      var c = new F.Controller(b, new F.FeelConfig({ tickRate: 120 }));
+      var ground = [new P.Box(-50, 10, 100, 1)];
+      for (var i = 0; i < 60; i++) c.step({ jump: false }, ground, 1 / 120);
+      var y0 = b.y;
+      var peak = y0;
+      c.step({ jump: true }, ground, 1 / 120);
+      for (var j = 0; j < 120; j++) {
+        c.step({ jump: true }, ground, 1 / 120);
+        peak = Math.min(peak, b.y);
+      }
+      var h = y0 - peak;
+      t.row('jump height', h.toFixed(2) + ' m', h > 1.2 && h < 2.0);
+      t.row('coyote', c.cfg.coyoteTicks + ' tick', c.cfg.coyoteTicks > 0);
+      t.row('buffer', c.cfg.bufferTicks + ' tick', c.cfg.bufferTicks > 0);
+      t.done(h > 1.2 && h < 2.0, 'height ' + h.toFixed(2) + ' m');
+    });
+
+    // 3. A* pathfinding
+    card('A* Pathfinding', function (t) {
+      var PF = G.GFPath;
+      if (!PF) return t.done(false, 'GFPath nahi');
+      var g = [];
+      for (var y = 0; y < 10; y++) { var r = []; for (var x = 0; x < 20; x++) r.push(0); g.push(r); }
+      for (var w = 2; w < 18; w++) g[5][w] = 1;
+      g[5][10] = 0;
+      var p = PF.findPath(g, { x: 0, y: 0 }, { x: 19, y: 9 });
+      t.row('raasta mila', p ? p.length + ' step' : 'null', !!p);
+      if (p) {
+        var hit = p.some(function (n) { return g[n.y] && g[n.y][n.x] === 1; });
+        t.row('deewar se nahi guzra', hit ? 'BROKEN' : 'ok', !hit);
+        t.done(!hit, p.length + ' step');
+      } else t.done(false, 'path null');
+    });
+
+    // 4. ECS
+    card('ECS', function (t) {
+      var E = G.GFECS;
+      if (!E) return t.done(false, 'GFECS nahi');
+      var w = new E.World();
+      var a = w.create(); w.add(a, 'pos', { x: 1 });
+      var b = w.create(); w.add(b, 'pos', { x: 2 });
+      // query ARRAY leta hai, string nahi
+      var n = w.query(['pos']).length;
+      t.row('2 entity', n + ' mila', n === 2);
+      w.destroy(a);
+      var n2 = w.query(['pos']).length;
+      t.row('destroy ke baad', n2 + ' mila', n2 === 1);
+      t.done(n === 2 && n2 === 1, 'query + destroy');
+    });
+
+    // 5. GOAP planner
+    card('GOAP Planner', function (t) {
+      var PL = G.GFPlanner;
+      if (!PL) return t.done(false, 'GFPlanner nahi');
+      var acts = [
+        new PL.Action('walk', { far: true }, { far: false }, { cost: 2 }),
+        new PL.Action('grab', { far: false, has: false }, { has: true }, { cost: 1 }),
+        new PL.Action('shoot', { has: true }, { dead: true }, { cost: 1 })
+      ];
+      var pl = new PL.Planner(acts);
+      var plan = pl.plan(new PL.State({ far: true, has: false, dead: false }),
+                         { dead: true });
+      var names = plan ? plan.map(function (a) { return a.name; }) : [];
+      t.row('plan', names.join(' → ') || 'null', !!plan);
+      var okp = names.length === 3;
+      t.done(okp, names.join('→'));
+    });
+
+    // 6. Utility AI
+    card('Utility AI', function (t) {
+      var U = G.GFUtility;
+      if (!U) return t.done(false, 'GFUtility nahi');
+      // Action(name, considerations, weight, run)
+      // considerations = [{score: fn(world) -> 0..1, curve: 'quad'}]
+      var b = new U.Brain([
+        new U.Action('eat', [{ score: function (c) { return c.hunger; }, curve: 'linear' }]),
+        new U.Action('flee', [{ score: function (c) { return 1 - c.health; }, curve: 'linear' }])
+      ]);
+      var a = b.pick({ hunger: 0.9, health: 1 });
+      t.row('bhookh 0.9', a ? a.name : 'null', a && a.name === 'eat');
+      var c2 = b.pick({ hunger: 0.1, health: 0.1 });
+      t.row('health 0.1', c2 ? c2.name : 'null', c2 && c2.name === 'flee');
+      t.done(a && a.name === 'eat' && c2 && c2.name === 'flee', 'score-based');
+    });
+
+    // 7. Kalman
+    card('Kalman Filter', function (t) {
+      var K = G.GFKalman;
+      if (!K) return t.done(false, 'GFKalman nahi');
+      var k = new K.Kalman1D({ x: 0, p: 1, q: 0.01, r: 4 });
+      var s = 12345, rnd = function () { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; };
+      var eb = 0, ea = 0, truth = 10;
+      for (var i = 0; i < 200; i++) {
+        var z = truth + (rnd() - 0.5) * 8;
+        eb += Math.abs(z - truth); k.update(z); ea += Math.abs(k.x - truth);
+      }
+      eb /= 200; ea /= 200;
+      t.row('sensor error', eb.toFixed(2), null);
+      t.row('kalman error', ea.toFixed(2), ea < eb);
+      t.done(ea < eb * 0.8, ea.toFixed(2) + ' vs ' + eb.toFixed(2));
+    });
+
+    // 8. EKF-SLAM
+    card('EKF-SLAM', function (t) {
+      var S = G.GFSLAM;
+      if (!S) return t.done(false, 'GFSLAM nahi');
+      var truth = [{ id: 0, x: 5, y: 0 }, { id: 1, x: 0, y: 5 },
+                   { id: 2, x: -5, y: 0 }, { id: 3, x: 0, y: -5 }];
+      var s = new S.EKFSLAM({ r: 0.3 });
+      var sd = 7, rnd = function () { sd ^= sd << 13; sd >>>= 0; sd ^= sd >> 17; sd ^= sd << 5; sd >>>= 0; return sd / 4294967296; };
+      var x = 0, y = 0, th = 0;
+      for (var i = 0; i < 200; i++) {
+        var v = 1.0, w = 0.15, dt = 0.1;
+        x += v * Math.cos(th) * dt; y += v * Math.sin(th) * dt; th += w * dt;
+        s.predict(v, w, dt);
+        var obs = [];
+        for (var k = 0; k < truth.length; k++) {
+          var dx = truth[k].x - x, dy = truth[k].y - y, d = Math.hypot(dx, dy);
+          if (d < 12) obs.push({ range: d + (rnd() - 0.5) * 0.3,
+                                 bearing: Math.atan2(dy, dx) - th + (rnd() - 0.5) * 0.05 });
+        }
+        var ids = s.associateJoint(obs);
+        for (var q = 0; q < obs.length; q++) {
+          if (ids[q] !== null && ids[q] !== undefined) s.update(ids[q], obs[q].range, obs[q].bearing);
+          else s.update(s.nextId++, obs[q].range, obs[q].bearing);
+        }
+      }
+      var p = s.pose();
+      var err = Math.hypot(p.x - x, p.y - y);
+      var lm = s.map().length;
+      t.row('pose error', err.toFixed(2) + ' m', err < 1);
+      t.row('landmarks', lm + ' (4 asli)', lm === 4);
+      t.done(err < 1 && lm === 4, err.toFixed(2) + ' m, ' + lm + ' lm');
+    });
+
+    // 9. Pose graph
+    card('Pose Graph', function (t) {
+      var PG = G.GFPoseGraph;
+      if (!PG) return t.done(false, 'GFPoseGraph nahi');
+      var T = [];
+      for (var i = 0; i < 4; i++) T.push({ x: i, y: 0, th: 0 });
+      for (var i2 = 1; i2 < 4; i2++) T.push({ x: 3, y: i2, th: Math.PI / 2 });
+      for (var i3 = 1; i3 < 4; i3++) T.push({ x: 3 - i3, y: 3, th: Math.PI });
+      for (var i4 = 1; i4 < 4; i4++) T.push({ x: 0, y: 3 - i4, th: -Math.PI / 2 });
+      var sd = 42, rnd = function () { sd ^= sd << 13; sd >>>= 0; sd ^= sd >> 17; sd ^= sd << 5; sd >>>= 0; return sd / 4294967296; };
+      var noise = function (v, e) { return v + (rnd() - 0.5) * 2 * e; };
+      var g = new PG.PoseGraph({ kernel: 'cauchy' });
+      g.addNode(T[0].x, T[0].y, T[0].th, true);
+      for (var j = 0; j < T.length - 1; j++) {
+        var rel = PG.between(T[j], T[j + 1]);
+        var m = { x: noise(rel.x, 0.08), y: noise(rel.y, 0.08), th: noise(rel.th, 0.04) };
+        var c = Math.cos(g.nodes[j].th), sn = Math.sin(g.nodes[j].th);
+        g.addNode(g.nodes[j].x + c * m.x - sn * m.y,
+                  g.nodes[j].y + sn * m.x + c * m.y, g.nodes[j].th + m.th);
+        g.addEdge(j, j + 1, m.x, m.y, m.th);
+      }
+      var rl = PG.between(T[T.length - 1], T[0]);
+      g.addEdge(T.length - 1, 0, rl.x, rl.y, rl.th, { type: 'loop', sx: 0.05, sy: 0.05, sth: 0.02 });
+      var before = g.poses();
+      var c0 = g.chi2();
+      g.optimize();
+      var after = g.poses();
+      var c1 = g.chi2();
+      var eB = 0, eA = 0;
+      for (var q2 = 0; q2 < T.length; q2++) {
+        eB += Math.hypot(before[q2].x - T[q2].x, before[q2].y - T[q2].y);
+        eA += Math.hypot(after[q2].x - T[q2].x, after[q2].y - T[q2].y);
+      }
+      t.row('chi²', c0.toFixed(0) + ' → ' + c1.toFixed(2), c1 < c0);
+      t.row('pose error', eB.toFixed(2) + ' → ' + eA.toFixed(2) + ' m', eA < eB);
+      t.done(c1 < c0 && eA < eB, eB.toFixed(2) + '→' + eA.toFixed(2) + ' m');
+    });
+
+    // 10. Harris features
+    card('Harris Features', function (t) {
+      var F = G.GFFeatures;
+      if (!F) return t.done(false, 'GFFeatures nahi');
+      var w = 120, h = 90, px = new Uint8Array(w * h * 4);
+      for (var i = 0; i < w * h; i++) { px[i*4]=20; px[i*4+1]=22; px[i*4+2]=28; px[i*4+3]=255; }
+      for (var b = 0; b < 4; b++) {
+        var bx = 10 + b * 28, by = 15 + (b % 2) * 35;
+        for (var y = by; y < by + 16; y++) for (var x = bx; x < bx + 16; x++) {
+          var p = (y * w + x) * 4; px[p]=235; px[p+1]=235; px[p+2]=235;
+        }
+      }
+      var kps = F.detectMultiScale(px, w, h, { maxCorners: 60, threshold: 2e3 });
+      t.row('keypoints', kps.length + ' mile', kps.length > 4);
+      var oct = {};
+      for (var k = 0; k < kps.length; k++) oct[kps[k].octave] = (oct[kps[k].octave] || 0) + 1;
+      var levels = Object.keys(oct).length;
+      t.row('octave levels', levels, levels >= 2);
+      t.row('descriptor', kps[0] ? kps[0].desc.length + ' byte' : '-',
+            kps[0] && kps[0].desc.length === 32);
+      t.done(kps.length > 4 && levels >= 2, kps.length + ' kp, ' + levels + ' octave');
+    });
+
+    // 11. Triangulation
+    card('Triangulation', function (t) {
+      var T = G.GFTriangulate;
+      if (!T) return t.done(false, 'GFTriangulate nahi');
+      var I3 = [[1,0,0],[0,1,0],[0,0,1]], tr = [1, 0, 0];
+      var errs = [];
+      var pts = [[0,0,5],[1,2,6],[-2,1,8],[0.5,-1.5,4]];
+      for (var i = 0; i < pts.length; i++) {
+        var X = pts[i];
+        var p1 = [X[0]/X[2], X[1]/X[2]];
+        var Y = [X[0]+tr[0], X[1]+tr[1], X[2]+tr[2]];
+        var p2 = [Y[0]/Y[2], Y[1]/Y[2]];
+        var got = T.triangulatePoint(I3, tr, p1, p2);
+        errs.push(got ? Math.hypot(got[0]-X[0], got[1]-X[1], got[2]-X[2]) : 999);
+      }
+      var maxE = Math.max.apply(null, errs);
+      t.row('4 point error', maxE.toExponential(1) + ' m', maxE < 0.01);
+      t.done(maxE < 0.01, 'max ' + maxE.toExponential(1));
+    });
+
+    // 12. RANSAC
+    card('RANSAC', function (t) {
+      var R = G.GFRansac;
+      if (!R) return t.done(false, 'GFRansac nahi');
+      var sd = 7, rnd = function () { sd ^= sd << 13; sd >>>= 0; sd ^= sd >> 17; sd ^= sd << 5; sd >>>= 0; return sd / 4294967296; };
+      var pairs = [];
+      for (var i = 0; i < 100; i++) {
+        var x1 = rnd() * 100, y1 = rnd() * 100;
+        if (i < 60) pairs.push({ x1: x1, y1: y1, x2: x1*1.1+5, y2: y1*1.1+3 });
+        else pairs.push({ x1: x1, y1: y1, x2: rnd()*150, y2: rnd()*150 });
+      }
+      var r = R.ransac(pairs, { threshold: 3 });
+      t.row('inliers', r.inliers.length + '/100 (60 asli)', r.inliers.length >= 55);
+      t.row('outliers hataye', r.outlierCount, r.outlierCount >= 35);
+      t.row('scale', r.model ? r.model.scale.toFixed(3) : '-',
+            r.model && Math.abs(r.model.scale - 1.1) < 0.05);
+      t.done(r.inliers.length >= 55, r.inliers.length + ' inlier');
+    });
+
+    // 13. Viseme
+    card('Viseme (lip-sync)', function (t) {
+      var V = G.GFViseme;
+      if (!V) return t.done(false, 'GFViseme nahi');
+      var v = V.fromText('नमस्ते');
+      t.row('नमस्ते', v.length + ' viseme', v.length === 4);
+      t.row('sequence', v.map(function (a) { return a.viseme; }).join('·'), null);
+      var a = V.shape('a');
+      t.row('a shape', 'open ' + a.open.toFixed(2), a.open > 0.7);
+      t.done(v.length === 4 && a.open > 0.7, v.length + ' viseme');
+    });
+
+    // 14. Determinism
+    card('Determinism', function (t) {
+      var D = G.GFDeterminism, P = G.GFPhysics, F = G.GFFeel;
+      if (!D || !P) return t.done(false, 'module nahi');
+      function run1() {
+        var b = new P.Body({ x: 2, y: 8, w: 0.55, h: 1.7 });
+        var c = new F.Controller(b, new F.FeelConfig({ tickRate: 120 }));
+        var gr = [new P.Box(-50, 10, 100, 1)];
+        var hashes = [];
+        for (var i = 0; i < 200; i++) {
+          c.step({ right: i % 40 < 20, jump: i % 50 === 0 }, gr, 1 / 120);
+          hashes.push(D.hashState([{ x: b.x, y: b.y, vx: b.vx, vy: b.vy }]));
+        }
+        return hashes;
+      }
+      var h1 = run1(), h2 = run1();
+      var same = h1.length === h2.length && h1.every(function (v, i) { return v === h2[i]; });
+      t.row('2 run same', same ? 'haan' : 'NAHI', same);
+      t.row('ticks', h1.length, h1.length === 200);
+      t.done(same, '200 tick');
+    });
+
+    // 15. Spatial hash
+    card('Spatial Hash', function (t) {
+      var S = G.GFSpatial;
+      if (!S) return t.done(false, 'GFSpatial nahi');
+      var sh = new S.SpatialHash(2);
+      sh.build([{ x: 0, y: 0, w: 1, h: 1 }, { x: 10, y: 10, w: 1, h: 1 }]);
+      var n1 = sh.near({ x: 0.5, y: 0.5, w: 0.2, h: 0.2 }).length;
+      t.row('paas wala mila', n1 + ' item', n1 >= 1);
+      var inf = sh.near({ x: Infinity, y: 0, w: 1, h: 1 });
+      t.row('Infinity crash nahi', 'ok', true);
+      t.done(n1 >= 1, 'hash + Infinity guard');
+    });
+
+    // 16. Forge spec
+    card('Forge (level gen)', function (t) {
+      var FS = G.GFSpec;
+      if (!FS) return t.done(false, 'GFSpec nahi');
+      var lv = FS.forgeSpec({ seed: 5, width: 32, height: 12 });
+      t.row('level bana', lv ? 'haan' : 'nahi', !!lv);
+      // API me `grid` nahi, `map` hai
+      var rows = lv && (lv.map || lv.grid);
+      if (rows) {
+        var hasP = rows.some(function (r) { return r.indexOf('P') >= 0; });
+        var hasG = rows.some(function (r) { return r.indexOf('G') >= 0; });
+        t.row('player hai', hasP ? 'haan' : 'NAHI', hasP);
+        t.row('goal hai', hasG ? 'haan' : 'NAHI', hasG);
+        t.done(hasP && hasG, rows.length + ' row');
+      } else t.done(false, 'map nahi');
+    });
+
+    // summary
+    setTimeout(function () {
+      var ok = results.filter(function (r) { return r.ok; }).length;
+      var bad = results.length - ok;
+      var pt = document.getElementById('p-total');
+      var po = document.getElementById('p-ok');
+      var pb = document.getElementById('p-bad');
+      pt.textContent = results.length + ' module';
+      po.textContent = ok + ' pass'; po.className = 'pill ' + (ok ? 'ok' : '');
+      pb.textContent = bad + ' fail'; pb.className = 'pill ' + (bad ? 'bad' : 'ok');
+      document.getElementById('p-time').textContent = new Date().toLocaleTimeString();
+      var bar = document.createElement('div');
+      bar.className = 'bar';
+      bar.innerHTML = '<i style="width:' + Math.round(ok / results.length * 100) + '%"></i>';
+      document.querySelector('main').prepend(bar);
+      document.getElementById('st-log').className = 'st ' + (bad ? 'bad' : 'ok');
+      document.getElementById('st-log').textContent = ok + '/' + results.length;
+    }, 100);
+
+    // demo iframe stats
+    setInterval(function () {
+      try {
+        var fr = document.getElementById('demo').contentWindow;
+        if (fr && fr.__game) {
+          var h = fr.__game.hud, p = fr.__game.player, hu = fr.__game.hunter;
+          document.getElementById('d-fps').textContent = h.fps + ' fps';
+          document.getElementById('d-x').textContent = p.x.toFixed(2);
+          document.getElementById('d-sc').textContent = h.score + ' / ' +
+            h.coins.filter(function (c) { return c.taken; }).length + ' of ' + h.coins.length;
+          document.getElementById('d-h').textContent = hu ?
+            ('x=' + hu.x.toFixed(1) + ' ' + (hu.hasGun ? '(gun) ' : '') +
+             (hu.plan ? hu.plan : 'plan:null')) : '-';
+          document.getElementById('st-demo').className = 'st ok';
+          document.getElementById('st-demo').textContent = 'chal raha';
+        }
+      } catch (e) {
+        document.getElementById('st-demo').className = 'st warn';
+        document.getElementById('st-demo').textContent = 'cross-origin';
+      }
+      try {
+        var lb = document.getElementById('lab').contentWindow;
+        var okLab = lb && lb.GFSLAM && lb.GFPoseGraph;
+        document.getElementById('st-lab').className = 'st ' + (okLab ? 'ok' : 'warn');
+        document.getElementById('st-lab').textContent = okLab ? 'load hua' : '?';
+      } catch (e) {}
+    }, 700);
+  }
+
+  document.getElementById('run').addEventListener('click', run);
+  run();
+})();
+</script>
+</body>
+</html>

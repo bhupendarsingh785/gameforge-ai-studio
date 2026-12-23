@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "777048520dbba75940f6d28007eca8f335b3eb83965e39852eaac6d9671a170b",
-  "size": 40607
+  "sha": "63ae6f1d4e1c282a87730ce8320e58b47b672086b16bdbddd4d263b1301ad486",
+  "size": 41539
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -80,8 +80,8 @@
   "size": 18980
  },
  "engine/ai/slam.js": {
-  "sha": "d4254cff76e127817b1929852ba6c37f9e61cbe33facfc88d55cf0ea41a9d545",
-  "size": 16666
+  "sha": "20b0054696fc5797c5ff78943c7db7b400c700f376a3c7cdc9f7b8e709f81d00",
+  "size": 18988
  },
  "engine/ai/steer.js": {
   "sha": "2047a8050dd655a180e3cd91ec509eae67769a2708129bc72d08bf63d52690dd",
@@ -275,6 +275,10 @@
   "sha": "9a7726f370610d6f87423174b59e4c82d67b05b524f3f0e5990a3c9b04e28eac",
   "size": 2976
  },
+ "knowledge/system-check-page.md": {
+  "sha": "6f2768f90477365a55bc558ca8f69d82ce75aebd985e0afd0bd77a3026b40b83",
+  "size": 3099
+ },
  "knowledge/triangulation.md": {
   "sha": "82f8486e0509020cf584a19430bcf070784de4260ee32ca2c73cfc7c61cbdec6",
   "size": 2691
@@ -284,7 +288,7 @@
   "size": 3297
  },
  "package.json": {
-  "sha": "ac0ec1b609baf1872755a208436afffa3e2e9a9c7d8c116af3f2d64e1bf9890f",
+  "sha": "d22b450f35ec9a304bbc5b713e248fb222c9f6dcada750672c240fab9f043c44",
   "size": 1924
  },
  "schemas/game-project.schema.json": {
@@ -419,6 +423,10 @@
   "sha": "7f33164cb22e397831503038249b1f68d6b4dcf50c7757d258c68d970664b149",
   "size": 4078
  },
+ "tests/test_slam_longrun.js": {
+  "sha": "ba9652f3d17ebc8333fb1451b889be0fbb7249b52cb65c7f97690b183ef9511e",
+  "size": 3087
+ },
  "tests/test_sprite.js": {
   "sha": "49f6bfd9221bdde59f3001759432ceb108d8928d012e79e734da480b570962ac",
   "size": 3807
@@ -448,8 +456,8 @@
   "size": 3875
  },
  "tools/audit.py": {
-  "sha": "ff303e28c3e3be81d260bff1a742fbabba82d369bfb6a0f8181f8df932ed7f13",
-  "size": 9109
+  "sha": "8b5b0b231628c8881544548ccbe5c4b206ca672681be36a4e158f46523c1d722",
+  "size": 9759
  },
  "tools/ghcollect.py": {
   "sha": "57016f36be751c247826f7e722d2f05351db97da91bfc6abdeb50f68f7c109aa",

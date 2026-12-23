@@ -114,6 +114,20 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     else:
         out.append(("asli browser me game", NOT_TESTED, "SKIP_BROWSER=1"))
 
+    # system-check.html — saare module asli browser me
+    if os.environ.get("SKIP_BROWSER") != "1":
+        rc, o = run(["node", "tools/page_check.js"], 200)
+        if rc == 0:
+            n = o.count("✅") if o else 0
+            out.append(("system-check page", PASS, f"{n} module pass"))
+        elif rc == 2:
+            out.append(("system-check page", NOT_TESTED, "chromium nahi"))
+        else:
+            bad = [l.strip() for l in (o or "").splitlines() if "❌" in l]
+            out.append(("system-check page", FAIL, bad[0][:44] if bad else "fail"))
+    else:
+        out.append(("system-check page", NOT_TESTED, "SKIP_BROWSER=1"))
+
     # robot-lab ke script paths
     rl = ROOT / "games" / "robot-lab" / "index.html"
     if rl.exists():

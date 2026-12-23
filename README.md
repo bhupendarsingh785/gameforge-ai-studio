@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.36.0
+**Version:** 0.37.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,31 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## system-check.html — poora system ek page me
+
+Browser me kholo: **`system-check.html`**. 16 module live test hote hain,
+platformer demo aur Robot Lab embedded.
+
+```
+16 module · 16 pass · 0 fail
+Physics · Game Feel · A* · ECS · GOAP · Utility AI · Kalman
+EKF-SLAM · Pose Graph · Harris · Triangulation · RANSAC
+Viseme · Determinism · Spatial Hash · Forge
+```
+
+Har card me asli naap dikhta hai — `jump height 1.82 m`, `pose error
+0.17 m`, `4 point error 7.2e-15 m`, `inliers 60/100`.
+
+**Isne 3 aur bug pakde:**
+1. `ecs.js` load hi nahi hua tha
+2. `Utility.Action` ka shape galat — `considerations` array chahiye
+3. `GFSpec` me `grid` nahi, `map` hai
+
+**Aur Robot Lab ka SLAM toota hua tha** — 260 step par **pose error 28 m,
+14 landmark (4 asli)**. Wajah: **mutual exclusion nahi thi** — ek landmark
+do observations se match ho sakta tha, duplicate bante, drift badhta.
+Fix ke baad: **1.9 m, 6 landmark**.
 
 ## Asli browser me test — 4 bug jo unit test ne nahi pakde
 
