@@ -141,7 +141,7 @@ Har `forgeSpec()` ka output khud batata hai:
 ## Integrity
 
 ```bash
-python3 tools/manifest.py --check   # 206 file, SHA256 match, junk 0
+python3 tools/manifest.py --check   # 210 file, SHA256 match, junk 0
 ```
 
 `PACKAGE-MANIFEST.json` aur `SHA256SUMS.txt` `.gitignore` ke hisaab se bante

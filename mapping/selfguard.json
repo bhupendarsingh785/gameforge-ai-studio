@@ -4,7 +4,7 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "706f1dc536370416b673918f025a50f17e6c8499ab5a5d37358634d380412a48",
+  "sha": "630950391145c5d01219c28d715476fe54840a87fd571f166fac98d5bf17efd2",
   "size": 75817
  },
  "UPSTREAMS.md": {
@@ -607,6 +607,10 @@
   "sha": "20f53dc0de64d260cd2c62acc4ab6a3f8dbe1f35f938ac94c9d679853b447ab9",
   "size": 3919
  },
+ "tests/test_util.js": {
+  "sha": "000662c2cd29cf30297ff8438741830039a780a01de3fa734daf61474af736c0",
+  "size": 2906
+ },
  "tests/test_utility.js": {
   "sha": "4e34d9a969abd8436312cd3ae66db3ecb2c7d8343ca1d9ae70e0d7aa9af320c7",
   "size": 2809
@@ -620,8 +624,8 @@
   "size": 25268
  },
  "tools/coverage.py": {
-  "sha": "3ab571d7e8a01feff8e89e7e2dbd1ae5f4946cb5c86b4c6e52967bd9bfe1bf38",
-  "size": 3577
+  "sha": "fb4cbc308bccad77e96c270cf8f531b9f4e81b654366ea0ac20ea2359aee01c5",
+  "size": 4060
  },
  "tools/coverage_check.py": {
   "sha": "ed68881e2111bba54f06bdd157bd1cb84398a63ccd274196f8d454fdaedd4ee8",
