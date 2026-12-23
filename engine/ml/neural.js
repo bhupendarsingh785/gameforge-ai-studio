@@ -53,6 +53,16 @@
   var ACT = {
     relu: { f: function (z) { return z > 0 ? z : 0; },
             d: function (z) { return z > 0 ? 1 : 0; } },
+    // Leaky ReLU — "dying ReLU" se bachata hai (Maas et al. 2013)
+    leaky: { f: function (z) { return z > 0 ? z : 0.01 * z; },
+             d: function (z) { return z > 0 ? 1 : 0.01; } },
+    // ELU — smooth, negative side me bhi gradient (Clevert et al. 2015)
+    elu: { f: function (z) { return z > 0 ? z : Math.exp(Math.min(z, 0)) - 1; },
+           d: function (z) { return z > 0 ? 1 : Math.exp(Math.min(z, 0)); } },
+    // GELU — transformer ka default (Hendrycks & Gimpel 2016)
+    gelu: { f: function (z) { return 0.5 * z * (1 + Math.tanh(0.7978845608 * (z + 0.044715 * z * z * z))); },
+            d: function (z) { var t = Math.tanh(0.7978845608 * (z + 0.044715 * z * z * z));
+                              return 0.5 * (1 + t) + 0.5 * z * (1 - t * t) * 0.7978845608 * (1 + 3 * 0.044715 * z * z); } },
     tanh: { f: function (z) { return Math.tanh(z); },
             d: function (z) { var t = Math.tanh(z); return 1 - t * t; } },
     sigmoid: { f: function (z) { return 1 / (1 + Math.exp(-z)); },
@@ -210,6 +220,23 @@
     this._backprop(dA);
     this.lossHistory.push(loss);
     return loss;
+  };
+
+  /**
+   * POLICY GRADIENT — dL/dOutput seedha do (MSE hack ke bina).
+   *
+   * BUG tha: PPO me `trainMSE` ko fake target dekar policy gradient
+   * nikala ja raha tha. Woh kaam nahi karta — MSE ka gradient
+   * 2(out-target)/n hota hai, jo policy gradient nahi hai.
+   * Isliye PPO ka maxX 1.0 tha (random se bhi kharab).
+   *
+   * @param {number[]} x      input
+   * @param {number[]} dOut   dL/d(output) — seedha gradient
+   */
+  Net.prototype.trainGrad = function (x, dOut) {
+    this.forward(x);                 // activations cache karo
+    this._backprop(dOut);
+    return 0;
   };
 
   Net.prototype._backprop = function (dA) {

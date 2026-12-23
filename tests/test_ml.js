@@ -104,6 +104,70 @@ console.log('\n=== RL — NeuralQ ===');
   ok('epsilon ghata', agent.epsilon < 0.2, agent.epsilon.toFixed(3));
 }
 
+console.log('\n=== MODERN ACTIVATIONS ===');
+{
+  ok('leaky relu', Math.abs(N.ACT.leaky.f(-1) + 0.01) < 1e-9, N.ACT.leaky.f(-1).toFixed(3));
+  ok('elu', Math.abs(N.ACT.elu.f(0)) < 1e-9 && N.ACT.elu.f(-1) < 0);
+  ok('gelu(0) = 0', Math.abs(N.ACT.gelu.f(0)) < 1e-9);
+  ok('gelu(1) ~ 0.841', Math.abs(N.ACT.gelu.f(1) - 0.841) < 0.01, N.ACT.gelu.f(1).toFixed(3));
+  ok('gelu(-1) ~ -0.159', Math.abs(N.ACT.gelu.f(-1) + 0.159) < 0.01, N.ACT.gelu.f(-1).toFixed(3));
+}
+
+console.log('\n=== trainGrad — policy gradient ===');
+{
+  const net = new N.Net([2, 4, 3], { seed: 1, lr: 0.1, act: 'tanh', outAct: 'linear' });
+  const x = [0.5, 0.5];
+  const before = net.forward(x);
+  net.trainGrad(x, [0, -1, 0]);          // action 1 badhao
+  const after = net.forward(x);
+  ok('action 1 badha', after[1] > before[1], before[1].toFixed(2) + ' -> ' + after[1].toFixed(2));
+  ok('baaki ghate', after[0] < before[0] && after[2] < before[2]);
+}
+
+console.log('\n=== DOUBLE DQN ===');
+{
+  const D = require('../engine/ml/dqn.js');
+  const d = new D.DoubleDQN(4, 3, { hidden: [16], seed: 1, batch: 4, syncEvery: 10 });
+  ok('target net alag hai', d.targetNet !== d.net);
+  for (let i = 0; i < 20; i++)
+    d.remember([Math.random(), Math.random(), 0, 0], i % 3, 1,
+               [Math.random(), Math.random(), 0, 0], false);
+  const loss = d.replay_step();
+  ok('replay step chala', loss !== null && isFinite(loss), loss === null ? 'null' : loss.toFixed(3));
+  // 10 step ke baad target sync
+  for (let k = 0; k < 15; k++) d.replay_step();
+  ok('target sync hua', d.steps >= 10, d.steps + ' step');
+}
+
+console.log('\n=== DUELING DQN ===');
+{
+  const D = require('../engine/ml/dqn.js');
+  const q = new D.DuelingDQN(4, 3, { hidden: [16], seed: 2, batch: 4 });
+  const v = q.values([0.1, 0.2, 0.3, 0.4]);
+  ok('Q values bane', v.length === 3, v.map(x => x.toFixed(2)).join(','));
+  ok('sab finite', v.every(isFinite));
+  // dueling ka math: mean advantage subtract hota hai -> Q ka mean = V
+  ok('trunk alag hai', q.trunk !== q.valueHead);
+  ok('value + adv heads', !!q.valueHead && !!q.advHead);
+}
+
+console.log('\n=== PPO ===');
+{
+  const { PPO } = require('../engine/ml/ppo.js');
+  const p = new PPO(4, 3, { hidden: [16], seed: 1 });
+  const pr = p.probs([0.1, 0.2, 0.3, 0.4]);
+  ok('probs sum = 1', Math.abs(pr.reduce((a, b) => a + b, 0) - 1) < 1e-9,
+     pr.reduce((a, b) => a + b, 0).toFixed(6));
+  ok('probs positive', pr.every(x => x >= 0));
+  for (let i = 0; i < 40; i++)
+    p.remember([Math.random(), Math.random(), 0, 0], i % 3, Math.random(),
+               [Math.random(), Math.random(), 0, 0], false);
+  const loss = p.update(2);
+  ok('update chala', loss !== null && isFinite(loss), loss === null ? 'null' : loss.toFixed(4));
+  ok('traj reset', p.traj.length === 0);
+  ok('entropy naapa', p.entropy > 0, p.entropy.toFixed(3));
+}
+
 console.log('\n' + '='.repeat(48));
 console.log(`${pass}/${pass + fail} pass`);
 process.exit(fail ? 1 : 0);

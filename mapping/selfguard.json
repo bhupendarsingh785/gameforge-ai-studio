@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "cdcb4106c943d6db75a03f08865fbda98d6c59b7e80c7d56408dd3b67701cb0e",
-  "size": 60428
+  "sha": "e8d2a7c2b86f4b2bb2b4cd83d926d4d4766a3cdd2b27de85df356a589dccd1de",
+  "size": 62119
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -123,9 +123,21 @@
   "sha": "3ea73e275a598bf4917ed5e97c730f9fcfb0ec0141c94dcd2fec94025875ba0d",
   "size": 11292
  },
+ "engine/ml/bench.js": {
+  "sha": "db5effed5c1bab380b1fa5e6ad09ba398abc00044a57f5b3dba7fb83e901b55b",
+  "size": 6209
+ },
+ "engine/ml/dqn.js": {
+  "sha": "b61989482acae10b5ebc743161ffe0bcf83d289b3cd0b513670d0abb274d962d",
+  "size": 7016
+ },
  "engine/ml/neural.js": {
-  "sha": "161a0120b98c81a8241d8f570a76a0464a9c3b2cd1da1b015f752ed6c54efd94",
-  "size": 8948
+  "sha": "966a3ec05cbd58d0e211f0eadd3898cef61d1f6f9210071d71dbf3afd267997c",
+  "size": 10363
+ },
+ "engine/ml/ppo.js": {
+  "sha": "329581fc5043684bd246e048dc2e901329301ed0ba404327264c6ddc722526ee",
+  "size": 5835
  },
  "engine/ml/rl.js": {
   "sha": "24fe8abaaffaccc1807ea7a92902eaa9d569231d522776aea0440da0f40ef455",
@@ -307,6 +319,10 @@
   "sha": "ff6487ab6fafaacd4e19b8f12c84e155e259096f1f4d3bf7e68f86e88bc6fa15",
   "size": 5506
  },
+ "knowledge/ml-upgrade.md": {
+  "sha": "81bef9f6fc40e036ef0bd78d06a42b221fb9bc722f067b5df08a761969f7c8da",
+  "size": 3777
+ },
  "knowledge/mutation-commit-guard.md": {
   "sha": "f13bf0758ef07f19d81b2b947e7a50311db3f77f98134c9db7da74f6e5cd250d",
   "size": 2630
@@ -356,8 +372,8 @@
   "size": 3297
  },
  "package.json": {
-  "sha": "e107bd2a89ff75e0c895c287ff0aa560b9268be80f97b325c5536e339789007e",
-  "size": 2553
+  "sha": "55f76875ef96d3a84a868f46a85b56dc43bbd38d66b1794bf243b871d802088f",
+  "size": 2593
  },
  "schemas/game-project.schema.json": {
   "sha": "04b16a34cd60c924ffc881ff31e93ceadb7f07f04b0905c5f8893af5c839dc14",
@@ -392,8 +408,8 @@
   "size": 2219
  },
  "tests/test_broadphase.js": {
-  "sha": "a75646109ed35168a397c32746ffc5bd4c5a9d3c98d32e2891a950529a0c55a9",
-  "size": 3479
+  "sha": "ca1e02af1ccdbbca2c142da2f42412caae1542003d3f8f4e937572e4492c4037",
+  "size": 3565
  },
  "tests/test_coverage_gaps.js": {
   "sha": "b16f8fe9cb49c0770c2af642ba3509b83a862e27ba6d5e40de7f94511cfeb0d9",
@@ -464,8 +480,8 @@
   "size": 1635
  },
  "tests/test_ml.js": {
-  "sha": "df533b7479a22483fe714ea4befc30f685eebce7a8e8b160a746b6f94f73a389",
-  "size": 4518
+  "sha": "3e63f7803f1b3d983ff145e748a6ecdc4bda4926f86c4cda0f8cec85b5d21305",
+  "size": 7339
  },
  "tests/test_planner.js": {
   "sha": "5983029d59af00f5e42689bee0a3f870a226073b35f316a19894a1e7a56bdd2e",

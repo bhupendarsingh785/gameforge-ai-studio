@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.52.0
+**Version:** 0.53.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -141,7 +141,7 @@ Har `forgeSpec()` ka output khud batata hai:
 ## Integrity
 
 ```bash
-python3 tools/manifest.py --check   # 186 file, SHA256 match, junk 0
+python3 tools/manifest.py --check   # 190 file, SHA256 match, junk 0
 ```
 
 `PACKAGE-MANIFEST.json` aur `SHA256SUMS.txt` `.gitignore` ke hisaab se bante
@@ -299,6 +299,56 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## ML upgrade — Double DQN, Dueling, PPO, GELU
+
+Pehla ML kamzor tha (maxX 5.2). Ab 4 asli upgrade.
+
+### Modern activations
+**Leaky ReLU** (Maas 2013), **ELU** (Clevert 2015), **GELU**
+(Hendrycks 2016). Naapa: `gelu(1)=0.841`, `gelu(-1)=-0.159` — reference match.
+
+### `trainGrad` — asli policy gradient
+
+**BUG:** PPO me `trainMSE` ko **fake target** dekar policy gradient
+nikala ja raha tha. Woh kaam nahi karta — MSE ka gradient policy
+gradient nahi hai. Isliye PPO maxX **1.0** (random se bhi kharab).
+
+Fix: `trainGrad(x, dOut)` — seedha gradient. Naapa: logit -0.282 → 0.094.
+
+### Double DQN (van Hasselt 2016) + Dueling (Wang 2016)
+
+```
+double:  target = r + γ · Q_target(s', argmax_a Q_online(s', a))
+dueling: Q(s,a) = V(s) + A(s,a) − mean_a A(s,a)
+```
+
+### PPO (Schulman 2017) — clipped surrogate + GAE
+
+### Benchmark — 4 algorithm, ek task
+
+```
+algo      reach(20)   maxX     sudhaar
+plain     0/20        13.1     +8.4
+double    0/20        12.9     +9.5
+dueling   0/20        8.8      +6.1
+ppo       0/20        1.0      -0.0
+random    0/20        1.1
+```
+
+**DQN: random se 12× behtar.**
+
+### ASLI SABAK — 3 baar environment galat tha
+
+1. **Random platforms** — agent x=2.4 par atak gaya, aage raasta hi nahi.
+2. **1-tile step** — naapa: **perfect jump ke baad bhi x=7.45 par atak**.
+   Step **climb hi nahi hota** (physics limitation). Matlab **koi bhi
+   algorithm goal tak nahi pahunch sakta tha** — benchmark physics naap
+   raha tha, learning nahi.
+3. **Flat environment** — ab DQN 13.1 tak pahuncha.
+
+**Sabak: RL fail ho to pehle ENVIRONMENT verify karo** — perfect policy
+se test karo. Perfect policy bhi fail kare to environment toota hai.
 
 ## Asli machine learning — scratch se, zero dependency
 
