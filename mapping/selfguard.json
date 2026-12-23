@@ -340,7 +340,7 @@
   "size": 3297
  },
  "package.json": {
-  "sha": "9ebd49ddee36b406d75a1d375a0e4268f9b12552870b058e0070ea9b60da0c61",
+  "sha": "b38ed9f2c314f426b9dd893d159e3ab2770d24aa3d72279aab3b66851b1bc06d",
   "size": 2513
  },
  "schemas/game-project.schema.json": {
@@ -348,8 +348,8 @@
   "size": 1364
  },
  "tests/fuzz.js": {
-  "sha": "7daa821a55cb1138fe3a644ae1abcd776b42d131343bc3daf3698cdc8496874d",
-  "size": 10214
+  "sha": "8faf0d4395cf115f935b904b976f072fa1e0b32d69af99232c9e813e045b9ce4",
+  "size": 10361
  },
  "tests/soak.js": {
   "sha": "33b4be05cafe2a93f579149612d19c827745c5984a7bcbc2731210410a2d38ec",

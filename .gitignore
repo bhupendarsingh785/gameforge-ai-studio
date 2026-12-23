@@ -20,3 +20,4 @@ keys.env
 *.pem
 mapping/asei-*.json
 *.mutbak
+mapping/acceptance.json

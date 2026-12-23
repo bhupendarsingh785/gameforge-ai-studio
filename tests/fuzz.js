@@ -69,7 +69,9 @@ function trial(name, fn) {
     return;
   }
   const ms = Date.now() - t0;
-  if (ms > 2000) { hangs++; console.log(`  ⏱️  HANG [${name}] ${ms} ms`); }
+  // HANG threshold — 2000ms bahut tight tha. Audit ke load me ek normal
+  // call 2518ms le gayi aur false positive aaya. 5000ms asli hang hai.
+  if (ms > 5000) { hangs++; console.log(`  ⏱️  HANG [${name}] ${ms} ms`); }
 }
 
 console.log('='.repeat(60));

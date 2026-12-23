@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
-  "version": "0.50.0",
-  "file_count": 182,
+  "version": "0.51.0",
+  "file_count": 181,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -106,7 +106,6 @@
     "knowledge/system-check-page.md",
     "knowledge/triangulation.md",
     "knowledge/vistar-round1.md",
-    "mapping/acceptance.json",
     "mapping/knowledge-graph.json",
     "mapping/selfguard.json",
     "mapping/upgrade-log.json",
