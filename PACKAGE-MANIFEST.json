@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
   "version": "0.32.0",
-  "file_count": 131,
+  "file_count": 132,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -69,6 +69,7 @@
     "gameforge/spec.py",
     "gameforge/wfc.py",
     "games/demo/index.html",
+    "games/robot-lab/index.html",
     "knowledge/apni-intelligence.md",
     "knowledge/apni-suraksha.md",
     "knowledge/ekf-slam.md",

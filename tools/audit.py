@@ -97,6 +97,18 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     else:
         out.append(("demo ke script paths", NOT_TESTED, "demo nahi"))
 
+    # robot-lab ke script paths
+    rl = ROOT / "games" / "robot-lab" / "index.html"
+    if rl.exists():
+        import re as _re2
+        h2 = rl.read_text(encoding="utf-8", errors="ignore")
+        srcs2 = _re2.findall(r'src="([^"]+)"', h2)
+        miss2 = [x for x in srcs2 if not (rl.parent / x).resolve().exists()]
+        out.append(("robot-lab script paths", PASS if not miss2 else FAIL,
+                    f"{len(srcs2)} script" if not miss2 else "missing: " + ",".join(miss2[:3])))
+    else:
+        out.append(("robot-lab script paths", NOT_TESTED, "robot-lab nahi"))
+
     # manifest
     rc, o = run([sys.executable, "tools/manifest.py", "--check"], 60)
     if rc == 0:

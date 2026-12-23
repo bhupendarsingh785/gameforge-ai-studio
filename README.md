@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.32.0
+**Version:** 0.33.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,20 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Robot Lab — 5 panel, asli code
+
+`games/robot-lab/index.html` — browser me kholo, sab live chalta hai:
+
+| # | panel | kya dikhata hai |
+|---|---|---|
+| 1 | **EKF-SLAM** | robot ghoomta hai, pose + map ek saath seekhta hai |
+| 2 | **Pose Graph** | laal = drift, hara = optimize ke baad |
+| 3 | **Harris corners** | image par 20 corner, har ek par 32-byte descriptor |
+| 4 | **Triangulation** | 24 point, 3D error **0.0000 m** |
+| 5 | **Viseme** | "नमस्ते दोस्त" → **8 viseme**, muh ka shape |
+
+Pehle yeh modules **sirf test me** the — demo me nahi. Ab dikhte hain.
 
 ## Deep check ke baad — 3 sudhaar
 

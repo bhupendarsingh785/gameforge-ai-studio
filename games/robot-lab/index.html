@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Robot Lab — SLAM · Pose Graph · Vision</title>
+<style>
+  body { margin:0; background:#0d1117; color:#c9d1d9;
+         font-family:ui-monospace,Menlo,Consolas,monospace; }
+  h1 { font-size:15px; margin:12px 16px 6px; font-weight:600; color:#58a6ff; }
+  .sub { margin:0 16px 12px; font-size:11px; color:#8b949e; }
+  .wrap { display:flex; flex-wrap:wrap; gap:10px; padding:0 16px 16px; }
+  .card { background:#161b22; border:1px solid #30363d; border-radius:6px;
+          padding:8px; }
+  .card h2 { font-size:11px; margin:0 0 6px; color:#7ee787; font-weight:600; }
+  canvas { display:block; background:#0d1117; border-radius:4px; }
+  .stat { font-size:10px; color:#8b949e; margin-top:5px; line-height:1.5; }
+  .stat b { color:#c9d1d9; font-weight:600; }
+  .ok { color:#3fb950; } .warn { color:#d29922; } .bad { color:#f85149; }
+</style>
+</head>
+<body>
+<h1>Robot Lab</h1>
+<p class="sub">SLAM · pose graph · Harris features · triangulation — sab asli code, asli number</p>
+<div class="wrap">
+
+  <div class="card">
+    <h2>1. EKF-SLAM — pose + map ek saath</h2>
+    <canvas id="c1" width="300" height="220"></canvas>
+    <div class="stat" id="s1">…</div>
+  </div>
+
+  <div class="card">
+    <h2>2. Pose Graph — loop closure correction</h2>
+    <canvas id="c2" width="300" height="220"></canvas>
+    <div class="stat" id="s2">…</div>
+  </div>
+
+  <div class="card">
+    <h2>3. Harris corners — visual features</h2>
+    <canvas id="c3" width="300" height="220"></canvas>
+    <div class="stat" id="s3">…</div>
+  </div>
+
+  <div class="card">
+    <h2>4. Triangulation — 2D se 3D</h2>
+    <canvas id="c4" width="300" height="220"></canvas>
+    <div class="stat" id="s4">…</div>
+  </div>
+
+  <div class="card">
+    <h2>5. Viseme — Hindi se mouth shape</h2>
+    <canvas id="c5" width="300" height="220"></canvas>
+    <div class="stat" id="s5">…</div>
+  </div>
+
+</div>
+
+<script src="../../engine/ai/kalman.js"></script>
+<script src="../../engine/ai/slam.js"></script>
+<script src="../../engine/ai/posegraph.js"></script>
+<script src="../../engine/vision/features.js"></script>
+<script src="../../engine/vision/triangulate.js"></script>
+<script src="../../engine/viseme.js"></script>
+<script>
+(function () {
+  'use strict';
+  var K = window.GFKalman, S = window.GFSLAM, PG = window.GFPoseGraph,
+      F = window.GFFeatures, T = window.GFTriangulate, V = window.GFViseme;
+
+  function rng(seed) { var s = seed >>> 0 || 1;
+    return function () { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5;
+      s >>>= 0; return s / 4294967296; }; }
+  function stat(id, html) { document.getElementById(id).innerHTML = html; }
+
+  // ── 1. EKF-SLAM ─────────────────────────────────────────────────
+  (function slamDemo() {
+    var cv = document.getElementById('c1'), g = cv.getContext('2d');
+    if (!S) { stat('s1', '<span class="bad">slam.js load nahi hua</span>'); return; }
+    var truth = [{ id: 0, x: 4, y: 0 }, { id: 1, x: 0, y: 4 },
+                 { id: 2, x: -4, y: 0 }, { id: 3, x: 0, y: -4 }];
+    var s = new S.EKFSLAM({ r: 0.3 }), r = rng(7);
+    var x = 0, y = 0, th = 0, trail = [], step = 0;
+
+    function tick() {
+      if (step++ > 260) { step = 0; s = new S.EKFSLAM({ r: 0.3 }); r = rng(7);
+        x = 0; y = 0; th = 0; trail = []; }
+      var v = 1.0, w = 0.15, dt = 0.1;
+      x += v * Math.cos(th) * dt; y += v * Math.sin(th) * dt; th += w * dt;
+      s.predict(v, w, dt);
+      var obs = [];
+      for (var i = 0; i < truth.length; i++) {
+        var dx = truth[i].x - x, dy = truth[i].y - y, d = Math.hypot(dx, dy);
+        if (d < 12) obs.push({ range: d + (r() - 0.5) * 0.3,
+                               bearing: Math.atan2(dy, dx) - th + (r() - 0.5) * 0.05 });
+      }
+      var ids = s.associateJoint(obs);
+      for (var k = 0; k < obs.length; k++) {
+        if (ids[k] !== null && ids[k] !== undefined) s.update(ids[k], obs[k].range, obs[k].bearing);
+        else s.update(s.nextId++, obs[k].range, obs[k].bearing);
+      }
+      var p = s.pose();
+      trail.push({ x: p.x, y: p.y }); if (trail.length > 400) trail.shift();
+      draw();
+      requestAnimationFrame(tick);
+    }
+
+    function draw() {
+      g.clearRect(0, 0, 300, 220);
+      var cx = 150, cy = 110, sc = 9;
+      function px(wx) { return cx + wx * sc; }
+      function py(wy) { return cy + wy * sc; }
+      // grid
+      g.strokeStyle = '#21262d'; g.lineWidth = 1;
+      for (var i = -6; i <= 6; i++) {
+        g.beginPath(); g.moveTo(px(i), 0); g.lineTo(px(i), 220); g.stroke();
+        g.beginPath(); g.moveTo(0, py(i)); g.lineTo(300, py(i)); g.stroke();
+      }
+      // sach ke landmarks
+      g.fillStyle = '#30363d';
+      for (var t = 0; t < truth.length; t++) {
+        g.beginPath(); g.arc(px(truth[t].x), py(truth[t].y), 4, 0, 7); g.fill();
+      }
+      // SLAM ke landmarks
+      var m = s.map();
+      g.fillStyle = '#7ee787';
+      for (var j = 0; j < m.length; j++) {
+        g.beginPath(); g.arc(px(m[j].x), py(m[j].y), 3, 0, 7); g.fill();
+      }
+      // trail
+      g.strokeStyle = '#58a6ff'; g.lineWidth = 1.5; g.beginPath();
+      for (var q = 0; q < trail.length; q++) {
+        if (q === 0) g.moveTo(px(trail[q].x), py(trail[q].y));
+        else g.lineTo(px(trail[q].x), py(trail[q].y));
+      }
+      g.stroke();
+      // robot
+      var p = s.pose();
+      g.fillStyle = '#f0883e';
+      g.beginPath(); g.arc(px(p.x), py(p.y), 4, 0, 7); g.fill();
+      g.strokeStyle = '#f0883e'; g.beginPath();
+      g.moveTo(px(p.x), py(p.y));
+      g.lineTo(px(p.x) + Math.cos(p.th) * 11, py(p.y) + Math.sin(p.th) * 11);
+      g.stroke();
+
+      var err = Math.hypot(p.x - x, p.y - y);
+      stat('s1', 'pose error <b>' + err.toFixed(2) + ' m</b> · landmarks <b>'
+           + m.length + '</b> (4 asli) · updates <b>' + s.updates + '</b>');
+    }
+    tick();
+  })();
+
+  // ── 2. POSE GRAPH ───────────────────────────────────────────────
+  (function poseGraphDemo() {
+    var cv = document.getElementById('c2'), g = cv.getContext('2d');
+    if (!PG) { stat('s2', '<span class="bad">posegraph.js load nahi hua</span>'); return; }
+    var T2 = [];
+    for (var i = 0; i < 4; i++) T2.push({ x: i, y: 0, th: 0 });
+    for (var i2 = 1; i2 < 4; i2++) T2.push({ x: 3, y: i2, th: Math.PI / 2 });
+    for (var i3 = 1; i3 < 4; i3++) T2.push({ x: 3 - i3, y: 3, th: Math.PI });
+    for (var i4 = 1; i4 < 4; i4++) T2.push({ x: 0, y: 3 - i4, th: -Math.PI / 2 });
+
+    var r = rng(42), noise = function (v, e) { return v + (r() - 0.5) * 2 * e; };
+    var G = new PG.PoseGraph({ kernel: 'cauchy' });
+    G.addNode(T2[0].x, T2[0].y, T2[0].th, true);
+    for (var i5 = 0; i5 < T2.length - 1; i5++) {
+      var rel = PG.between(T2[i5], T2[i5 + 1]);
+      var m = { x: noise(rel.x, 0.08), y: noise(rel.y, 0.08), th: noise(rel.th, 0.04) };
+      var c = Math.cos(G.nodes[i5].th), s2 = Math.sin(G.nodes[i5].th);
+      G.addNode(G.nodes[i5].x + c * m.x - s2 * m.y,
+                G.nodes[i5].y + s2 * m.x + c * m.y, G.nodes[i5].th + m.th);
+      G.addEdge(i5, i5 + 1, m.x, m.y, m.th);
+    }
+    var rl = PG.between(T2[T2.length - 1], T2[0]);
+    G.addEdge(T2.length - 1, 0, rl.x, rl.y, rl.th, { type: 'loop', sx: 0.05, sy: 0.05, sth: 0.02 });
+
+    var before = G.poses().map(function (p) { return { x: p.x, y: p.y }; });
+    var chi2Before = G.chi2();
+    G.optimize();
+    var after = G.poses();
+    var chi2After = G.chi2();
+
+    var eB = 0, eA = 0;
+    for (var q = 0; q < T2.length; q++) {
+      eB += Math.hypot(before[q].x - T2[q].x, before[q].y - T2[q].y);
+      eA += Math.hypot(after[q].x - T2[q].x, after[q].y - T2[q].y);
+    }
+
+    g.clearRect(0, 0, 300, 220);
+    var cx = 150, cy = 110, sc = 45;
+    function px(w) { return cx + (w - 1.5) * sc; }
+    function py(w) { return cy + (w - 1.5) * sc; }
+    // sach
+    g.strokeStyle = '#30363d'; g.lineWidth = 2; g.beginPath();
+    for (var t2 = 0; t2 < T2.length; t2++) {
+      if (t2 === 0) g.moveTo(px(T2[t2].x), py(T2[t2].y));
+      else g.lineTo(px(T2[t2].x), py(T2[t2].y));
+    }
+    g.stroke();
+    // optimize se pehle (laal)
+    g.strokeStyle = '#f85149'; g.lineWidth = 1.5; g.beginPath();
+    for (var b2 = 0; b2 < before.length; b2++) {
+      if (b2 === 0) g.moveTo(px(before[b2].x), py(before[b2].y));
+      else g.lineTo(px(before[b2].x), py(before[b2].y));
+    }
+    g.stroke();
+    // optimize ke baad (hara)
+    g.strokeStyle = '#3fb950'; g.lineWidth = 2; g.beginPath();
+    for (var a2 = 0; a2 < after.length; a2++) {
+      if (a2 === 0) g.moveTo(px(after[a2].x), py(after[a2].y));
+      else g.lineTo(px(after[a2].x), py(after[a2].y));
+    }
+    g.stroke();
+
+    stat('s2', 'chi² <b>' + chi2Before.toFixed(0) + '</b> → <b>' + chi2After.toFixed(2)
+         + '</b> · pose error <b>' + eB.toFixed(2) + '</b> → <b>' + eA.toFixed(2)
+         + ' m</b> · ' + G.iterations + ' iter');
+  })();
+
+  // ── 3. HARRIS FEATURES ──────────────────────────────────────────
+  (function harrisDemo() {
+    var cv = document.getElementById('c3'), g = cv.getContext('2d');
+    if (!F) { stat('s3', '<span class="bad">features.js load nahi hua</span>'); return; }
+    var w = 300, h = 220;
+    // synthetic scene — kuch boxes aur ek circle
+    var px = new Uint8Array(w * h * 4);
+    for (var i = 0; i < w * h; i++) { px[i*4]=16; px[i*4+1]=22; px[i*4+2]=28; px[i*4+3]=255; }
+    function box(x0, y0, bw, bh, c) {
+      for (var y = y0; y < y0 + bh; y++) for (var x = x0; x < x0 + bw; x++) {
+        if (x<0||x>=w||y<0||y>=h) continue;
+        var p = (y * w + x) * 4; px[p]=c; px[p+1]=c; px[p+2]=c;
+      }
+    }
+    box(30, 30, 50, 40, 220); box(140, 60, 70, 55, 190);
+    box(60, 140, 45, 45, 200); box(200, 150, 60, 40, 170);
+    box(115, 15, 25, 25, 240);
+
+    var kps = F.detectAndDescribe(px, w, h, { maxCorners: 80, threshold: 5e3 });
+
+    var img = g.createImageData(w, h);
+    img.data.set(px); g.putImageData(img, 0, 0);
+    g.fillStyle = '#3fb950';
+    for (var k = 0; k < kps.length; k++) {
+      g.beginPath(); g.arc(kps[k].x, kps[k].y, 2.5, 0, 7); g.fill();
+    }
+    stat('s3', 'corners <b>' + kps.length + '</b> mile · har ek par <b>32-byte</b> descriptor');
+  })();
+
+  // ── 4. TRIANGULATION ────────────────────────────────────────────
+  (function triDemo() {
+    var cv = document.getElementById('c4'), g = cv.getContext('2d');
+    if (!T) { stat('s4', '<span class="bad">triangulate.js load nahi hua</span>'); return; }
+    var I3 = [[1,0,0],[0,1,0],[0,0,1]], t = [1, 0, 0];
+    var PTS = [];
+    var r = rng(3);
+    for (var i = 0; i < 24; i++) {
+      PTS.push([(r() - 0.5) * 4, (r() - 0.5) * 4, 3 + r() * 5]);
+    }
+    var p1 = [], p2 = [];
+    for (var j = 0; j < PTS.length; j++) {
+      var X = PTS[j];
+      p1.push([X[0] / X[2], X[1] / X[2]]);
+      var Y = [X[0] + t[0], X[1] + t[1], X[2] + t[2]];
+      p2.push([Y[0] / Y[2], Y[1] / Y[2]]);
+    }
+    var got = T.triangulateAll(I3, t, p1, p2);
+    var err = 0, n = 0;
+    for (var k = 0; k < PTS.length; k++) {
+      if (!got[k]) continue;
+      err += Math.hypot(got[k][0] - PTS[k][0], got[k][1] - PTS[k][1], got[k][2] - PTS[k][2]);
+      n++;
+    }
+    err /= Math.max(1, n);
+
+    g.clearRect(0, 0, 300, 220);
+    // top view — X (horizontal), Z (depth)
+    var cx = 40, cy = 110, sx = 30, sz = 18;
+    g.strokeStyle = '#21262d';
+    g.beginPath(); g.moveTo(0, cy); g.lineTo(300, cy); g.stroke();
+    g.beginPath(); g.moveTo(cx, 0); g.lineTo(cx, 220); g.stroke();
+    // cameras
+    g.fillStyle = '#58a6ff';
+    g.beginPath(); g.arc(cx, cy, 4, 0, 7); g.fill();
+    g.fillStyle = '#f0883e';
+    g.beginPath(); g.arc(cx - t[0] * sx, cy, 4, 0, 7); g.fill();
+    // points — sach (grey) aur triangulated (green)
+    for (var m = 0; m < PTS.length; m++) {
+      g.fillStyle = '#30363d';
+      g.beginPath(); g.arc(cx + PTS[m][0] * sx, cy + PTS[m][2] * sz, 3, 0, 7); g.fill();
+      if (got[m]) {
+        g.fillStyle = '#3fb950';
+        g.beginPath(); g.arc(cx + got[m][0] * sx, cy + got[m][2] * sz, 2, 0, 7); g.fill();
+      }
+    }
+    stat('s4', '24 point · 3D error <b>' + err.toFixed(4) + ' m</b> · '
+         + '<span class="ok">' + (err < 0.01 ? 'exact' : 'approx') + '</span>');
+  })();
+
+  // ── 5. VISEME ───────────────────────────────────────────────────
+  (function visemeDemo() {
+    var cv = document.getElementById('c5'), g = cv.getContext('2d');
+    if (!V) { stat('s5', '<span class="bad">viseme.js load nahi hua</span>'); return; }
+    var text = 'नमस्ते दोस्त';
+    var vs = V.fromText(text, 120);
+    var idx = 0;
+
+    function draw() {
+      g.clearRect(0, 0, 300, 220);
+      var cur = vs[idx % vs.length];
+      var sh = V.shape(cur.viseme, cur.vowel);
+
+      // chehra
+      g.strokeStyle = '#30363d'; g.lineWidth = 2;
+      g.beginPath(); g.arc(150, 100, 62, 0, 7); g.stroke();
+      // aankh
+      g.fillStyle = '#58a6ff';
+      g.beginPath(); g.arc(128, 82, 5, 0, 7); g.fill();
+      g.beginPath(); g.arc(172, 82, 5, 0, 7); g.fill();
+      // muh — viseme ke hisaab se
+      var mw = 12 + sh.wide * 34;
+      var mh = 3 + sh.open * 30;
+      var round = sh.round;
+      g.fillStyle = '#f85149';
+      g.beginPath();
+      g.ellipse(150, 130, mw / 2 * (1 - round * 0.35), mh / 2, 0, 0, 7);
+      g.fill();
+
+      // timeline — viseme sequence
+      var x0 = 20, y0 = 195, bw = Math.min(14, 260 / Math.max(1, vs.length));
+      for (var i = 0; i < vs.length; i++) {
+        g.fillStyle = (i === idx % vs.length) ? '#3fb950' : '#21262d';
+        g.fillRect(x0 + i * bw, y0, bw - 2, 14);
+      }
+      g.fillStyle = '#8b949e'; g.font = '10px monospace';
+      g.fillText(vs.map(function (v) { return v.viseme; }).join('·'), 20, 185);
+
+      stat('s5', '"' + text + '" → <b>' + vs.length + '</b> viseme · abhi <b>'
+           + cur.viseme + '</b> · open ' + sh.open.toFixed(2)
+           + ' wide ' + sh.wide.toFixed(2) + ' round ' + sh.round.toFixed(2));
+
+      idx++;
+      setTimeout(draw, 260);
+    }
+    draw();
+  })();
+
+})();
+</script>
+</body>
+</html>
