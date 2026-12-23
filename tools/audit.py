@@ -161,6 +161,14 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     else:
         out.append(("asei orchestrator", FAIL, "exit " + str(rc)))
 
+    # ML — neural net XOR + Q-learning seekhna
+    rc, o = run(["node", "tests/test_ml.js"], 200)
+    m = [l for l in (o or "").splitlines() if "pass" in l and "/" in l]
+    if rc == 0 and m:
+        out.append(("ml (neural + RL)", PASS, m[-1].strip()))
+    else:
+        out.append(("ml (neural + RL)", FAIL, m[-1].strip() if m else "fail"))
+
     # ACCEPTANCE — spec §9, 11 praman
     # Audit ke load me timing-sensitive test (soak/core) kabhi kabhi fail
     # hota hai. Ek retry — transient load ke liye, asli fail ke liye nahi.

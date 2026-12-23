@@ -4,8 +4,8 @@
   "size": 2522
  },
  "README.md": {
-  "sha": "7a5db699380def5381353353a4e681c82a3c4b39556f0c76905a0da94375b412",
-  "size": 59105
+  "sha": "cdcb4106c943d6db75a03f08865fbda98d6c59b7e80c7d56408dd3b67701cb0e",
+  "size": 60428
  },
  "UPSTREAMS.md": {
   "sha": "4ebc3d71571e2e810a69641000ec15642974c0261de28312f813c0bc7b3e05af",
@@ -122,6 +122,18 @@
  "engine/feel.js": {
   "sha": "3ea73e275a598bf4917ed5e97c730f9fcfb0ec0141c94dcd2fec94025875ba0d",
   "size": 11292
+ },
+ "engine/ml/neural.js": {
+  "sha": "161a0120b98c81a8241d8f570a76a0464a9c3b2cd1da1b015f752ed6c54efd94",
+  "size": 8948
+ },
+ "engine/ml/rl.js": {
+  "sha": "24fe8abaaffaccc1807ea7a92902eaa9d569231d522776aea0440da0f40ef455",
+  "size": 5750
+ },
+ "engine/ml/train.js": {
+  "sha": "6351fe699b7c82f28826ac19cd0e6da83850e9e19871394dad453bac3d3de710",
+  "size": 4810
  },
  "engine/physics.js": {
   "sha": "8c2e5c1c12ff64a78563ac748b460da90e48fe6a2998eb029db8f83939f0de79",
@@ -255,6 +267,10 @@
   "sha": "9bb5da5e794f14b726c32d1197f766d122256c1650ddfdf6b76699036e8a7988",
   "size": 3100
  },
+ "knowledge/asli-machine-learning.md": {
+  "sha": "b16e092c4f7f1cac8145585db62b5f08de252a7ab5ff481ce1cff366d6070eeb",
+  "size": 3325
+ },
  "knowledge/asli-photo-test.md": {
   "sha": "6e8b230cd7ab575903da8e6a94c06e97dbfbc31db6e23b416815a79ba7c5fddb",
   "size": 2301
@@ -340,8 +356,8 @@
   "size": 3297
  },
  "package.json": {
-  "sha": "b38ed9f2c314f426b9dd893d159e3ab2770d24aa3d72279aab3b66851b1bc06d",
-  "size": 2513
+  "sha": "e107bd2a89ff75e0c895c287ff0aa560b9268be80f97b325c5536e339789007e",
+  "size": 2553
  },
  "schemas/game-project.schema.json": {
   "sha": "04b16a34cd60c924ffc881ff31e93ceadb7f07f04b0905c5f8893af5c839dc14",
@@ -447,6 +463,10 @@
   "sha": "69286070d92bb8aa1a3a387dc40abbbb95313e6946a30207ba18aa46bc290576",
   "size": 1635
  },
+ "tests/test_ml.js": {
+  "sha": "df533b7479a22483fe714ea4befc30f685eebce7a8e8b160a746b6f94f73a389",
+  "size": 4518
+ },
  "tests/test_planner.js": {
   "sha": "5983029d59af00f5e42689bee0a3f870a226073b35f316a19894a1e7a56bdd2e",
   "size": 4516
@@ -528,8 +548,8 @@
   "size": 3875
  },
  "tools/audit.py": {
-  "sha": "699dd25734b3e0fd8b82387afd63ee5e63db91080da59e6ee005e849932d0315",
-  "size": 18464
+  "sha": "16dc5601b200e9c313f60e3a18926e1be84bba9168da36be31be067048dd5f66",
+  "size": 18810
  },
  "tools/coverage.py": {
   "sha": "b47df33e8ae842c824b61ef5baaad9bc2bd8116b99bd179c92a262c4fa4335d0",

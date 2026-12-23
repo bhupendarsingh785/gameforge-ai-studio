@@ -113,6 +113,8 @@
 <script src="engine/vision/triangulate.js"></script>
 <script src="engine/vision/ransac.js"></script>
 <script src="engine/viseme.js"></script>
+<script src="engine/ml/neural.js"></script>
+<script src="engine/ml/rl.js"></script>
 <script src="engine/determinism.js"></script>
 <script src="engine/proptest.js"></script>
 <script src="forge/spec.js"></script>
@@ -428,6 +430,42 @@
       t.row('scale', r.model ? r.model.scale.toFixed(3) : '-',
             r.model && Math.abs(r.model.scale - 1.1) < 0.05);
       t.done(r.inliers.length >= 55, r.inliers.length + ' inlier');
+    });
+
+    // 12b. Neural Net — XOR seekhna
+    card('Neural Net', function (t) {
+      var N = G.GFNeural;
+      if (!N) return t.done(false, 'GFNeural nahi');
+      var net = new N.Net([2, 8, 1], { seed: 42, lr: 0.1, act: 'tanh' });
+      var X = [[0,0],[0,1],[1,0],[1,1]], y = [[0],[1],[1],[0]];
+      for (var e = 0; e < 2000; e++) for (var i = 0; i < 4; i++) net.trainMSE(X[i], y[i]);
+      var p = X.map(function (x) { return net.predict(x)[0]; });
+      var loss = net.lossHistory.slice(-100).reduce(function (a, b) { return a + b; }, 0) / 100;
+      t.row('XOR loss', loss.toFixed(4), loss < 0.15);
+      t.row('0,1 -> 1', p[1].toFixed(2), Math.abs(p[1] - 1) < 0.3);
+      t.row('1,1 -> 0', p[3].toFixed(2), Math.abs(p[3]) < 0.3);
+      t.done(loss < 0.15 && Math.abs(p[1] - 1) < 0.3, 'XOR seekha');
+    });
+
+    // 12c. Q-Learning
+    card('Q-Learning', function (t) {
+      var R = G.GFRL;
+      if (!R) return t.done(false, 'GFRL nahi');
+      var q = new R.TabularQ(5, 2, { alpha: 0.2, gamma: 0.9, epsilon: 0.3, seed: 5 });
+      for (var ep = 0; ep < 400; ep++) {
+        var s = 2;
+        for (var k = 0; k < 20; k++) {
+          var a = q.act(s);
+          var s2 = a === 1 ? Math.min(4, s + 1) : Math.max(0, s - 1);
+          var r = s2 === 4 ? 1 : (s2 === 0 ? -1 : 0);
+          var done = s2 === 4 || s2 === 0;
+          q.learn(s, a, r, s2, done);
+          s = s2; if (done) break;
+        }
+      }
+      var best = q.bestAction(2);
+      t.row('state 2 best action', String(best), best === 1);
+      t.done(best === 1, 'goal ki taraf seekha');
     });
 
     // 13. Viseme

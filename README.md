@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.51.0
+**Version:** 0.52.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -141,7 +141,7 @@ Har `forgeSpec()` ka output khud batata hai:
 ## Integrity
 
 ```bash
-python3 tools/manifest.py --check   # 181 file, SHA256 match, junk 0
+python3 tools/manifest.py --check   # 186 file, SHA256 match, junk 0
 ```
 
 `PACKAGE-MANIFEST.json` aur `SHA256SUMS.txt` `.gitignore` ke hisaab se bante
@@ -299,6 +299,52 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Asli machine learning — scratch se, zero dependency
+
+Spec §3 adhura tha — **koi asli ML nahi** thi, sab haath ke rules. Ab hai.
+
+### `engine/ml/neural.js` — MLP from scratch
+
+| hissa | research |
+|---|---|
+| Backprop | Rumelhart, Hinton, Williams 1986 |
+| Adam optimizer | Kingma & Ba 2015 |
+| He / Xavier init | He et al. 2015 |
+
+**XOR naapa:** loss **0.060**, predictions `-0.023, 1.006, 0.997, 0.010`
+(0,1,1,0 chahiye). **Classification: >90% accuracy.** Same seed = same
+weights. Save/load output 1e-12 tak same.
+
+### `engine/ml/rl.js` — Reinforcement Learning
+
+**Tabular Q** (Watkins 1989) + **Neural Q / DQN-lite** (Mnih 2015) with
+**experience replay** aur ε-greedy decay.
+
+```
+state1:  -1.00 (trap)   0.81 (goal)     ← seekh liya
+state2 best action: 1 (right)
+```
+
+### `engine/ml/train.js` — asli platformer par
+
+150 episode:
+
+```
+pehle 20:   maxX 3.7
+aakhri 20:  maxX 5.2      (+1.5)
+random:     maxX 1.2
+trained vs random: +4.0   ← asli seekhna
+```
+
+### ASLI SABAK — pehla attempt fail hua
+
+Random platforms ke saath agent **x=2.4 par atak gaya** — aage raasta hi
+nahi tha. **RL fail ho to pehle environment dekho, algorithm nahi.**
+
+Fix: seedha raasta + reward shaping (aage +5x, rukna −0.01). 2.4 → 5.2.
+
+**Browser me:** `system-check.html` me 2 naye card — **18/18 module pass**.
 
 ## Mutation code me COMMIT ho gaya tha — sabse khatarnak bug
 

@@ -1,0 +1,109 @@
+/** test_ml.js — neural net + RL. */
+const N = require('../engine/ml/neural.js');
+const RL = require('../engine/ml/rl.js');
+let pass = 0, fail = 0;
+function ok(n, c, d) { c ? (pass++, console.log('  ✅', n, d || '')) : (fail++, console.log('  ❌', n, d || '')); }
+
+console.log('=== NEURAL — basics ===');
+{
+  const net = new N.Net([2, 4, 1], { seed: 1, lr: 0.1, act: 'tanh' });
+  ok('layers bane', net.layers.length === 2, net.layers.length + '');
+  ok('layer sizes sahi', net.layers[0].nIn === 2 && net.layers[0].nOut === 4);
+  const out = net.predict([0.5, 0.5]);
+  ok('predict 1 number', out.length === 1, out[0].toFixed(3));
+  ok('finite output', isFinite(out[0]));
+}
+
+console.log('\n=== NEURAL — XOR seekhna ===');
+{
+  const X = [[0, 0], [0, 1], [1, 0], [1, 1]], y = [[0], [1], [1], [0]];
+  const net = new N.Net([2, 8, 1], { seed: 42, lr: 0.1, act: 'tanh' });
+  for (let e = 0; e < 3000; e++) for (let i = 0; i < 4; i++) net.trainMSE(X[i], y[i]);
+  const avgLoss = net.lossHistory.slice(-100).reduce((a, b) => a + b, 0) / 100;
+  ok('XOR loss < 0.1', avgLoss < 0.1, avgLoss.toFixed(4));
+  const preds = X.map(x => net.predict(x)[0]);
+  ok('0,0 -> ~0', Math.abs(preds[0]) < 0.3, preds[0].toFixed(2));
+  ok('0,1 -> ~1', Math.abs(preds[1] - 1) < 0.3, preds[1].toFixed(2));
+  ok('1,0 -> ~1', Math.abs(preds[2] - 1) < 0.3, preds[2].toFixed(2));
+  ok('1,1 -> ~0', Math.abs(preds[3]) < 0.3, preds[3].toFixed(2));
+}
+
+console.log('\n=== NEURAL — classification ===');
+{
+  // 2 class: x<0.5 = class 0, warna 1
+  const X = [], y = [];
+  for (let i = 0; i < 200; i++) {
+    const a = Math.random(), b = Math.random();
+    X.push([a, b]); y.push(a < 0.5 ? 0 : 1);
+  }
+  const net = new N.Net([2, 16, 2], { seed: 7, lr: 0.01, act: 'relu', outAct: 'linear' });
+  for (let e = 0; e < 200; e++) for (let i = 0; i < X.length; i++) net.trainCE(X[i], y[i]);
+  const acc = net.accuracy(X, y);
+  ok('accuracy > 90%', acc > 0.9, (acc * 100).toFixed(0) + '%');
+}
+
+console.log('\n=== NEURAL — save/load ===');
+{
+  const a = new N.Net([3, 5, 2], { seed: 3, lr: 0.01 });
+  const j = a.toJSON();
+  const b = N.Net.fromJSON(j);
+  const x = [0.1, 0.5, 0.9];
+  const pa = a.predict(x), pb = b.predict(x);
+  ok('save/load same output', pa.every((v, i) => Math.abs(v - pb[i]) < 1e-12));
+  ok('sizes save hue', JSON.stringify(j.sizes) === JSON.stringify([3, 5, 2]));
+}
+
+console.log('\n=== NEURAL — determinism ===');
+{
+  const a = new N.Net([2, 4, 1], { seed: 99 });
+  const b = new N.Net([2, 4, 1], { seed: 99 });
+  ok('same seed = same weights', a.layers[0].W[0].every((v, i) => v === b.layers[0].W[0][i]));
+  const c = new N.Net([2, 4, 1], { seed: 100 });
+  ok('alag seed = alag weights', a.layers[0].W[0][0] !== c.layers[0].W[0][0]);
+}
+
+console.log('\n=== RL — tabular Q ===');
+{
+  const q = new RL.TabularQ(5, 2, { alpha: 0.2, gamma: 0.9, epsilon: 0.3, seed: 5 });
+  ok('Q table bana', q.Q.length === 5 && q.Q[0].length === 2);
+  for (let ep = 0; ep < 500; ep++) {
+    let s = 2;
+    for (let t = 0; t < 20; t++) {
+      const a = q.act(s);
+      const s2 = a === 1 ? Math.min(4, s + 1) : Math.max(0, s - 1);
+      const r = s2 === 4 ? 1 : (s2 === 0 ? -1 : 0);
+      const done = s2 === 4 || s2 === 0;
+      q.learn(s, a, r, s2, done);
+      s = s2; if (done) break;
+    }
+  }
+  ok('goal ki taraf jaana seekha', q.bestAction(2) === 1, 'action ' + q.bestAction(2));
+  ok('trap se door', q.Q[1][1] > q.Q[1][0], q.Q[1][1].toFixed(2) + ' > ' + q.Q[1][0].toFixed(2));
+}
+
+console.log('\n=== RL — replay buffer ===');
+{
+  const r = new RL.Replay(10, 1);
+  for (let i = 0; i < 25; i++) r.push({ i });
+  ok('capacity respect', r.size() === 10, r.size() + '');
+  const s = r.sample(5);
+  ok('sample size', s.length === 5);
+  ok('sample me valid data', s.every(x => x && typeof x.i === 'number'));
+}
+
+console.log('\n=== RL — NeuralQ ===');
+{
+  const agent = new RL.NeuralQ(4, 3, { hidden: [8], lr: 0.01, seed: 2, batch: 4 });
+  ok('net bana', agent.net.layers.length === 2);
+  const a = agent.act([0.1, 0.2, 0.3, 0.4]);
+  ok('action valid', a >= 0 && a < 3, String(a));
+  for (let i = 0; i < 20; i++)
+    agent.remember([Math.random(), Math.random(), 0, 0], i % 3, 1, [Math.random(), Math.random(), 0, 0], false);
+  const loss = agent.replay_step();
+  ok('replay step chala', loss !== null && isFinite(loss), loss === null ? 'null' : loss.toFixed(4));
+  ok('epsilon ghata', agent.epsilon < 0.2, agent.epsilon.toFixed(3));
+}
+
+console.log('\n' + '='.repeat(48));
+console.log(`${pass}/${pass + fail} pass`);
+process.exit(fail ? 1 : 0);
