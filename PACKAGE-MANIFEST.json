@@ -1,7 +1,7 @@
 {
   "project": "gameforge-ai-studio",
-  "version": "0.63.0",
-  "file_count": 215,
+  "version": "0.64.0",
+  "file_count": 217,
   "files": [
     ".env.example",
     ".github/workflows/pages.yml",
@@ -112,10 +112,12 @@
     "knowledge/doosre-ai-ka-zip-review.md",
     "knowledge/duplicate-check-first.md",
     "knowledge/ekf-slam.md",
+    "knowledge/ekikrit-unification.md",
     "knowledge/function-intelligence.md",
     "knowledge/fuzz-soak-coverage.md",
     "knowledge/github-collected/INDEX.md",
     "knowledge/github-collected/github-2026-12-22.json",
+    "knowledge/github-collected/github-2026-12-23.json",
     "knowledge/github-synthesis.md",
     "knowledge/ml-upgrade.md",
     "knowledge/mutation-commit-guard.md",

@@ -42,22 +42,22 @@ function load(f, def) {
   catch (e) { return def; }
 }
 
-// ── DECISION LOG — har faisla likho, baad me naapo ────────────────
-function decide(action, why, predicted, confidence) {
-  const d = load('asei-decisions.json', { items: [] });
-  const item = {
-    id: d.items.length + 1,
-    when: new Date().toISOString(),
-    action, why, predicted, confidence,
-    outcome: undefined
-  };
-  d.items.push(item);
-  if (d.items.length > 500) d.items.shift();
-  save('asei-decisions.json', d);
-  return item;
+// ── DECISION LOG — asei/decision.js se (DUPLICATE HATA DIYA) ─────
+//
+// PEHLE: orchestrator ka apna decide() tha jo asei-decisions.json me
+// likhta tha, aur asei/decision.js ka record() bhi USI file me likhta
+// tha. DO writer, ek file — data corrupt ho sakta tha.
+//
+// AB: ek hi jagah — asei/decision.js. Orchestrator usse import karta hai.
+const DEC = require('./decision.js');
+
+/** Decision likho — asei/decision.js ke through. */
+function decide(action, why, predicted, confidence, meta) {
+  return DEC.record(action, why, predicted, confidence, meta || {});
 }
 
-// ── LEARNED — sirf verified ───────────────────────────────────────
+// ── LEARNED — sirf verified (spec §3) ────────────────────────────
+/** Learning likho — sirf verified entries count hoti hain. */
 function learn(text, verified, evidence) {
   const l = load('asei-learned.json', { items: [] });
   l.items.push({ when: new Date().toISOString(), text, verified: !!verified, evidence });

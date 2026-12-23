@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.63.0
+**Version:** 0.64.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -299,6 +299,47 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Poore system ka ekikritikaran — 4 gap
+
+"Ban gaya" aur "juda hua hai" alag cheezein hain.
+
+| # | gap | pehle |
+|---|---|---|
+| 1 | Tools audit me nahi | **9/26** bahar |
+| 2 | Decision double-write | **2 jagah** se same file |
+| 3 | ML game me nahi | sirf test page me |
+| 4 | Chromium tool audit me nahi | `browser_test.js` bahar |
+
+### 2. Decision double-write — sabse khatarnak
+
+`orchestrator.js` ka `decide()` aur `asei/decision.js` ka `record()` —
+**dono `asei-decisions.json` me likhte the**. `load → modify → save` me
+race. **Fix:** ek hi writer — orchestrator `decision.js` se import karta hai.
+
+### 3. ML ab game me hai
+
+Demo me **ML enemy** — har doosra enemy rule-based brain ki jagah
+`NeuralQ` use karta hai, khelte-khelte seekhta hai.
+
+```js
+var r = (prevD - nowD) * 10;        // player ke paas aana = reward
+e.ml.remember(e.mlState, e.mlAction, r, st, false);
+e.ml.replay_step();
+```
+
+**Naapa: Chromium 9/9 pass.**
+
+### Nateeja
+
+```
+tools audit me:  21 → 25
+decision writer: 2 → 1
+ML in game:      nahi → haan
+```
+
+**Sabak: 26 tool ban gaye the par 9 audit me nahi the. ML ban gaya tha
+par game me nahi tha. Ekikritikaran = jo bana hai woh ek doosre se baat kare.**
 
 ## Doosre AI ke ZIP ka review — safe, aur behtar
 

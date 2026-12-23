@@ -31,6 +31,9 @@
 <script src="../../engine/core.js"></script>
 <script src="../../engine/audio.js"></script>
 <script src="../../engine/sprite.js"></script>
+<script src="../../engine/util.js"></script>
+<script src="../../engine/ml/neural.js"></script>
+<script src="../../engine/ml/rl.js"></script>
 <script src="../../engine/ai/brain.js"></script>
 <script src="../../engine/ai/pathfind.js"></script>
 <script src="../../engine/ai/steer.js"></script>
@@ -115,6 +118,19 @@
           eb.brain.blackboard.dir = 1;
           eb.steer = new ST.PathFollower({ radius: 0.55, maxSpeed: 1.8 });
           eb.repath = 0;
+          // ML ENEMY — har doosra enemy NeuralQ se seekhta hai.
+          // Rule-based brain nahi, apna Q-network. Khelte-khelte seekhta
+          // hai: player ke paas jaane par reward, door jaane par penalty.
+          if (enemies.length % 2 === 1 && window.GFRL) {
+            eb.ml = new GFRL.NeuralQ(4, 3, {
+              hidden: [16, 16], lr: 0.01, gamma: 0.9,
+              epsilon: 0.3, epsDecay: 0.999, epsMin: 0.05,
+              batch: 16, cap: 500, seed: 7
+            });
+            eb.mlState = null;
+            eb.mlAction = 0;
+            eb.isML = true;
+          }
           enemies.push(eb);
         }
         else if (ch === 'G') goal = { x: x, y: y - 1, w: 1, h: 2 };
@@ -278,6 +294,29 @@
       bb.playerX = player.x;
       bb.distToPlayer = Math.abs((e.x + e.w / 2) - (player.x + player.w / 2));
       bb.hitWall = (e.vx === 0 && bb.vx !== 0);
+
+      // ML ENEMY — rule-based brain ki jagah NeuralQ
+      if (e.isML && e.ml) {
+        var dx = (player.x - e.x) / 10;
+        var dy = (player.y - e.y) / 10;
+        var st = [dx, dy, e.vx / 4, e.onGround ? 1 : 0];
+        // reward — player ke paas aana accha
+        var prevD = e.mlPrevD === undefined ? Math.abs(dx) : e.mlPrevD;
+        var nowD = Math.abs(dx);
+        var r = (prevD - nowD) * 10;
+        if (e.mlState) e.ml.remember(e.mlState, e.mlAction, r, st, false);
+        e.mlPrevD = nowD;
+        e.mlState = st;
+        e.mlAction = e.ml.act(st);
+        e.ml.replay_step();
+        // action: 0 = baayein, 1 = daayein, 2 = kood
+        if (e.mlAction === 0) e.vx = -1.4;
+        else if (e.mlAction === 1) e.vx = 1.4;
+        else if (e.onGround) e.vy = -5.5;
+        e.brain.state = 'ml';      // rule-based brain skip
+        continue;
+      }
+
       e.brain.update(dt);
 
       // CHASE me A* se raasta — deewar ke aas-paas

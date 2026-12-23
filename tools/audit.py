@@ -161,6 +161,29 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     else:
         out.append(("asei orchestrator", FAIL, "exit " + str(rc)))
 
+    # BROWSER TEST — ASLI Chromium, har second screenshot + state
+    rc, o = run(["node", "tools/browser_test.js"], 200)
+    m = [l for l in (o or "").splitlines() if "pass" in l.lower() and "/" in l]
+    if rc == 0:
+        out.append(("browser test (chromium)", PASS, m[-1].strip() if m else "chal gaya"))
+    else:
+        out.append(("browser test (chromium)", FAIL, m[-1].strip() if m else "fail"))
+
+    # UPGRADE — agla kadam kya hai
+    rc, o = run(["python3", "tools/upgrade.py"], 120)
+    out.append(("upgrade advisor", PASS if rc == 0 else NOT_TESTED,
+                (o or "").strip().splitlines()[0][:60] if o else ""))
+
+    # INTELLIGENCE MAP — apni intelligence ka imaandaar naksha
+    rc, o = run(["python3", "tools/intelligence_map.py"], 120)
+    out.append(("intelligence map", PASS if rc == 0 else NOT_TESTED,
+                (o or "").strip().splitlines()[0][:60] if o else ""))
+
+    # ROBOT BUDGET — DOF, torque, power
+    rc, o = run(["python3", "tools/robot_budget.py"], 120)
+    out.append(("robot budget", PASS if rc == 0 else NOT_TESTED,
+                (o or "").strip().splitlines()[0][:60] if o else ""))
+
     # DUPLICATE — ek jaisa function do baar na bane
     rc, o = run(["node", "tools/duplicate.js", "--json"], 150)
     try:
@@ -219,6 +242,29 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
                     f"{p_}/{t_} rule" + (f" — fail: {fails}" if fails else "")))
     except Exception:
         out.append(("rules (§20, 20 gate)", NOT_TESTED, "parse fail"))
+
+    # BROWSER TEST — ASLI Chromium, har second screenshot + state
+    rc, o = run(["node", "tools/browser_test.js"], 200)
+    m = [l for l in (o or "").splitlines() if "pass" in l.lower() and "/" in l]
+    if rc == 0:
+        out.append(("browser test (chromium)", PASS, m[-1].strip() if m else "chal gaya"))
+    else:
+        out.append(("browser test (chromium)", FAIL, m[-1].strip() if m else "fail"))
+
+    # UPGRADE — agla kadam kya hai
+    rc, o = run(["python3", "tools/upgrade.py"], 120)
+    out.append(("upgrade advisor", PASS if rc == 0 else NOT_TESTED,
+                (o or "").strip().splitlines()[0][:60] if o else ""))
+
+    # INTELLIGENCE MAP — apni intelligence ka imaandaar naksha
+    rc, o = run(["python3", "tools/intelligence_map.py"], 120)
+    out.append(("intelligence map", PASS if rc == 0 else NOT_TESTED,
+                (o or "").strip().splitlines()[0][:60] if o else ""))
+
+    # ROBOT BUDGET — DOF, torque, power
+    rc, o = run(["python3", "tools/robot_budget.py"], 120)
+    out.append(("robot budget", PASS if rc == 0 else NOT_TESTED,
+                (o or "").strip().splitlines()[0][:60] if o else ""))
 
     # DUPLICATE — ek jaisa function do baar na bane
     rc, o = run(["node", "tools/duplicate.js", "--json"], 150)
