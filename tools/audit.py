@@ -161,6 +161,16 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
     else:
         out.append(("asei orchestrator", FAIL, "exit " + str(rc)))
 
+    # TEST GENERATION — property-based (QuickCheck style)
+    rc, o = run(["node", "asei/testgen.js", "--json"], 200)
+    try:
+        import json as _j
+        d = _j.loads((o or "{}").strip() or "{}")
+        out.append(("testgen (property)", PASS if d.get("failed", 1) == 0 else FAIL,
+                    f"{d.get('passed', 0)}/{d.get('checked', 0)} property"))
+    except Exception:
+        out.append(("testgen (property)", NOT_TESTED, "parse fail"))
+
     # SELF-UPGRADE — sandbox patch -> test -> promote/rollback
     rc, o = run(["node", "asei/selfupgrade.js", "--dry", "--json"], 120)
     try:
@@ -182,6 +192,16 @@ console.log(bad.length? 'BAD:'+bad.join(',') : 'OK:'+g.length);
                     f"{p_}/{t_} rule" + (f" — fail: {fails}" if fails else "")))
     except Exception:
         out.append(("rules (§20, 20 gate)", NOT_TESTED, "parse fail"))
+
+    # TEST GENERATION — property-based (QuickCheck style)
+    rc, o = run(["node", "asei/testgen.js", "--json"], 200)
+    try:
+        import json as _j
+        d = _j.loads((o or "{}").strip() or "{}")
+        out.append(("testgen (property)", PASS if d.get("failed", 1) == 0 else FAIL,
+                    f"{d.get('passed', 0)}/{d.get('checked', 0)} property"))
+    except Exception:
+        out.append(("testgen (property)", NOT_TESTED, "parse fail"))
 
     # SELF-UPGRADE — sandbox patch -> test -> promote/rollback
     rc, o = run(["node", "asei/selfupgrade.js", "--dry", "--json"], 120)

@@ -1,6 +1,6 @@
 # GameForge AI Studio
 
-**Version:** 0.57.0
+**Version:** 0.58.0
 **Status:** Early engineering foundation — poora AI game-generation studio **nahi** hai.
 
 Text se chalta hua 2D game — browser me, phone par bhi, bina GPU, bina paisa.
@@ -141,7 +141,7 @@ Har `forgeSpec()` ka output khud batata hai:
 ## Integrity
 
 ```bash
-python3 tools/manifest.py --check   # 195 file, SHA256 match, junk 0
+python3 tools/manifest.py --check   # 199 file, SHA256 match, junk 0
 ```
 
 `PACKAGE-MANIFEST.json` aur `SHA256SUMS.txt` `.gitignore` ke hisaab se bante
@@ -299,6 +299,55 @@ Algorithm (README se):
 | **asymmetric rules** | `air.right` me `player` nahi tha → player ke bagal air rakhna namumkin |
 | **ground failta** | ground row 2 tak chala jaata, goal ke liye jagah nahi bachti |
 | **multiple players** | weight ke kaaran WFC kai player/goal bana deta → post-process |
+
+## Auto test generation — system khud test likhta hai
+
+Sabse bada bacha hua gap: system problem dhoond sakta tha, theek kar
+sakta tha, par **test likh nahi sakta** tha.
+
+`asei/testgen.js` — **property-based** (Claessen & Hughes 2000, QuickCheck).
+
+| property | check |
+|---|---|
+| no crash | 6 valid input |
+| deterministic | same input = same output |
+| type stable | return type |
+| no NaN | arithmetic |
+
+**Naapa: 31 module · 108 function · 35 checked · 35 pass · 0 fail.**
+
+### Sabse mushkil — sahi INPUT dena
+
+Pehla version random input deta tha — `posegraph.solve` ko graph chahiye,
+number diya → **15/108 "crash"** jo bug nahi the.
+
+**Fix — input shape inference** source se:
+```
+p.x / p.y        -> {x,y}
+pairs.length     -> [{x1,y1,x2,y2}]
+M[i].slice       -> 2D matrix
+naam "w"/"h"     -> positive int
+naam "grid"      -> 2D 0/1
+naam "img"       -> Uint8ClampedArray
+```
+**Aur skip** — shape pata na ho to test likho hi nahi.
+
+### 4 ASLI BUG jo pakde
+
+1. **`slam.chi2(-4.5)` → NaN** — `Math.sqrt(negative)`. Fix: `d <= 0` guard
+2. **`ransac.pointError({},{})` → NaN** — missing fields. Fix: `Infinity`
+3. **`features.icAngle`** — mera pehla guard hi galat tha (`img`/`x`/`y`
+   reference karta tha jo exist nahi karte). Test ne turant pakda
+4. **fractional coords** — `g[2.7]` = undefined → NaN. Fix: `Math.round`
+
+### Ek aur bug — import side effect
+
+`testgen --json` ka output **RL BENCHMARK** se shuru ho raha tha —
+`bench.js`/`train.js` `require()` par hi chal jaate the. **Spec §20
+rule 2 ka violation.** Fix: `if (require.main === module)`.
+
+**Sabak: test likhna test chalane se zyada mushkil hai.** Sahi input
+generate karna asli kaam hai — warna test jhooth bolta hai.
 
 ## var→const ne production toda — do baar
 

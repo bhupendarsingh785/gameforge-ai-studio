@@ -52,6 +52,9 @@
                   12: 21.026, 14: 23.685, 16: 26.296, 20: 31.410 };
 
   function chi2(d) {
+    // GUARD: d <= 0 par Math.sqrt(negative) -> NaN.
+    // Test generator ne pakda (property: finite output).
+    if (typeof d !== 'number' || !isFinite(d) || d <= 0) return 0;
     if (CHI2_95[d]) return CHI2_95[d];
     // bade d ke liye approximation (Wilson-Hilferty)
     const z = 1.645;

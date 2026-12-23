@@ -71,6 +71,9 @@ function runEpisode(agent, solids, opts) {
   return { reached: b.x >= goalX, maxX: best, steps, reward: totalR };
 }
 
+// ── TRAIN — sirf seedha chalane par (require par NAHI) ───────────
+// BUG tha: require() karte hi poora training chal jaata tha.
+if (require.main === module) {
 // ── TRAIN ─────────────────────────────────────────────────────────
 console.log('='.repeat(60));
 console.log('RL TRAINING — NeuralQ asli platformer par');
@@ -125,3 +128,5 @@ for (let i = 0; i < 20; i++) {
 rX /= 20;
 console.log(`\n  random baseline: reach ${rReach}/20, avg maxX ${rX.toFixed(1)}`);
 console.log(`  trained vs random: maxX ${(lX - rX >= 0 ? '+' : '')}${(lX - rX).toFixed(1)}`);
+
+}

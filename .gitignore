@@ -39,3 +39,4 @@ mapping/truthcheck.json
 mapping/upgrade-history.json
 mapping/upgrade-log.json
 mapping/selfupgrade-log.json
+mapping/testgen.json

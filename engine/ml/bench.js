@@ -108,6 +108,10 @@ function makeAgent(name, seed) {
   return null;
 }
 
+// ── RUN — sirf seedha chalane par (require par NAHI) ─────────────
+// BUG tha: require() karte hi poora benchmark chal jaata tha —
+// spec §20 rule 2 (imports must not trigger hidden side effects).
+if (require.main === module) {
 // ── RUN ──────────────────────────────────────────────────────────
 const EPISODES = 200;
 const PPO_EPISODES = 500;   // PPO sample-inefficient hai
@@ -180,3 +184,5 @@ for (const n of NAMES) if (results[n].reach > results[win].reach ||
     (results[n].reach === results[win].reach && results[n].maxX > results[win].maxX)) win = n;
 console.log(`\n  sabse behtar: ${win} — reach ${results[win].reach}/20, maxX ${results[win].maxX.toFixed(1)}`);
 console.log(`  random se: maxX +${(results[win].maxX - rX).toFixed(1)}`);
+
+}

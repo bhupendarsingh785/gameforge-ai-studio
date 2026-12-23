@@ -195,15 +195,29 @@
    * Patch 31x31 (BRIEF radius 11 + margin).
    */
   function icAngle(g, w, h, kp, radius) {
+    // GUARD: missing/undefined input -> 0. Test generator ne pakda.
+    // NOTE: parameter naam g/w/h/kp hain — pehle maine galti se img/x/y
+    // likh diya tha (undefined reference). Test ne pakda.
+    if (!g || !kp || typeof kp.x !== 'number' || typeof kp.y !== 'number' ||
+        !isFinite(kp.x) || !isFinite(kp.y)) return 0;
+    // GUARD: g chhota hai to g[y*w+x] undefined -> NaN.
+    // Test generator ne pakda (5 NaN).
+    if (typeof w !== 'number' || typeof h !== 'number' || w <= 0 || h <= 0) return 0;
+    if (!g.length || g.length < w * h) return 0;
     radius = radius || 15;
+    // GUARD: kp.x/kp.y FRACTIONAL ho sakte hain — g[2.7] undefined hota
+    // hai -> NaN. Integer coordinates chahiye array indexing ke liye.
+    // Test generator ne pakda (1 NaN, fractional kp par).
+    var cx = Math.round(kp.x), cy = Math.round(kp.y);
     var m01 = 0, m10 = 0;
     for (var dy = -radius; dy <= radius; dy++) {
-      var y = kp.y + dy;
+      var y = cy + dy;
       if (y < 0 || y >= h) continue;
       for (var dx = -radius; dx <= radius; dx++) {
-        var x = kp.x + dx;
+        var x = cx + dx;
         if (x < 0 || x >= w) continue;
         var I = g[y * w + x];
+        if (typeof I !== 'number') continue;
         m10 += dx * I;
         m01 += dy * I;
       }

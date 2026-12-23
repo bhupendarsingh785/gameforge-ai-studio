@@ -113,6 +113,41 @@ ok('spatial hash', () => {
   return true;
 });
 
+console.log('\n=== INPUT GUARDS — testgen ne pakde ===');
+const SLAM = require('../engine/ai/slam.js');
+const RS = require('../engine/vision/ransac.js');
+const FV = require('../engine/vision/features.js');
+
+ok('chi2(0) NaN nahi', () => {
+  const v = SLAM.chi2(0);
+  return !Number.isNaN(v);
+});
+
+ok('chi2(-5) NaN nahi', () => {
+  const v = SLAM.chi2(-5);
+  return !Number.isNaN(v);
+});
+
+ok('chi2(1) sahi value', () => {
+  return Math.abs(SLAM.chi2(1) - 3.841) < 0.01;
+});
+
+ok('pointError missing fields -> Infinity', () => {
+  const v = RS.pointError({ a: 1, b: 0, tx: 0, ty: 0, scale: 1 }, {});
+  return v === Infinity;
+});
+
+ok('pointError valid -> finite', () => {
+  const M = { a: 1, b: 0, tx: 0, ty: 0, scale: 1 };
+  const v = RS.pointError(M, { x1: 1, y1: 1, x2: 1, y2: 1 });
+  return isFinite(v);
+});
+
+ok('icAngle missing -> 0 (crash nahi)', () => {
+  const v = FV.icAngle(null, undefined, undefined);
+  return v === 0 || isFinite(v);
+});
+
 console.log('\n' + '='.repeat(48));
 console.log(`${pass}/${pass + fail} pass`);
 process.exit(fail ? 1 : 0);

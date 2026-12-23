@@ -66,7 +66,11 @@
 
   /** Ek point ka error. */
   function pointError(M, p) {
+    // GUARD: missing fields -> NaN. Test generator ne pakda.
+    if (!M || !p || typeof p.x1 !== 'number' || typeof p.y1 !== 'number' ||
+        typeof p.x2 !== 'number' || typeof p.y2 !== 'number') return Infinity;
     var q = apply(M, p.x1, p.y1);
+    if (!q || !isFinite(q.x) || !isFinite(q.y)) return Infinity;
     return Math.hypot(q.x - p.x2, q.y - p.y2);
   }
 
